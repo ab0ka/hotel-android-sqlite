@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#05070F">
+<meta name="theme-color" content="#0B0B0D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,10 +12,10 @@
 <meta name="description" content="Қонақүй нөмірлері мен брондауларын есепке алу. Веб-нұсқа: SQLite браузерде жұмыс істейді.">
 <style>
 :root {
-  --bg: #05070F; --ink: #FFFFFF; --ink-2: #FFFFFFD1; --muted: #FFFFFF99; --rule: #FFFFFF1F;
-  --glass: #FFFFFF1F; --glass-2: #FFFFFF14; --edge: #FFFFFF33; --sheet: #1B2234;
-  --accent: #0A84FF; --accent-2: #64D2FF; --warm: #FFB340; --warn: #FF9A91;
-  --stain-neutral: #8E8E93; --stain-1: #FF6B8A; --stain-2: #30D158; --stain-3: #FFB340; --stain-4: #64D2FF;
+  --bg: #0B0B0D; --ink: #FFFFFF; --ink-2: #FFFFFFD1; --muted: #FFFFFF99; --rule: #FFFFFF1F;
+  --glass: #FFFFFF1F; --glass-2: #FFFFFF14; --edge: #FFFFFF33; --sheet: #1C1B1A;
+  --accent: #C9A96E; --accent-2: #E3CC9B; --warm: #FFB340; --warn: #FF9A91;
+  --stain-neutral: #8E8E93; --stain-1: #FF6B8A; --stain-2: #30D158; --stain-3: #FFB340; --stain-4: #E3CC9B;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
@@ -23,9 +23,9 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.4; overflow-x: clip; }
 body { min-height: 100dvh; background:
-  radial-gradient(520px 520px at 5% 0%, #0A84FF66, transparent 70%),
-  radial-gradient(420px 420px at 100% 38%, #64D2FF33, transparent 70%),
-  radial-gradient(480px 480px at 10% 100%, #FFB34033, transparent 70%), var(--bg); background-attachment: fixed; }
+  radial-gradient(520px 520px at 5% 0%, #C9A96E55, transparent 70%),
+  radial-gradient(420px 420px at 100% 38%, #E3CC9B22, transparent 70%),
+  radial-gradient(480px 480px at 10% 100%, #8C6E3F33, transparent 70%), var(--bg); background-attachment: fixed; }
 #app { max-width: 560px; margin: 0 auto; padding: calc(var(--safe-t) + 8px) 16px calc(var(--safe-b) + 96px); }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -63,9 +63,9 @@ input, select { width: 100%; min-height: 52px; padding: 0 16px; font-size: 16px;
 select option { color: #000; }
 input:focus { border-color: var(--accent-2); outline: 0; box-shadow: 0 0 0 2px var(--accent-2); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.btn { min-height: 56px; border: 0; border-radius: 999px; padding: 0 28px; background: var(--accent); color: #fff; font-weight: 700; font-size: 17px; transition: background 0.2s, transform 0.15s; }
-.btn:active { transform: scale(0.97); background: #409CFF; }
-.btn.ghost { background: var(--glass-2); border: 1px solid var(--edge); }
+.btn { min-height: 56px; border: 0; border-radius: 999px; padding: 0 28px; background: var(--accent); color: #141210; font-weight: 700; font-size: 17px; transition: background 0.2s, transform 0.15s; }
+.btn:active { transform: scale(0.97); background: #E3CC9B; }
+.btn.ghost { background: var(--glass-2); border: 1px solid var(--edge); color: var(--ink); }
 .btn.danger { background: var(--glass-2); border: 1px solid var(--edge); color: var(--warn); }
 .btnrow { display: flex; gap: 10px; margin: 14px 0; }
 .btnrow .btn { flex: 1; }
@@ -127,6 +127,50 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .c3 { width: 100%; height: auto; display: block; margin: 14px 0 8px; border-radius: 24px; background: var(--glass-2); border: 1px solid var(--edge); touch-action: none; cursor: grab; }
 .vbox { overflow: hidden; margin: 16px 0 8px; padding: 2px; }
 .vbox video, .vbox img { width: 100%; height: auto; display: block; border-radius: 22px; aspect-ratio: 16 / 9; background: var(--bg); }
+
+/* ---- Қонақүй Pro: алтын тақырып және жаңа компоненттер ---- */
+.big .pro { font-size: 0.32em; vertical-align: 1.1em; margin-left: 0.2em; color: var(--accent); letter-spacing: 0.05em; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.chip { min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--edge); color: var(--ink); font-size: 14px; font-weight: 600; }
+.chip.act { background: var(--accent); border-color: var(--accent); color: #141210; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--edge); font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.pill.booked { border-color: #5AA2FF; color: #9CC6FF; }
+.pill.in { border-color: #4CC97A; color: #8FE3AE; }
+.pill.out { color: var(--muted); }
+.pill.cancelled { border-color: var(--warn); color: var(--warn); }
+.pill.dirty { border-color: var(--warm); color: var(--warm); }
+.tile { position: relative; flex-direction: column; line-height: 1.1; }
+.tile small { display: block; font-size: 10px; font-weight: 500; opacity: 0.75; }
+.tile.in { background: var(--accent); border-color: var(--accent); color: #141210; }
+.tile.arr { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile.dirty::after { content: ""; position: absolute; top: 6px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--warm); }
+.tile.repair { opacity: 0.45; text-decoration: line-through; }
+.bkbtn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 18px; border-top: 1px solid var(--rule); }
+.bkbtn:first-child { border-top: 0; }
+.bkbtn:focus-visible, .cc:focus-visible { outline: 3px solid var(--accent-2); outline-offset: -3px; }
+.bk .bkbtn { padding: 0; border: 0; }
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0; }
+.kpis > div { padding: 14px 16px; }
+.kpis b { display: block; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kpis span { color: var(--muted); font-size: 13px; }
+.fc { display: flex; align-items: flex-end; gap: 4px; height: 90px; margin: 8px 0 14px; }
+.fc i { flex: 1; background: var(--accent); border-radius: 4px 4px 2px 2px; opacity: 0.85; transform-origin: bottom; animation: gr 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes gr { from { transform: scaleY(0); } }
+.calwrap { overflow-x: auto; margin: 10px -16px 0; padding: 0 16px; }
+.cal { display: grid; gap: 2px; min-width: 560px; align-items: stretch; }
+.cal .ch { text-align: center; font-size: 12px; font-weight: 700; padding: 4px 0; color: var(--ink-2); }
+.cal .ch small { display: block; font-size: 9px; font-weight: 400; color: var(--muted); }
+.cal .ch.we { color: var(--warm); }
+.cal .ch.td, .cal .cc.td { box-shadow: inset 0 0 0 1px #C9A96E88; }
+.cal .rn { display: grid; place-items: center start; font-size: 13px; font-weight: 700; padding-left: 4px; color: var(--ink-2); }
+.cal .rn.dirty { color: var(--warm); }
+.cal .rn.repair { color: var(--muted); text-decoration: line-through; }
+.cc { all: unset; box-sizing: border-box; cursor: pointer; min-height: 28px; border-radius: 6px; background: var(--glass-2); font-size: 10px; font-weight: 700; padding: 0 3px; overflow: hidden; white-space: nowrap; display: flex; align-items: center; color: #fff; }
+.cc.we { background: #FFFFFF0D; }
+.cc.bk-booked { background: #2E6FD0; }
+.cc.bk-in { background: #2F9E5F; }
+.cc.bk-out { background: #5B5750; }
+.act-row { display: flex; gap: 8px; }
 </style>
 </head>
 <body>
@@ -134,14 +178,18 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
 <script>
 'use strict';
-/* ====== Деректер қабаты: SQLite браузерде (sql.js). Android-тағы DbHelper-дің баламасы ====== */
-const KEY = 'hotel.db.v2';
+/* ====== Қонақүй Pro: веб-нұсқа. SQLite браузерде (sql.js), Android-тағы DbHelper-дің баламасы ====== */
+const KEY = 'hotel.db.v3';
 const SESSION_KEY = 'hotel.session';
 const CATEGORIES = ['Стандарт', 'Жартылай люкс', 'Люкс', 'Отбасылық', 'Бизнес'];
 const SORT_NAMES = ['Нөмірі бойынша', 'Бағасы (өсуі бойынша)', 'Бағасы (кемуі бойынша)', 'Санаты бойынша'];
 const SORT_SQL = ['number ASC', 'price ASC', 'price DESC', 'category ASC, number ASC'];
 const STAIN = { 'Стандарт': 'var(--stain-neutral)', 'Жартылай люкс': 'var(--stain-4)', 'Люкс': 'var(--stain-3)', 'Отбасылық': 'var(--stain-1)', 'Бизнес': 'var(--stain-2)' };
-let db, sortIdx = 0, me = null;
+const ROLE_NAME = { admin: 'иесі (admin)', reception: 'ресепшн', maid: 'жинаушы', client: 'клиент' };
+const STATUS_NAME = { booked: 'брондалған', in: 'орналасқан', out: 'шыққан', cancelled: 'бас тартылған' };
+const METHODS = { cash: 'қолма-қол', card: 'карта', kaspi: 'Kaspi' };
+const HOLDS = "status IN ('booked','in')";
+let db, sortIdx = 0, me = null, calStart = null;
 
 const ROOMS = [
   ['101','Стандарт',1,1,18000,18,2021],['102','Стандарт',1,2,24000,22,2021],['103','Стандарт',1,2,24000,22,2018],
@@ -149,13 +197,19 @@ const ROOMS = [
   ['203','Жартылай люкс',2,2,38000,30,2019],['204','Отбасылық',2,4,52000,44,2024],['301','Бизнес',3,2,41000,34,2024],
   ['302','Люкс',3,2,65000,48,2025],['303','Люкс',3,3,78000,56,2025],['304','Отбасылық',3,4,56000,46,2020],
   ['401','Люкс',4,2,72000,52,2024],['402','Бизнес',4,1,35000,28,2017],['403','Стандарт',4,2,23000,21,2016],['404','Отбасылық',4,5,64000,58,2022]];
-const BOOKINGS = [
-  [1,'Ахметов Д.',2,1,36000,'2026-11-02'],[2,'Сәрсенова А.',3,2,72000,'2026-11-03'],[4,'Жұмабек Н.',1,1,32000,'2026-11-03'],
-  [6,'Кім С.',4,2,152000,'2026-11-04'],[8,'Оспанов Е.',5,4,260000,'2026-11-05'],[10,'Нұрлан Б.',2,2,130000,'2026-11-05'],
-  [11,'Иванов П.',3,3,234000,'2026-11-06'],[12,'Сәкен Ж.',2,4,112000,'2026-11-07'],[13,'Әлиев Р.',1,2,72000,'2026-11-08'],
-  [5,'Тоқтар М.',2,2,50000,'2026-11-09'],[9,'Бейсенова Г.',3,2,123000,'2026-11-10'],[16,'Serikov A.',4,5,256000,'2026-11-11']];
+const NAMES = ['Ахметов Д.','Сәрсенова А.','Жұмабек Н.','Кім С.','Оспанов Е.','Нұрлан Б.','Иванов П.','Сәкен Ж.','Әлиев Р.','Тоқтар М.','Бейсенова Г.','Serikov A.','Мұратова Л.','Қасым Т.'];
 
-/* Құпиясөз: SHA-256 хэші, дәл Android-тағыдай: хэш(логин:құпиясөз) */
+/* ====== Күндер (Dates.java баламасы): ISO жолдары ====== */
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => iso(new Date());
+const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return iso(new Date(y, m - 1, d + n)); };
+const daysBetween = (a, b) => { const p = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((p(b) - p(a)) / 86400000); };
+const pretty = s => { const [, m, d] = s.split('-'); return d + '.' + m; };
+const WD = ['жс', 'дс', 'сс', 'ср', 'бс', 'жм', 'сн'];
+const wday = s => WD[new Date(s + 'T12:00:00').getDay()];
+const weekend = s => [0, 6].includes(new Date(s + 'T12:00:00').getDay());
+
+/* Құпиясөз: SHA-256, Android-тағыдай хэш(логин:құпиясөз) */
 async function sha(user, pass) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(user + ':' + pass));
   return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -163,20 +217,53 @@ async function sha(user, pass) {
 
 function createSchema() {
   db.run(`CREATE TABLE rooms (_id INTEGER PRIMARY KEY AUTOINCREMENT, number TEXT NOT NULL UNIQUE, category TEXT NOT NULL,
-    floor INTEGER NOT NULL, beds INTEGER NOT NULL, price INTEGER NOT NULL, area INTEGER NOT NULL, year_repair INTEGER NOT NULL)`);
+    floor INTEGER NOT NULL, beds INTEGER NOT NULL, price INTEGER NOT NULL, area INTEGER NOT NULL, year_repair INTEGER NOT NULL,
+    hk TEXT NOT NULL DEFAULT 'clean')`);
   db.run(`CREATE TABLE bookings (_id INTEGER PRIMARY KEY AUTOINCREMENT, room_id INTEGER NOT NULL, guest TEXT NOT NULL,
-    nights INTEGER NOT NULL, persons INTEGER NOT NULL, cost INTEGER NOT NULL, date TEXT NOT NULL,
-    user_id INTEGER NOT NULL DEFAULT 0, checkin TEXT NOT NULL DEFAULT '', arrival TEXT NOT NULL DEFAULT '',
-    breakfast INTEGER NOT NULL DEFAULT 0, transfer INTEGER NOT NULL DEFAULT 0, pay TEXT NOT NULL DEFAULT '',
-    FOREIGN KEY(room_id) REFERENCES rooms(_id))`);
+    phone TEXT NOT NULL DEFAULT '', nights INTEGER NOT NULL, persons INTEGER NOT NULL, cost INTEGER NOT NULL, date TEXT NOT NULL,
+    user_id INTEGER NOT NULL DEFAULT 0, checkin TEXT NOT NULL, checkout TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'booked',
+    paid INTEGER NOT NULL DEFAULT 0, pay TEXT NOT NULL DEFAULT '', breakfast INTEGER NOT NULL DEFAULT 0, transfer INTEGER NOT NULL DEFAULT 0,
+    note TEXT NOT NULL DEFAULT '', FOREIGN KEY(room_id) REFERENCES rooms(_id))`);
   db.run(`CREATE TABLE users (_id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL UNIQUE, pass TEXT NOT NULL,
     role TEXT NOT NULL, full_name TEXT NOT NULL)`);
+  db.run(`CREATE TABLE payments (_id INTEGER PRIMARY KEY AUTOINCREMENT, booking_id INTEGER NOT NULL, amount INTEGER NOT NULL,
+    method TEXT NOT NULL, date TEXT NOT NULL)`);
+  db.run(`CREATE TABLE expenses (_id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, category TEXT NOT NULL,
+    amount INTEGER NOT NULL, date TEXT NOT NULL)`);
+  db.run('CREATE INDEX idx_b_room ON bookings(room_id, checkin, checkout)');
 }
+/* Демо-мәлімет бүгінгі күнге қатысты құрылады: кез келген күні қонақтар, келу және шығу бар */
 async function seed() {
   ROOMS.forEach(r => db.run('INSERT INTO rooms (number,category,floor,beds,price,area,year_repair) VALUES (?,?,?,?,?,?,?)', r));
-  BOOKINGS.forEach(b => db.run('INSERT INTO bookings (room_id,guest,nights,persons,cost,date) VALUES (?,?,?,?,?,?)', b));
-  db.run('INSERT INTO users (username,pass,role,full_name) VALUES (?,?,?,?)', ['admin', await sha('admin', 'admin123'), 'admin', 'Әкімші']);
-  db.run('INSERT INTO users (username,pass,role,full_name) VALUES (?,?,?,?)', ['client', await sha('client', 'client123'), 'client', 'Қонақ Клиентов']);
+  let seedN = 7; const rnd = () => (seedN = (seedN * 16807) % 2147483647) / 2147483647;
+  const t = today(), methods = Object.keys(METHODS);
+  const addStay = (i, r, ci, nights) => {
+    const co = addDays(ci, nights), status = co < t ? 'out' : co === t ? 'in' : ci < t ? 'in' : 'booked', cost = nights * r[4];
+    const paid = status === 'out' ? cost : status === 'in' ? (rnd() < 0.5 ? cost : Math.round(cost * 0.5)) : (rnd() < 0.4 ? Math.round(cost * 0.3) : 0);
+    const g = NAMES[Math.floor(rnd() * NAMES.length)], m = methods[Math.floor(rnd() * 3)];
+    db.run('INSERT INTO bookings (room_id,guest,phone,nights,persons,cost,date,checkin,checkout,status,paid,pay,breakfast,transfer) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      [i + 1, g, '+7 700 ' + String(100 + Math.floor(rnd() * 899)) + ' ' + String(10 + Math.floor(rnd() * 89)) + ' ' + String(10 + Math.floor(rnd() * 89)), nights, 1 + Math.floor(rnd() * r[3]), cost, addDays(ci, -3), ci, co, status, paid, m, rnd() < 0.5 ? 1 : 0, rnd() < 0.25 ? 1 : 0]);
+    if (paid > 0) db.run('INSERT INTO payments (booking_id,amount,method,date) VALUES (last_insert_rowid(),?,?,?)', [paid, m, ci < t ? ci : t]);
+  };
+  ROOMS.forEach((r, i) => {
+    /* әр төртінші нөмірге бүгін келу, келесісіне бүгін шығу беріледі: «Бүгін» экраны бос қалмайды */
+    const special = i % 4 === 0 ? 0 : i % 4 === 1 ? -2 : null;
+    let day = -40 + (i % 5), done = special === null;
+    while (day < 26) {
+      if (!done && day >= special - 1) { addStay(i, r, addDays(t, special), 2); day = special + 2 + Math.floor(rnd() * 3); done = true; continue; }
+      let nights = 1 + Math.floor(rnd() * 4);
+      if (!done) nights = Math.min(nights, special - day);
+      if (nights < 1) { day++; continue; }
+      if (rnd() < 0.72) addStay(i, r, addDays(t, day), nights);
+      day += nights + Math.floor(rnd() * 3);
+    }
+  });
+  db.run("UPDATE rooms SET hk = 'dirty' WHERE _id IN (SELECT room_id FROM bookings WHERE status = 'out' AND checkout >= ?)", [addDays(t, -1)]);
+  db.run("UPDATE rooms SET hk = 'repair' WHERE number = '402'");
+  const cats = ['Электр және су', 'Жалақы', 'Жинау құралдары', 'Жөндеу', 'Маркетинг'];
+  for (let d = -40, k = 0; d <= 0; d += 3, k++) db.run('INSERT INTO expenses (title,category,amount,date) VALUES (?,?,?,?)', [cats[k % 5] + ' төлемі', cats[k % 5], 12000 + Math.floor(rnd() * 90000), addDays(t, d)]);
+  for (const [u, p, role, name] of [['admin', 'admin123', 'admin', 'Әкімші'], ['reception', 'reception123', 'reception', 'Ресепшн Айгүл'], ['maid', 'maid123', 'maid', 'Жинаушы Гүлнар'], ['client', 'client123', 'client', 'Қонақ Клиентов']])
+    db.run('INSERT INTO users (username,pass,role,full_name) VALUES (?,?,?,?)', [u, await sha(u, p), role, name]);
 }
 const toB64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
 const fromB64 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
@@ -192,12 +279,57 @@ function roomsWhere(where, params) {
   return { list: q(sql, params), sql: lit(sql, params).replace(' WHERE', '\nWHERE').replace(' ORDER', '\nORDER') };
 }
 const avgPrice = () => Math.trunc(one('SELECT IFNULL(AVG(price),0) FROM rooms'));
-const bookedIds = () => new Set(q('SELECT DISTINCT room_id FROM bookings').map(r => r.room_id));
 const allRooms = () => q('SELECT * FROM rooms ORDER BY number ASC');
 const roomById = id => q('SELECT * FROM rooms WHERE _id = ?', [id])[0];
-const bookingsOf = id => q('SELECT * FROM bookings WHERE room_id = ? ORDER BY date DESC, _id DESC', [id]);
-const bookingsOfUser = uid => q('SELECT b.*, r.number AS number FROM bookings b JOIN rooms r ON r._id = b.room_id WHERE b.user_id = ? ORDER BY b.date DESC, b._id DESC', [uid]);
+const bookingById = id => q('SELECT b.*, r.number AS number, r.price AS price FROM bookings b JOIN rooms r ON r._id = b.room_id WHERE b._id = ?', [id])[0];
+const bookingsOf = id => q('SELECT * FROM bookings WHERE room_id = ? ORDER BY checkin DESC, _id DESC', [id]);
+const bookingsOfUser = uid => q('SELECT b.*, r.number AS number FROM bookings b JOIN rooms r ON r._id = b.room_id WHERE b.user_id = ? ORDER BY b.checkin DESC', [uid]);
+const withRoom = where => q('SELECT b.*, r.number AS number FROM bookings b JOIN rooms r ON r._id = b.room_id WHERE ' + where + ' ORDER BY b.checkin, r.number');
 const isAdmin = () => !!me && me.role === 'admin';
+const isStaff = () => !!me && (me.role === 'admin' || me.role === 'reception');
+const isMaid = () => !!me && me.role === 'maid';
+
+/* ---- Брондау ережелері (DbHelper.conflicts, isFree, nextFreeDate) ---- */
+const conflicts = (roomId, ci, co, exclude = -1) =>
+  q(`SELECT * FROM bookings WHERE room_id = ? AND ${HOLDS} AND checkin < ? AND checkout > ? AND _id <> ? ORDER BY checkin`, [roomId, co, ci, exclude]);
+function nextFreeDate(roomId, from, nights) {
+  let day = from;
+  for (let i = 0; i < 180; i++) {
+    const c = conflicts(roomId, day, addDays(day, nights));
+    if (!c.length) return day;
+    let jump = day; c.forEach(b => { if (b.checkout > jump) jump = b.checkout; });
+    day = jump === day ? addDays(day, 1) : jump;
+  }
+  return null;
+}
+const availableRooms = (ci, co, persons) => q(`SELECT * FROM rooms WHERE beds >= ? AND hk <> 'repair' AND NOT EXISTS
+  (SELECT 1 FROM bookings b WHERE b.room_id = rooms._id AND b.${HOLDS} AND b.checkin < ? AND b.checkout > ?) ORDER BY price ASC`, [persons, co, ci]);
+const balance = b => b.status === 'cancelled' ? 0 : Math.max(0, b.cost - b.paid);
+function checkIn(id) { run("UPDATE bookings SET status = 'in' WHERE _id = ? AND status = 'booked'", [id]); }
+function checkOut(id) {
+  const b = bookingById(id); if (!b) return;
+  run("UPDATE bookings SET status = 'out' WHERE _id = ? AND status = 'in'", [id]);
+  run("UPDATE rooms SET hk = 'dirty' WHERE _id = ?", [b.room_id]);
+}
+const cancelBooking = id => run("UPDATE bookings SET status = 'cancelled' WHERE _id = ? AND status = 'booked'", [id]);
+function addPayment(id, amount, method) {
+  const b = bookingById(id); const a = Math.min(amount, balance(b)); if (a <= 0) return 0;
+  run('INSERT INTO payments (booking_id,amount,method,date) VALUES (?,?,?,?)', [id, a, method, today()]);
+  run('UPDATE bookings SET paid = paid + ? WHERE _id = ?', [a, id]); return a;
+}
+
+/* ---- KPI (occupancy, ADR, RevPAR) ---- */
+function soldNights(from, to) {
+  return q(`SELECT checkin, checkout FROM bookings WHERE status <> 'cancelled' AND checkin < ? AND checkout > ?`, [to, from])
+    .reduce((a, b) => a + Math.max(0, daysBetween(b.checkin > from ? b.checkin : from, b.checkout < to ? b.checkout : to)), 0);
+}
+function kpi(from, to) {
+  const rooms = one('SELECT COUNT(*) FROM rooms'), days = daysBetween(from, to);
+  const rev = one("SELECT IFNULL(SUM(cost),0) FROM bookings WHERE status <> 'cancelled' AND checkin >= ? AND checkin < ?", [from, to]);
+  const nights = one("SELECT IFNULL(SUM(nights),0) FROM bookings WHERE status <> 'cancelled' AND checkin >= ? AND checkin < ?", [from, to]);
+  return { occ: rooms && days ? Math.round(soldNights(from, to) * 100 / (rooms * days)) : 0, adr: nights ? Math.round(rev / nights) : 0, revpar: rooms && days ? Math.round(rev / (rooms * days)) : 0, rev, nights };
+}
+const forecast = n => Array.from({ length: n }, (_, i) => { const d = addDays(today(), i); return one(`SELECT COUNT(*) FROM bookings WHERE ${HOLDS} AND checkin <= ? AND checkout > ?`, [d, d]); });
 
 /* ====== Көмекшілер ====== */
 const $ = s => document.querySelector(s);
@@ -205,7 +337,7 @@ const money = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const log = (tag, msg) => console.log('[' + tag + '] ' + msg);
-function toast(t) { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; e.setAttribute('role', 'status'); document.body.appendChild(e); setTimeout(() => e.remove(), 2600); }
+function toast(t) { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; e.setAttribute('role', 'status'); document.body.appendChild(e); setTimeout(() => e.remove(), 2800); }
 function countUp(el, to, fmt = money) {
   if (reduce || to <= 0) { el.textContent = fmt(to); return; }
   const t0 = performance.now();
@@ -217,33 +349,35 @@ function sheet(html, onMount) {
   s.addEventListener('click', e => { if (e.target === s) s.remove(); });
   document.body.appendChild(s); onMount && onMount(s); return s;
 }
-/* ToneGenerator баламасы: сәтті брондаудан кейін қысқа дыбыс */
-function beep() {
-  try {
-    const A = window.AudioContext || window.webkitAudioContext, c = new A(), o = c.createOscillator(), g = c.createGain();
-    o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.18);
-  } catch (e) { /* дыбыс рұқсат етілмеген */ }
-}
-const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const extras = b => [b.breakfast ? 'таңғы ас' : '', b.transfer ? 'трансфер' : '', b.pay === 'card' ? 'карта' : b.pay === 'cash' ? 'қолма-қол' : ''].filter(Boolean).join(', ');
+function beep() { try { const A = window.AudioContext || window.webkitAudioContext, c = new A(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.18); } catch (e) { /* дыбыс рұқсат етілмеген */ } }
+const bar = (back, title) => `<div class="bar">${back ? '<button class="icon" id="back" aria-label="Артқа">‹</button>' : '<span style="width:44px"></span>'}<h1>${title}</h1><span style="width:44px"></span></div>`;
+const goBack = () => history.length > 1 ? history.back() : go('#/');
+const pill = st => `<span class="pill ${st}">${STATUS_NAME[st] || st}</span>`;
 
-/* ====== Сессия (SharedPreferences баламасы: localStorage) ====== */
+/* ====== Сессия ====== */
 function loadSession() { try { me = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) { me = null; } }
 function saveSession(u) { me = u; try { localStorage.setItem(SESSION_KEY, JSON.stringify(u)); } catch (e) { /* жеке режим */ } }
 function logout() { me = null; try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* ештеңе */ } log('HOTEL_LOGIN', 'Шықты'); go('#/'); route(); }
 
 /* ====== Экрандар ====== */
 const app = $('#app');
-const st = { mode: 0, category: CATEGORIES[0], floor: '', price: '', applied: { mode: 0 }, statTab: 0, register: false };
+const st = { mode: 0, category: CATEGORIES[0], floor: '', price: '', applied: { mode: 0 }, statTab: 0, cashTab: 1, register: false };
 
 function route() {
   const h = location.hash || '#/';
   window.scrollTo(0, 0);
   stop3d();
   if (!me) return viewLogin();
+  if (isMaid() && !h.startsWith('#/hk')) { if (h !== '#/hk') go('#/hk'); return viewHk(); }
   if (h.startsWith('#/room/')) viewRoom(+h.slice(7));
+  else if (h.startsWith('#/b/')) viewBooking(+h.slice(4));
   else if (h === '#/stats' && isAdmin()) viewStats();
+  else if (h === '#/cash' && isAdmin()) viewCash();
   else if (h === '#/add' && isAdmin()) viewAdd();
+  else if (h === '#/cal' && isStaff()) viewCal();
+  else if (h === '#/today' && isStaff()) viewToday();
+  else if (h === '#/hk' && isStaff()) viewHk();
+  else if (h === '#/avail') viewAvail();
   else if (h === '#/my') viewMy();
   else if (h === '#/3d') view3d();
   else if (h === '#/video') viewVideo();
@@ -266,13 +400,13 @@ function resultTitle(r) {
   return `Барлығы: ${n} нөмір, ${SORT_NAMES[sortIdx].toLowerCase()}`;
 }
 
-/* ---- Кіру экраны (LoginActivity) ---- */
+/* ---- Кіру ---- */
 function viewLogin() {
   const reg = st.register;
   app.innerHTML = `
   <div class="in login">
-  <p class="big" style="margin-top:56px">Қонақүй</p>
-  <p class="lead">Нөмірлер мен брондауларды есепке алу.<br>${reg ? 'Жаңа клиент аккаунтын жасаңыз.' : 'Жалғастыру үшін жүйеге кіріңіз.'}</p>
+  <p class="big" style="margin-top:56px">Қонақүй <small class="pro">Pro</small></p>
+  <p class="lead">Қонақүйді басқару жүйесі.<br>${reg ? 'Жаңа клиент аккаунтын жасаңыз.' : 'Жалғастыру үшін жүйеге кіріңіз.'}</p>
   <form id="lf" autocomplete="off">
     ${reg ? '<div class="field"><label for="lname">Аты-жөні</label><input id="lname" autocomplete="name"></div>' : ''}
     <div class="field"><label for="lu">Логин</label><input id="lu" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"></div>
@@ -280,7 +414,7 @@ function viewLogin() {
     <div class="btnrow" style="flex-direction:column"><button class="btn" type="submit" id="lgo">${reg ? 'Тіркелу' : 'Кіру'}</button>
     <button class="btn ghost" type="button" id="ltoggle">${reg ? 'Кіру экранына оралу' : 'Тіркелу'}</button></div>
   </form>
-  ${reg ? '' : '<div class="glass sql" style="margin-top:20px">Демо-аккаунттар\nadmin / admin123: әкімші\nclient / client123: клиент</div><p class="cap">Әкімші барлығын басқарады. Клиент нөмірлерді қарап, өз брондауларын жасайды.</p>'}
+  ${reg ? '' : '<div class="glass sql" style="margin-top:20px">Демо-аккаунттар\nadmin / admin123: иесі\nreception / reception123: ресепшн\nmaid / maid123: жинаушы\nclient / client123: клиент</div><p class="cap">Иесі барлығын басқарады, ресепшн қаржысыз жұмыс істейді, жинаушыға тек жинау тізімі, клиент нөмір іздеп брондайды.</p>'}
   </div>`;
   $('#ltoggle').onclick = () => { st.register = !reg; viewLogin(); };
   $('#lf').onsubmit = async e => {
@@ -305,29 +439,39 @@ function viewLogin() {
   };
 }
 
-/* ---- Негізгі экран (MainActivity) ---- */
+/* ---- Негізгі экран ---- */
+function roomState(r, occ, arr) { return occ[r._id] ? 'in' : arr[r._id] ? 'arr' : ''; }
 function viewMain() {
-  const r = currentQuery(), booked = bookedIds(), shown = new Set(r.list.map(x => x._id));
-  const total = one('SELECT COUNT(*) FROM rooms'), nb = one('SELECT COUNT(*) FROM bookings'), busy = one('SELECT COUNT(DISTINCT room_id) FROM bookings');
-  const load = total ? Math.round(busy * 100 / total) : 0;
+  const t = today(), r = currentQuery(), shown = new Set(r.list.map(x => x._id));
+  const occ = {}, arr = {};
+  q(`SELECT room_id, status, checkin FROM bookings WHERE ${HOLDS} AND checkin <= ? AND checkout > ?`, [t, t]).forEach(b => { if (b.status === 'in') occ[b.room_id] = 1; });
+  q(`SELECT room_id FROM bookings WHERE status = 'booked' AND checkin = ?`, [t]).forEach(b => { arr[b.room_id] = 1; });
+  const total = one('SELECT COUNT(*) FROM rooms'), nOcc = Object.keys(occ).length, load = total ? Math.round(nOcc * 100 / total) : 0;
   const floors = [...new Set(allRooms().map(x => x.floor))].sort((a, b) => b - a);
-  const board = floors.map(f => `<span class="fl">${f}-қабат</span>` + allRooms().filter(x => x.floor === f).slice(0, 4).map(x =>
-    `<button class="tile ${booked.has(x._id) ? 'on' : ''} ${shown.has(x._id) ? '' : 'dim'}" data-room="${x._id}" aria-label="Нөмір ${esc(x.number)}, ${booked.has(x._id) ? 'брондалған' : 'бос'}">${esc(x.number)}</button>`).join('')).join('');
-  const m = st.mode, rev = one('SELECT IFNULL(SUM(cost),0) FROM bookings');
+  const board = floors.map(f => `<span class="fl">${f}-қабат</span>` + allRooms().filter(x => x.floor === f).slice(0, 4).map(x => {
+    const s = roomState(x, occ, arr), hk = x.hk === 'repair' ? 'repair' : x.hk === 'dirty' ? 'dirty' : '';
+    return `<button class="tile ${s} ${hk} ${shown.has(x._id) ? '' : 'dim'}" data-room="${x._id}" aria-label="Нөмір ${esc(x.number)}, ${s === 'in' ? 'орналасқан' : s === 'arr' ? 'бүгін келеді' : 'бос'}">${esc(x.number)}<small>${s === 'in' ? 'тұр' : s === 'arr' ? 'келеді' : hk === 'dirty' ? 'жинау' : hk === 'repair' ? 'жөндеу' : 'бос'}</small></button>`;
+  }).join('')).join('');
+  const m = st.mode, quick = [['Бос нөмір', '#/avail', true]];
+  if (isStaff()) quick.unshift(['Күнтізбе', '#/cal', true], ['Бүгін', '#/today', true], ['Жинау', '#/hk', true]);
+  if (isAdmin()) quick.push(['Касса', '#/cash', true]);
+  if (!isStaff()) quick.push(['Менің брондауларым', '#/my', true]);
+  const arrN = one("SELECT COUNT(*) FROM bookings WHERE status = 'booked' AND checkin = ?", [t]), depN = one("SELECT COUNT(*) FROM bookings WHERE status = 'in' AND checkout = ?", [t]);
   app.innerHTML = `
-  <div class="bar"><h1>Қонақүй<small>${esc(me.role === 'admin' ? 'әкімші' : 'клиент')}: ${esc(me.full_name)}</small></h1><span>${isAdmin() ? '<button class="icon" id="bStats" aria-label="Статистика">▥</button> ' : ''}<button class="icon" id="bVideo" aria-label="Бейне">▶</button> <button class="icon" id="bMenu" aria-label="Мәзір">⋯</button></span></div>
+  <div class="bar"><h1>Қонақүй<small>${esc(ROLE_NAME[me.role])}: ${esc(me.full_name)}</small></h1><span>${isAdmin() ? '<button class="icon" id="bStats" aria-label="Статистика">▥</button> ' : ''}<button class="icon" id="bVideo" aria-label="Бейне">▶</button> <button class="icon" id="bMenu" aria-label="Мәзір">⋯</button></span></div>
   <div class="in">
-  <p class="big">${total} нөмір, ${nb} брондау.</p>
+  <p class="big">Бүгін ${load} %.</p>
+  <div class="chips">${quick.map(c => `<button class="chip" data-go="${c[1]}">${c[0]}</button>`).join('')}</div>
+  <p class="cap">${pretty(t)}: ${arrN} келеді, ${depN} кетеді, ${nOcc} нөмір жиналмаған. Алтын түс: тұрып жатыр, контур: бүгін келеді.</p>
   <div class="board" role="group" aria-label="Қонақүй шахматкасы">${board}</div>
-  <p class="cap">Толтырылған плитка: брондалған нөмір. Контур: бос нөмір. Басу: нөмірді ашу.</p>
-  ${isAdmin() ? `<div class="glass rows" style="margin-top:16px">
+  <div class="glass rows" style="margin-top:16px">
     <div><span>Орташа баға, тг</span><b>${money(avgPrice())}</b></div>
-    <div><span>Брондалған нөмір</span><b>${busy} / ${total}, ${load} %</b></div>
-    <div><span>Табыс, тг</span><b id="rev">${money(rev)}</b></div>
-  </div>` : `<div class="glass rows" style="margin-top:16px"><div><span>Орташа баға, тг</span><b>${money(avgPrice())}</b></div><div><span>Брондалған нөмір</span><b>${busy} / ${total}</b></div></div>`}
+    <div><span>Бүгін бос емес</span><b>${nOcc} / ${total}, ${load} %</b></div>
+    ${isAdmin() ? `<div><span>Табыс, тг</span><b id="rev">${money(one('SELECT IFNULL(SUM(paid),0) FROM bookings'))}</b></div>` : ''}
+  </div>
   <h2 class="h2">Іздеу</h2>
   <div class="tabs" role="tablist">
-    ${['Санат', 'Қабат пен баға', 'Орташадан арзан'].map((t, i) => `<button role="tab" aria-selected="${m === i + 1 || (m === 0 && i === 0)}" data-tab="${i}">${t}</button>`).join('')}
+    ${['Санат', 'Қабат пен баға', 'Орташадан арзан'].map((tt, i) => `<button role="tab" aria-selected="${m === i + 1 || (m === 0 && i === 0)}" data-tab="${i}">${tt}</button>`).join('')}
   </div>
   <p class="cap" id="hint"></p>
   <div id="inputs"></div>
@@ -336,16 +480,17 @@ function viewMain() {
   <h2 class="h2" style="font-size:clamp(1.5rem,7vw,2rem)">${esc(resultTitle(r))}</h2>
   <div class="glass sql" aria-label="SQL сұранысы">${esc(r.sql)}</div>
   <p class="cap" style="margin:8px 0 14px">Басу: нөмір туралы толық мәлімет және брондаулар.</p>
-  <div class="stack">${r.list.length ? r.list.map(x => `<button class="room" data-room="${x._id}"><span class="n">${esc(x.number)}</span><span><span class="c">${esc(x.category)}</span><span class="s">${x.floor}-қабат, ${x.beds} төсек, ${x.area} м²</span></span><span class="p">${money(x.price)} тг<span class="s ${booked.has(x._id) ? 'b' : ''}">${booked.has(x._id) ? 'брондалған' : 'бос'}</span></span></button>`).join('') : '<div class="glass empty">Сұранысқа сәйкес нөмір табылмады.</div>'}</div>
+  <div class="stack">${r.list.length ? r.list.map(x => { const s = roomState(x, occ, arr); return `<button class="room" data-room="${x._id}"><span class="n">${esc(x.number)}</span><span><span class="c">${esc(x.category)}</span><span class="s">${x.floor}-қабат, ${x.beds} төсек, ${x.area} м²</span></span><span class="p">${money(x.price)} тг<span class="s ${s ? 'b' : ''}">${s === 'in' ? 'орналасқан' : s === 'arr' ? 'бүгін келеді' : x.hk === 'repair' ? 'жөндеуде' : x.hk === 'dirty' ? 'жинау керек' : 'бос'}</span></span></button>`; }).join('') : '<div class="glass empty">Сұранысқа сәйкес нөмір табылмады.</div>'}</div>
   </div>
-  <button class="btn fab" id="bBottom">${isAdmin() ? 'Нөмір қосу' : 'Менің брондауларым'}</button>`;
-  if ($('#rev')) countUp($('#rev'), rev);
+  ${isStaff() ? '<button class="btn fab" id="bBottom">Жаңа бронь</button>' : '<button class="btn fab" id="bBottom">Бос нөмір іздеу</button>'}`;
+  if ($('#rev')) countUp($('#rev'), one('SELECT IFNULL(SUM(paid),0) FROM bookings'));
   drawInputs();
   app.querySelectorAll('[data-room]').forEach(b => b.onclick = () => go('#/room/' + b.dataset.room));
+  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { st.mode = +b.dataset.tab + 1; if (st.mode === 3) { st.applied = { mode: 3 }; } viewMain(); });
   if ($('#bStats')) $('#bStats').onclick = () => go('#/stats');
   $('#bVideo').onclick = () => go('#/video');
-  $('#bBottom').onclick = () => go(isAdmin() ? '#/add' : '#/my');
+  $('#bBottom').onclick = () => go(isStaff() ? '#/cal' : '#/avail');
   $('#bMenu').onclick = openMenu;
   $('#bAll').onclick = () => { st.mode = 0; st.applied = { mode: 0 }; viewMain(); };
   $('#sort').onchange = e => { sortIdx = +e.target.value; viewMain(); };
@@ -375,17 +520,19 @@ function find() {
   viewMain();
 }
 
-/* ---- Мәзір және ішкі мәзір «Деректер» (рөлге қарай) ---- */
+/* ---- Мәзір ---- */
 function openMenu() {
   const adm = isAdmin();
   const s = sheet(`<h3>Мәзір</h3><div class="menu">
-    <button data-a="3d">3D шахматка</button><button data-a="video">Бейне</button>
-    ${adm ? '' : '<button data-a="my">Менің брондауларым</button>'}
+    ${isStaff() ? '<button data-a="cal">Күнтізбе</button><button data-a="today">Бүгін</button><button data-a="hk">Жинау</button>' : ''}
+    <button data-a="avail">Бос нөмір іздеу</button><button data-a="3d">3D шахматка</button><button data-a="video">Бейне</button>
+    ${adm ? '<button data-a="cash">Касса</button><button data-a="stats">Статистика және KPI</button>' : ''}
+    ${isStaff() ? '' : '<button data-a="my">Менің брондауларым</button>'}
     ${adm ? '<button data-a="data">Деректер ›</button>' : ''}
     <button data-a="out">Шығу</button></div>`);
   s.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
     const a = b.dataset.a; s.remove();
-    ({ '3d': () => go('#/3d'), video: () => go('#/video'), my: () => go('#/my'), data: dataMenu, out: logout })[a]();
+    ({ cal: () => go('#/cal'), today: () => go('#/today'), hk: () => go('#/hk'), avail: () => go('#/avail'), '3d': () => go('#/3d'), video: () => go('#/video'), cash: () => go('#/cash'), stats: () => go('#/stats'), my: () => go('#/my'), data: dataMenu, out: logout })[a]();
   });
 }
 function dataMenu() {
@@ -396,25 +543,22 @@ function dataMenu() {
   s.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { s.remove(); ({ add: () => go('#/add'), old: deleteOld, exp: exportReport, imp: importReport, reset: resetData })[b.dataset.a](); });
 }
 function reportCsv() {
-  let s = '# Қонақүй: есеп\n# нөмір саны;' + one('SELECT COUNT(*) FROM rooms') + '\n# брондау саны;' + one('SELECT COUNT(*) FROM bookings') + '\n# орташа баға;' + avgPrice() + '\n# жалпы табыс;' + one('SELECT IFNULL(SUM(cost),0) FROM bookings') + '\nnumber;category;floor;beds;price;area;year_repair;bookings;revenue\n';
-  q('SELECT r.number, r.category, r.floor, r.beds, r.price, r.area, r.year_repair, COUNT(b._id) AS n, IFNULL(SUM(b.cost),0) AS s FROM rooms r LEFT JOIN bookings b ON b.room_id = r._id GROUP BY r._id ORDER BY r.number')
+  let s = '# Қонақүй Pro: есеп\n# нөмір саны;' + one('SELECT COUNT(*) FROM rooms') + '\n# брондау саны;' + one("SELECT COUNT(*) FROM bookings WHERE status <> 'cancelled'") + '\n# орташа баға;' + avgPrice() + '\n# түскен ақша;' + one('SELECT IFNULL(SUM(paid),0) FROM bookings') + '\nnumber;category;floor;beds;price;area;year_repair;bookings;revenue\n';
+  q("SELECT r.number, r.category, r.floor, r.beds, r.price, r.area, r.year_repair, COUNT(b._id) AS n, IFNULL(SUM(b.cost),0) AS s FROM rooms r LEFT JOIN bookings b ON b.room_id = r._id AND b.status <> 'cancelled' GROUP BY r._id ORDER BY r.number")
     .forEach(r => { s += Object.values(r).join(';') + '\n'; });
   return s;
 }
 function exportReport() {
-  const csv = reportCsv();
-  const a = document.createElement('a');
+  const csv = reportCsv(), a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
   a.download = 'hotel_report.csv'; document.body.appendChild(a); a.click(); a.remove();
-  log('HOTEL_UI', 'Есеп файлға жазылды: hotel_report.csv, ' + csv.length + ' таңба');
-  toast('Есеп hotel_report.csv файлына сақталды');
+  log('HOTEL_UI', 'Есеп файлға жазылды: hotel_report.csv, ' + csv.length + ' таңба'); toast('Есеп hotel_report.csv файлына сақталды');
 }
 function importReport() {
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.csv,text/csv,text/plain';
   inp.onchange = () => {
-    const f = inp.files[0]; if (!f) return;
-    const rd = new FileReader();
-    rd.onload = () => { log('HOTEL_UI', 'Файл оқылды: ' + f.name + ', ' + rd.result.length + ' таңба'); sheet(`<h3>${esc(f.name)}</h3><div class="glass sql" style="max-height:50vh;overflow:auto">${esc(String(rd.result).replace(/^﻿/, '').slice(0, 4000))}</div><div class="btnrow"><button class="btn" id="ok">Жабу</button></div>`, s => { s.querySelector('#ok').onclick = () => s.remove(); }); };
+    const f = inp.files[0]; if (!f) return; const rd = new FileReader();
+    rd.onload = () => { log('HOTEL_UI', 'Файл оқылды: ' + f.name); sheet(`<h3>${esc(f.name)}</h3><div class="glass sql" style="max-height:50vh;overflow:auto">${esc(String(rd.result).replace(/^﻿/, '').slice(0, 4000))}</div><div class="btnrow"><button class="btn" id="ok">Жабу</button></div>`, s => { s.querySelector('#ok').onclick = () => s.remove(); }); };
     rd.readAsText(f);
   };
   inp.click();
@@ -426,88 +570,96 @@ function deleteOld() {
   s.querySelector('#no').onclick = () => s.remove();
   s.querySelector('#yes').onclick = () => {
     const y = s.querySelector('#yr').value.trim(); if (!/^\d{4}$/.test(y)) return toast('Жылды сан түрінде жазыңыз');
+    run('DELETE FROM payments WHERE booking_id IN (SELECT _id FROM bookings WHERE room_id IN (SELECT _id FROM rooms WHERE year_repair < ?))', [+y]);
     run('DELETE FROM bookings WHERE room_id IN (SELECT _id FROM rooms WHERE year_repair < ?)', [+y]);
     const n = one('SELECT COUNT(*) FROM rooms WHERE year_repair < ?', [+y]);
     run('DELETE FROM rooms WHERE year_repair < ?', [+y]); s.remove(); toast(n + ' нөмір жойылды'); route();
   };
 }
 async function resetDataNow() {
-  db.run('DROP TABLE IF EXISTS bookings'); db.run('DROP TABLE IF EXISTS rooms'); db.run('DROP TABLE IF EXISTS users');
+  ['payments', 'expenses', 'bookings', 'rooms', 'users'].forEach(t => db.run('DROP TABLE IF EXISTS ' + t));
   createSchema(); await seed(); save(); st.mode = 0; st.applied = { mode: 0 };
   const u = q('SELECT _id, username, role, full_name FROM users WHERE username = ?', [me.username])[0];
   if (u) saveSession({ id: u._id, username: u.username, role: u.role, full_name: u.full_name });
 }
 function resetData() {
-  const s = sheet(`<h3>Бастапқы мәліметтер</h3><p class="cap">База бастапқы 16 нөмір және 12 брондау күйіне келтіріледі. Жалғастырамыз ба?</p>
+  const s = sheet(`<h3>Бастапқы мәліметтер</h3><p class="cap">База демо-күйге келтіріледі: 16 нөмір және бүгінгі күнге қатысты брондаулар. Жалғастырамыз ба?</p>
     <div class="btnrow"><button class="btn ghost" id="no">Болдырмау</button><button class="btn" id="yes">Келтіру</button></div>`);
   s.querySelector('#no').onclick = () => s.remove();
   s.querySelector('#yes').onclick = async () => { await resetDataNow(); s.remove(); toast('База қалпына келтірілді'); route(); };
 }
 
-/* ---- Нөмір (RoomActivity) ---- */
-function bkRow(b, mine) {
-  const ex = extras(b), when = b.checkin ? `${esc(b.checkin)} ${esc(b.arrival)}` : esc(b.date);
-  const canDel = isAdmin() || b.user_id === me.id;
-  return `<div class="bk"><span><b>${esc(b.guest)}</b><br><span class="cap">${when}, ${b.nights} тәулік, ${b.persons} адам${ex ? '<br>' + esc(ex) : ''}</span></span><span><b>${money(b.cost)} тг</b><br>${canDel ? `<button class="icon" style="width:36px;height:36px;font-size:16px;margin-top:4px" data-del="${b._id}" aria-label="Брондауды жою">✕</button>` : ''}</span></div>`;
+/* ---- Нөмір ---- */
+function bkRow(b) {
+  const guest = isStaff() || b.user_id === me.id;
+  return `<button class="bk bkbtn" data-b="${b._id}"><span><b>${esc(b.guest)}</b><br><span class="cap">${pretty(b.checkin)} → ${pretty(b.checkout)}, ${b.nights} түн, ${b.persons} адам</span><br>${pill(b.status)}</span><span><b>${money(b.cost)} тг</b><br><span class="cap">${guest ? (balance(b) ? 'қарыз ' + money(balance(b)) : b.status === 'cancelled' ? '' : 'төленген') : ''}</span></span></button>`;
 }
-function bindBkDelete() {
-  app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
-    const s = sheet(`<h3>Брондауды жою</h3><p class="cap">Брондау жойылады. Жалғастырамыз ба?</p><div class="btnrow"><button class="btn ghost" id="no">Болдырмау</button><button class="btn danger" id="yes">Жою</button></div>`);
-    s.querySelector('#no').onclick = () => s.remove();
-    s.querySelector('#yes').onclick = () => { run('DELETE FROM bookings WHERE _id = ?', [+b.dataset.del]); s.remove(); toast('Брондау жойылды'); route(); };
-  });
-}
+const bindBk = () => app.querySelectorAll('[data-b]').forEach(b => b.onclick = () => go('#/b/' + b.dataset.b));
 function viewRoom(id) {
   const r = roomById(id);
   if (!r) { toast('Нөмір табылмады'); return go('#/'); }
-  const all = bookingsOf(id), bs = isAdmin() ? all : all.filter(b => b.user_id === me.id);
-  const nights = bs.reduce((a, b) => a + b.nights, 0), sum = bs.reduce((a, b) => a + b.cost, 0);
+  const all = bookingsOf(id), bs = isStaff() ? all : all.filter(b => b.user_id === me.id);
+  const sum = bs.filter(b => b.status !== 'cancelled').reduce((a, b) => a + b.cost, 0);
   log('HOTEL_ROOM', 'Ашылған нөмірдің _id = ' + r._id + ' (Serializable: №' + r.number + ')');
-  app.innerHTML = `
-  <div class="bar"><button class="icon" id="back" aria-label="Артқа">‹</button><h1>Нөмір туралы</h1><span style="width:44px"></span></div>
+  app.innerHTML = `${bar(true, 'Нөмір туралы')}
   <div class="in">
   <p class="hero-n">№${esc(r.number)}</p>
-  <p style="margin:6px 0 0;font-size:22px;font-weight:600">${esc(r.category)}</p>
+  <p style="margin:6px 0 0;font-size:22px;font-weight:600">${esc(r.category)} ${r.hk === 'dirty' ? '<span class="pill dirty">жинау керек</span>' : r.hk === 'repair' ? '<span class="pill cancelled">жөндеуде</span>' : ''}</p>
   <p class="price">${money(r.price)} тг</p>
   <p class="cap">тәулігіне, бір төсекке ${money(Math.trunc(r.price / r.beds))} тг</p>
   <div class="glass spec"><div><b>${r.floor}</b><span class="cap">қабат</span></div><div><b>${r.beds}</b><span class="cap">төсек</span></div><div><b>${r.area} м²</b><span class="cap">ауданы</span></div><div><b>${r.year_repair}</b><span class="cap">жөндеу</span></div></div>
   <button class="btn" id="book" style="width:100%">Брондау қосу</button>
   ${isAdmin() ? '<div class="btnrow"><button class="btn ghost" id="edit">Бағаны өзгерту</button><button class="btn danger" id="del">Нөмірді жою</button></div>' : ''}
-  <h2 class="h2">${isAdmin() ? 'Брондаулар' : 'Менің брондауларым'}</h2>
-  <p class="cap" style="margin:-6px 0 12px">${bs.length} брондау, ${nights} тәулік, барлығы ${money(sum)} тг</p>
-  <div class="glass">${bs.length ? bs.map(b => bkRow(b)).join('') : '<div class="empty">Брондаулар әлі жоқ.</div>'}</div>
+  ${isStaff() ? `<div class="btnrow"><button class="btn ghost" id="hk">${r.hk === 'clean' ? 'Лас деп белгілеу' : 'Таза деп белгілеу'}</button></div>` : ''}
+  <h2 class="h2">${isStaff() ? 'Брондаулар' : 'Менің брондауларым'}</h2>
+  <p class="cap" style="margin:-6px 0 12px">${bs.length} жазба, құны ${money(sum)} тг</p>
+  <div class="glass">${bs.length ? bs.map(bkRow).join('') : '<div class="empty">Брондаулар әлі жоқ.</div>'}</div>
   </div>`;
-  $('#back').onclick = () => history.length > 1 ? history.back() : go('#/');
-  $('#book').onclick = () => bookDialog(r);
+  $('#back').onclick = goBack;
+  $('#book').onclick = () => bookDialog(r, today());
   if (isAdmin()) { $('#edit').onclick = () => editDialog(r); $('#del').onclick = () => confirmDelete(r); }
-  bindBkDelete();
+  if (isStaff()) $('#hk').onclick = () => { run('UPDATE rooms SET hk = ? WHERE _id = ?', [r.hk === 'clean' ? 'dirty' : 'clean', r._id]); route(); };
+  bindBk();
 }
-function bookDialog(r) {
+
+/* ---- Брондау диалогы (BookingDialog): қос брондауға тыйым ---- */
+function bookDialog(r, from, afterSave) {
   const s = sheet(`<h3>Брондау қосу</h3><p class="cap">Нөмір ${esc(r.number)}, ${money(r.price)} тг тәулігіне, төсек: ${r.beds}</p>
-    <div class="field"><label for="g">Қонақтың аты-жөні</label><input id="g" autocomplete="off" value="${isAdmin() ? '' : esc(me.full_name)}"></div>
-    <div class="two"><div class="field"><label for="dt">Күні (DatePicker)</label><input id="dt" type="date" value="${todayStr()}"></div><div class="field"><label for="tm">Уақыты (TimePicker)</label><input id="tm" type="time" value="14:00"></div></div>
+    <div class="field"><label for="g">Қонақтың аты-жөні</label><input id="g" autocomplete="off" value="${isStaff() ? '' : esc(me.full_name)}"></div>
+    <div class="two"><div class="field"><label for="ph">Телефон</label><input id="ph" inputmode="tel" placeholder="+7 7xx xxx xx xx"></div><div class="field"><label for="p">Адам саны</label><input id="p" inputmode="numeric" value="1"></div></div>
+    <div class="two"><div class="field"><label for="dt">Келу күні</label><input id="dt" type="date" value="${from}" min="${today()}"></div><div class="field"><label for="tm">Уақыты</label><input id="tm" type="time" value="14:00"></div></div>
     <div class="field"><label for="n" id="nl">Тәулік: 1</label><input id="n" type="range" min="1" max="30" value="1"></div>
-    <div class="field"><label for="p">Адам саны</label><input id="p" inputmode="numeric"></div>
     <label class="chk"><input type="checkbox" id="bf"> Таңғы ас кіреді</label>
     <button type="button" class="tgl" id="tr" aria-pressed="false">Әуежайдан трансфер: жоқ</button>
-    <div class="radios" role="radiogroup" aria-label="Төлем тәсілі"><label><input type="radio" name="pay" value="cash" checked> Қолма-қол</label><label><input type="radio" name="pay" value="card"> Карта</label></div>
-    <div class="cost" id="cost">Құны: 0 тг</div>
+    <div class="radios" role="radiogroup" aria-label="Төлем тәсілі"><label><input type="radio" name="pay" value="cash" checked> Қолма-қол</label><label><input type="radio" name="pay" value="card"> Карта</label><label><input type="radio" name="pay" value="kaspi"> Kaspi</label></div>
+    <div class="cost" id="cost">Құны: 0 тг</div><p class="cap" id="conf" style="color:var(--warn)"></p>
     <div class="btnrow"><button class="btn ghost" id="no">Болдырмау</button><button class="btn" id="yes">Қосу</button></div>`);
-  const upd = () => { const n = +s.querySelector('#n').value; s.querySelector('#nl').textContent = 'Тәулік: ' + n; s.querySelector('#cost').textContent = `Құны: ${n} × ${money(r.price)} = ${money(n * r.price)} тг`; };
-  s.querySelector('#n').oninput = upd; upd();
+  const upd = () => {
+    const n = +s.querySelector('#n').value, ci = s.querySelector('#dt').value || from;
+    s.querySelector('#nl').textContent = 'Тәулік: ' + n;
+    s.querySelector('#cost').textContent = `Құны: ${n} × ${money(r.price)} = ${money(n * r.price)} тг (шығу ${pretty(addDays(ci, n))})`;
+    const c = conflicts(r._id, ci, addDays(ci, n)), conf = s.querySelector('#conf'), yes = s.querySelector('#yes');
+    if (c.length || r.hk === 'repair') {
+      const nf = nextFreeDate(r._id, ci, n);
+      conf.textContent = r.hk === 'repair' ? 'Нөмір жөндеуде' : `Бұл күндері бос емес (${esc(c[0].guest)}, ${pretty(c[0].checkin)} → ${pretty(c[0].checkout)}). Жақын бос күн: ${nf ? pretty(nf) : 'жоқ'}`;
+      yes.disabled = true;
+    } else { conf.textContent = ''; yes.disabled = false; }
+  };
+  s.querySelector('#n').oninput = upd; s.querySelector('#dt').oninput = upd; upd();
   const tr = s.querySelector('#tr');
   tr.onclick = () => { const on = tr.getAttribute('aria-pressed') !== 'true'; tr.setAttribute('aria-pressed', on); tr.textContent = 'Әуежайдан трансфер: ' + (on ? 'иә' : 'жоқ'); };
   s.querySelector('#no').onclick = () => s.remove();
   s.querySelector('#yes').onclick = () => {
-    const g = s.querySelector('#g').value.trim(), n = +s.querySelector('#n').value, p = s.querySelector('#p').value.trim();
+    const g = s.querySelector('#g').value.trim(), n = +s.querySelector('#n').value, p = s.querySelector('#p').value.trim(), ci = s.querySelector('#dt').value;
     if (!g) return toast('Қонақтың аты-жөнін жазыңыз');
-    if (!/^\d+$/.test(p)) return toast('Адам санын сан түрінде жазыңыз');
-    if (+p < 1 || +p > r.beds) return toast(`Адам саны төсек санынан аспауы керек (${r.beds})`);
-    const dt = s.querySelector('#dt').value || todayStr(), tm = s.querySelector('#tm').value || '14:00';
+    if (!/^\d+$/.test(p) || +p < 1 || +p > r.beds) return toast(`Адам саны 1 мен ${r.beds} аралығында болуы керек`);
+    if (!ci) return toast('Келу күнін таңдаңыз');
+    if (conflicts(r._id, ci, addDays(ci, n)).length) return toast('Бұл күндері нөмір бос емес');
     const pay = s.querySelector('input[name=pay]:checked').value, bf = s.querySelector('#bf').checked ? 1 : 0, trf = tr.getAttribute('aria-pressed') === 'true' ? 1 : 0;
-    run('INSERT INTO bookings (room_id,guest,nights,persons,cost,date,user_id,checkin,arrival,breakfast,transfer,pay) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', [r._id, g, n, +p, n * r.price, todayStr(), me.id, dt, tm, bf, trf, pay]);
-    log('HOTEL_DB', `Жаңа брондау, нөмір = ${r.number}, ${n} тәулік x ${r.price} тг = ${n * r.price} тг`);
-    beep(); s.remove(); toast('Брондау қосылды, құны ' + money(n * r.price) + ' тг'); route();
+    run('INSERT INTO bookings (room_id,guest,phone,nights,persons,cost,date,user_id,checkin,checkout,status,pay,breakfast,transfer) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      [r._id, g, s.querySelector('#ph').value.trim(), n, +p, n * r.price, today(), me.id, ci, addDays(ci, n), 'booked', pay, bf, trf]);
+    log('HOTEL_DB', `Жаңа брондау, нөмір = ${r.number}, ${n} түн x ${r.price} тг = ${n * r.price} тг`);
+    beep(); s.remove(); toast('Брондау қосылды, құны ' + money(n * r.price) + ' тг'); afterSave ? afterSave() : route();
   };
 }
 function editDialog(r) {
@@ -527,30 +679,164 @@ function editDialog(r) {
 function confirmDelete(r) {
   const s = sheet(`<h3>Жою</h3><p class="cap">№${esc(r.number)} нөмірі және оның барлық брондаулары жойылады. Жалғастырамыз ба?</p><div class="btnrow"><button class="btn ghost" id="no">Болдырмау</button><button class="btn danger" id="yes">Жою</button></div>`);
   s.querySelector('#no').onclick = () => s.remove();
-  s.querySelector('#yes').onclick = () => { run('DELETE FROM bookings WHERE room_id = ?', [r._id]); run('DELETE FROM rooms WHERE _id = ?', [r._id]); s.remove(); toast('1 нөмір жойылды'); go('#/'); };
+  s.querySelector('#yes').onclick = () => { run('DELETE FROM payments WHERE booking_id IN (SELECT _id FROM bookings WHERE room_id = ?)', [r._id]); run('DELETE FROM bookings WHERE room_id = ?', [r._id]); run('DELETE FROM rooms WHERE _id = ?', [r._id]); s.remove(); toast('1 нөмір жойылды'); go('#/'); };
 }
 
-/* ---- Менің брондауларым (MyBookingsActivity) ---- */
+/* ---- Тұрақ картасы (BookingActivity): өмірлік цикл, төлем ---- */
+function viewBooking(id) {
+  const b = bookingById(id);
+  if (!b || (!isStaff() && b.user_id !== me.id)) { toast('Брондау табылмады'); return go('#/'); }
+  const pays = q('SELECT * FROM payments WHERE booking_id = ? ORDER BY _id', [id]), bal = balance(b);
+  app.innerHTML = `${bar(true, 'Тұрақ')}
+  <div class="in">
+  <p class="big">${esc(b.guest)}</p>
+  <p class="cap" style="font-size:16px;color:var(--ink-2)">№${esc(b.number)} · ${pretty(b.checkin)} → ${pretty(b.checkout)} · ${b.nights} түн · ${b.persons} адам</p>
+  <p>${pill(b.status)}${b.breakfast ? ' <span class="pill">таңғы ас</span>' : ''}${b.transfer ? ' <span class="pill">трансфер</span>' : ''}</p>
+  <div class="glass rows" style="margin-top:12px">
+    <div><span>Құны</span><b>${money(b.cost)} тг</b></div>
+    <div><span>Төленді</span><b>${money(b.paid)} тг</b></div>
+    <div><span>Қалдық</span><b style="color:${bal ? 'var(--warn)' : 'var(--accent-2)'}">${money(bal)} тг</b></div>
+    ${b.phone ? `<div><span>Телефон</span><b>${esc(b.phone)}</b></div>` : ''}
+  </div>
+  ${isStaff() ? `<div class="btnrow" style="flex-wrap:wrap">
+    ${b.status === 'booked' ? '<button class="btn" id="cin">Орналастыру</button><button class="btn danger" id="cxl">Бас тарту</button>' : ''}
+    ${b.status === 'in' ? '<button class="btn" id="cout">Шығару</button>' : ''}
+    ${bal && b.status !== 'cancelled' ? '<button class="btn ghost" id="pay">Төлем қосу</button>' : ''}</div>` : (b.status === 'booked' ? '<div class="btnrow"><button class="btn danger" id="cxl">Брондаудан бас тарту</button></div>' : '')}
+  <h2 class="h2" style="font-size:1.6rem">Төлемдер</h2>
+  <div class="glass">${pays.length ? pays.map(p => `<div class="bk"><span>${pretty(p.date)} · ${METHODS[p.method] || p.method}</span><b>${money(p.amount)} тг</b></div>`).join('') : '<div class="empty">Төлем әлі жоқ.</div>'}</div></div>`;
+  $('#back').onclick = goBack;
+  if ($('#cin')) $('#cin').onclick = () => { checkIn(id); toast('Қонақ орналастырылды'); route(); };
+  if ($('#cout')) $('#cout').onclick = () => { checkOut(id); toast('Қонақ шықты, нөмір жинауға түсті'); route(); };
+  if ($('#cxl')) $('#cxl').onclick = () => { cancelBooking(id); toast('Брондау тоқтатылды, нөмір бос'); route(); };
+  if ($('#pay')) $('#pay').onclick = () => {
+    const s = sheet(`<h3>Төлем қосу</h3><p class="cap">Қалдық: ${money(bal)} тг</p>
+      <div class="field"><label for="am">Сомасы, тг</label><input id="am" inputmode="numeric" value="${bal}"></div>
+      <div class="radios"><label><input type="radio" name="m" value="cash" checked> Қолма-қол</label><label><input type="radio" name="m" value="card"> Карта</label><label><input type="radio" name="m" value="kaspi"> Kaspi</label></div>
+      <div class="btnrow"><button class="btn ghost" id="no">Болдырмау</button><button class="btn" id="yes">Қосу</button></div>`);
+    s.querySelector('#no').onclick = () => s.remove();
+    s.querySelector('#yes').onclick = () => { const a = +s.querySelector('#am').value; if (!(a > 0)) return toast('Соманы жазыңыз'); const got = addPayment(id, a, s.querySelector('input[name=m]:checked').value); s.remove(); toast('Төлем қабылданды: ' + money(got) + ' тг'); route(); };
+  };
+}
+
+/* ---- Менің брондауларым ---- */
 function viewMy() {
-  const bs = bookingsOfUser(me.id), nights = bs.reduce((a, b) => a + b.nights, 0), sum = bs.reduce((a, b) => a + b.cost, 0);
+  const bs = bookingsOfUser(me.id), sum = bs.filter(b => b.status !== 'cancelled').reduce((a, b) => a + b.cost, 0);
   log('HOTEL_MY', bs.length + ' брондау');
-  app.innerHTML = `
-  <div class="bar"><button class="icon" id="back" aria-label="Артқа">‹</button><h1>Қонақүй</h1><span style="width:44px"></span></div>
-  <div class="in">
-  <p class="big">Менің брондауларым</p>
-  <p class="cap" style="font-size:16px;color:var(--ink-2)">${bs.length} брондау, ${nights} тәулік, барлығы ${money(sum)} тг</p>
-  <div class="glass" style="margin-top:16px">${bs.length ? bs.map(b => bkRow({ ...b, guest: '№' + b.number + ' · ' + b.guest })).join('') : '<div class="empty">Брондаулар әлі жоқ. Нөмірді таңдап, «Брондау қосу» батырмасын басыңыз.</div>'}</div>
-  <p class="cap" style="margin-top:14px">Брондауды болдырмау: ✕ белгісі.</p></div>`;
-  $('#back').onclick = () => go('#/');
-  bindBkDelete();
+  app.innerHTML = `${bar(true, 'Қонақүй')}
+  <div class="in"><p class="big">Менің брондауларым</p>
+  <p class="cap" style="font-size:16px;color:var(--ink-2)">${bs.length} брондау, барлығы ${money(sum)} тг</p>
+  <div class="glass" style="margin-top:16px">${bs.length ? bs.map(b => bkRow({ ...b, guest: '№' + b.number + ' · ' + b.guest })).join('') : '<div class="empty">Брондаулар әлі жоқ. «Бос нөмір» бөлімінен таңдаңыз.</div>'}</div></div>`;
+  $('#back').onclick = () => go('#/'); bindBk();
 }
 
-/* ---- Нөмір қосу (AddRoomActivity), тек әкімші ---- */
+/* ---- Бос нөмір іздеу (AvailabilityActivity) ---- */
+function viewAvail() {
+  const t = today();
+  app.innerHTML = `${bar(true, 'Бос нөмір')}
+  <div class="in"><p class="big">Бос нөмірлер</p>
+  <div class="two"><div class="field"><label for="a1">Келу</label><input id="a1" type="date" value="${st.av?.ci || t}" min="${t}"></div><div class="field"><label for="a2">Кету</label><input id="a2" type="date" value="${st.av?.co || addDays(t, 2)}"></div></div>
+  <div class="field"><label for="a3">Қонақ саны</label><input id="a3" inputmode="numeric" value="${st.av?.p || 2}"></div>
+  <div class="chips"><button class="chip" data-d="0,1">Бүгін</button><button class="chip" data-d="w">Демалыс</button><button class="chip" data-d="0,7">Апта</button></div>
+  <div class="glass sql" id="asql"></div><div class="stack" id="alist" style="margin-top:12px"></div></div>`;
+  $('#back').onclick = () => go('#/');
+  const draw = () => {
+    const ci = $('#a1').value, co = $('#a2').value, p = +$('#a3').value || 1; st.av = { ci, co, p };
+    if (!ci || !co || co <= ci) { $('#alist').innerHTML = '<div class="glass empty">Кету күні келуден кейін болуы керек.</div>'; return; }
+    const n = daysBetween(ci, co), list = availableRooms(ci, co, p);
+    $('#asql').textContent = `SELECT * FROM rooms WHERE beds >= ${p} AND hk <> 'repair'\nAND NOT EXISTS (SELECT 1 FROM bookings b\n WHERE b.room_id = rooms._id AND b.status IN ('booked','in')\n AND b.checkin < '${co}' AND b.checkout > '${ci}')`;
+    $('#alist').innerHTML = list.length ? list.map(x => `<button class="room" data-r="${x._id}"><span class="n">${esc(x.number)}</span><span><span class="c">${esc(x.category)}</span><span class="s">${x.floor}-қабат, ${x.beds} төсек</span></span><span class="p">${money(x.price * n)} тг<span class="s">${n} түн</span></span></button>`).join('') : '<div class="glass empty">Бұл күндері бос нөмір жоқ.</div>';
+    app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => bookDialog(roomById(+b.dataset.r), ci, () => go('#/room/' + b.dataset.r)));
+  };
+  ['a1', 'a2', 'a3'].forEach(i => $('#' + i).oninput = draw);
+  app.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+    const v = b.dataset.d; let a = t, c;
+    if (v === 'w') { let d = t; while (new Date(d + 'T12:00:00').getDay() !== 5) d = addDays(d, 1); a = d; c = addDays(d, 2); } else { const [x, y] = v.split(',').map(Number); a = addDays(t, x); c = addDays(t, y); }
+    $('#a1').value = a; $('#a2').value = c; draw();
+  });
+  draw();
+}
+
+/* ---- Күнтізбе (CalendarActivity, TimelineView): нөмірлер × 14 күн ---- */
+function viewCal() {
+  const t = today(); if (!calStart) calStart = addDays(t, -2);
+  const days = Array.from({ length: 14 }, (_, i) => addDays(calStart, i)), rooms = allRooms();
+  const bks = q(`SELECT * FROM bookings WHERE status <> 'cancelled' AND checkin < ? AND checkout > ?`, [addDays(calStart, 14), calStart]);
+  const cell = (r, d) => {
+    const b = bks.find(x => x.room_id === r._id && x.checkin <= d && x.checkout > d);
+    if (!b) return `<button class="cc ${weekend(d) ? 'we' : ''} ${d === t ? 'td' : ''}" data-r="${r._id}" data-d="${d}" aria-label="Бос, ${pretty(d)}"></button>`;
+    return `<button class="cc bk-${b.status} ${d === t ? 'td' : ''}" data-b="${b._id}" title="${esc(b.guest)}">${b.checkin === d || d === calStart ? esc(b.guest.split(' ')[0]) : ''}</button>`;
+  };
+  app.innerHTML = `${bar(true, 'Күнтізбе')}
+  <div class="in"><div class="chips"><button class="chip" id="cp">‹ Апта</button><button class="chip" id="ct">Бүгін</button><button class="chip" id="cn">Апта ›</button></div>
+  <p class="cap">${pretty(days[0])} – ${pretty(days[13])}. Бос торды түрту: сол күнге бронь. Жолақ: тұрақ карточкасы.</p>
+  <div class="calwrap"><div class="cal" style="grid-template-columns:48px repeat(14,minmax(34px,1fr))">
+    <span></span>${days.map(d => `<span class="ch ${d === t ? 'td' : ''} ${weekend(d) ? 'we' : ''}">${d.slice(8)}<small>${wday(d)}</small></span>`).join('')}
+    ${rooms.map(r => `<span class="rn ${r.hk === 'dirty' ? 'dirty' : r.hk === 'repair' ? 'repair' : ''}">${esc(r.number)}</span>${days.map(d => cell(r, d)).join('')}`).join('')}
+  </div></div>
+  <p class="cap" style="margin-top:12px"><span class="pill booked">брондалған</span> <span class="pill in">орналасқан</span> <span class="pill out">шыққан</span></p></div>`;
+  $('#back').onclick = () => go('#/');
+  $('#cp').onclick = () => { calStart = addDays(calStart, -7); viewCal(); }; $('#cn').onclick = () => { calStart = addDays(calStart, 7); viewCal(); }; $('#ct').onclick = () => { calStart = addDays(t, -2); viewCal(); };
+  app.querySelectorAll('[data-b]').forEach(b => b.onclick = () => go('#/b/' + b.dataset.b));
+  app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => bookDialog(roomById(+b.dataset.r), b.dataset.d < t ? t : b.dataset.d, viewCal));
+}
+
+/* ---- Бүгін: ресепшн жұмыс үстелі (TodayActivity) ---- */
+function viewToday() {
+  const t = today(), total = one('SELECT COUNT(*) FROM rooms');
+  const arr = withRoom(`b.status = 'booked' AND b.checkin <= '${t}'`), dep = withRoom(`b.status = 'in' AND b.checkout <= '${t}'`), inn = withRoom(`b.status = 'in' AND b.checkout > '${t}'`);
+  const dirty = one("SELECT COUNT(*) FROM rooms WHERE hk = 'dirty'"), occ = Math.round((inn.length + dep.length) * 100 / total);
+  const sec = (title, list, btn) => `<h2 class="h2" style="font-size:1.35rem;margin:22px 0 8px">${title} · ${list.length}</h2><div class="glass">${list.length ? list.map(b => `<div class="bk"><button class="bkbtn" data-b="${b._id}" style="flex:1"><b>№${esc(b.number)} ${esc(b.guest)}</b><br><span class="cap">${pretty(b.checkin)} → ${pretty(b.checkout)}${balance(b) ? ', қарыз ' + money(balance(b)) : ''}</span></button>${btn ? `<button class="chip act" data-act="${btn[1]}" data-id="${b._id}">${btn[0]}</button>` : ''}</div>`).join('') : '<div class="empty">Жоқ</div>'}</div>`;
+  app.innerHTML = `${bar(true, 'Бүгін')}
+  <div class="in"><p class="big">${pretty(t)}</p>
+  <div class="kpis"><div class="glass"><b>${occ} %</b><span>толымдылық</span></div><div class="glass"><b>${arr.length}</b><span>келеді</span></div><div class="glass"><b>${dep.length}</b><span>кетеді</span></div><div class="glass"><b>${dirty}</b><span>жинау керек</span></div></div>
+  ${sec('Келетіндер', arr, ['Орналастыру', 'in'])}${sec('Кететіндер', dep, ['Шығару', 'out'])}${sec('Қонақүйде', inn)}</div>`;
+  $('#back').onclick = () => go('#/');
+  app.querySelectorAll('[data-b]').forEach(b => b.onclick = () => go('#/b/' + b.dataset.b));
+  app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => { const id = +b.dataset.id; b.dataset.act === 'in' ? checkIn(id) : checkOut(id); toast(b.dataset.act === 'in' ? 'Орналастырылды' : 'Шықты, нөмір жинауға түсті'); viewToday(); });
+}
+
+/* ---- Жинау (HousekeepingActivity) ---- */
+function viewHk() {
+  const rooms = q("SELECT * FROM rooms ORDER BY CASE hk WHEN 'dirty' THEN 0 WHEN 'repair' THEN 1 ELSE 2 END, number");
+  const cnt = k => rooms.filter(r => r.hk === k).length, name = { dirty: 'лас', clean: 'таза', repair: 'жөндеуде' };
+  app.innerHTML = `<div class="bar"><span style="width:44px"></span><h1>Жинау</h1><span><button class="icon" id="out" aria-label="Шығу">⎋</button></span></div>
+  <div class="in"><p class="big">${cnt('dirty')} нөмір жинауды күтеді</p>
+  <div class="kpis"><div class="glass"><b>${cnt('dirty')}</b><span>лас</span></div><div class="glass"><b>${cnt('clean')}</b><span>таза</span></div><div class="glass"><b>${cnt('repair')}</b><span>жөндеуде</span></div></div>
+  <div class="stack" style="margin-top:14px">${rooms.map(r => `<div class="room" style="grid-template-columns:76px 1fr auto"><span class="n">${esc(r.number)}</span><span><span class="c">${esc(r.category)}</span><span class="s">${r.floor}-қабат</span></span><span>${r.hk === 'dirty' ? `<button class="chip act" data-c="${r._id}">Таза</button>` : `<span class="pill ${r.hk === 'repair' ? 'cancelled' : 'out'}">${name[r.hk]}</span>`}</span></div>`).join('')}</div></div>`;
+  $('#out').onclick = logout;
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { run("UPDATE rooms SET hk = 'clean' WHERE _id = ?", [+b.dataset.c]); toast('Нөмір таза'); route(); });
+}
+
+/* ---- Касса және пайда (CashActivity) ---- */
+function viewCash() {
+  const t = today(), tabs = [['Бүгін', 1], ['7 күн', 7], ['30 күн', 30]], n = st.cashTab, from = addDays(t, -(n - 1)), to = addDays(t, 1);
+  const byM = q('SELECT method, SUM(amount) AS s FROM payments WHERE date >= ? AND date < ? GROUP BY method ORDER BY s DESC', [from, to]);
+  const inc = byM.reduce((a, r) => a + r.s, 0), byC = q('SELECT category, SUM(amount) AS s FROM expenses WHERE date >= ? AND date < ? GROUP BY category ORDER BY s DESC', [from, to]);
+  const exp = byC.reduce((a, r) => a + r.s, 0), debt = one("SELECT IFNULL(SUM(cost - paid),0) FROM bookings WHERE status IN ('in','out') AND cost > paid");
+  app.innerHTML = `${bar(true, 'Касса')}
+  <div class="in"><div class="tabs" style="grid-template-columns:repeat(3,1fr);margin-top:8px">${tabs.map(([l, v]) => `<button role="tab" aria-selected="${n === v}" data-n="${v}">${l}</button>`).join('')}</div>
+  <p class="cap">${pretty(from)} – ${pretty(t)}</p><p class="revenue" id="pf">${money(inc - exp)} тг</p><p class="cap" style="font-size:16px;color:var(--ink-2)">пайда</p>
+  <div class="kpis"><div class="glass"><b style="color:var(--accent-2)">${money(inc)}</b><span>түсім, тг</span></div><div class="glass"><b style="color:var(--warn)">${money(exp)}</b><span>шығын, тг</span></div></div>
+  <h2 class="h2" style="font-size:1.4rem">Түсім тәсілі бойынша</h2><div class="glass rows">${byM.length ? byM.map(r => `<div><span>${METHODS[r.method] || r.method}</span><b>${money(r.s)} тг</b></div>`).join('') : '<div class="empty">Төлем жоқ</div>'}</div>
+  <div class="glass sql">SELECT method, SUM(amount) FROM payments\nWHERE date >= '${from}' AND date < '${to}'\nGROUP BY method</div>
+  <h2 class="h2" style="font-size:1.4rem">Шығындар санат бойынша</h2><div class="glass rows">${byC.length ? byC.map(r => `<div><span>${esc(r.category)}</span><b>${money(r.s)} тг</b></div>`).join('') : '<div class="empty">Шығын жоқ</div>'}</div>
+  <p class="cap" style="margin-top:14px">Төленбеген қарыз (орналасқан және шыққан тұрақтар): ${money(debt)} тг.</p>
+  <button class="btn ghost" id="ae" style="width:100%;margin-top:10px">Шығын қосу</button></div>`;
+  $('#back').onclick = () => go('#/');
+  app.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { st.cashTab = +b.dataset.n; viewCash(); });
+  $('#ae').onclick = () => {
+    const s = sheet(`<h3>Шығын қосу</h3><div class="field"><label for="et">Атауы</label><input id="et"></div><div class="two"><div class="field"><label for="ec">Санат</label><input id="ec" value="Жөндеу"></div><div class="field"><label for="ea">Сомасы, тг</label><input id="ea" inputmode="numeric"></div></div>
+      <div class="btnrow"><button class="btn ghost" id="no">Болдырмау</button><button class="btn" id="yes">Қосу</button></div>`);
+    s.querySelector('#no').onclick = () => s.remove();
+    s.querySelector('#yes').onclick = () => { const a = +s.querySelector('#ea').value, ti = s.querySelector('#et').value.trim(); if (!ti || !(a > 0)) return toast('Атауы мен соманы жазыңыз'); run('INSERT INTO expenses (title,category,amount,date) VALUES (?,?,?,?)', [ti, s.querySelector('#ec').value.trim() || 'Басқа', a, today()]); s.remove(); toast('Шығын қосылды'); viewCash(); };
+  };
+  countUp($('#pf'), inc - exp, v => money(v) + ' тг');
+}
+
+/* ---- Нөмір қосу ---- */
 function viewAdd() {
-  app.innerHTML = `
-  <div class="bar"><button class="icon" id="back" aria-label="Артқа">‹</button><h1>Нөмір қосу</h1><span style="width:44px"></span></div>
-  <div class="in">
-  <p class="big">Жаңа жазба</p>
+  app.innerHTML = `${bar(true, 'Нөмір қосу')}
+  <div class="in"><p class="big">Жаңа жазба</p>
   <p class="cap">Нөмір бірегей болуы керек. Мәліметтер тексеріліп, rooms кестесіне INSERT сұранысымен жазылады.</p>
   <div class="field"><label for="a1">Нөмірі, мысалы 405</label><input id="a1" autocomplete="off"></div>
   <div class="field"><label for="a2">Санаты</label><select id="a2">${CATEGORIES.map(c => `<option>${c}</option>`).join('')}</select></div>
@@ -558,7 +844,7 @@ function viewAdd() {
   <div class="two"><div class="field"><label for="a5">Бағасы, тг</label><input id="a5" inputmode="numeric"></div><div class="field"><label for="a6">Ауданы, м²</label><input id="a6" inputmode="numeric"></div></div>
   <div class="field"><label for="a7">Соңғы жөндеу жылы</label><input id="a7" inputmode="numeric"></div>
   <div class="btnrow"><button class="btn" id="save">Сақтау</button><button class="btn ghost" id="cancel">Болдырмау</button></div></div>`;
-  $('#back').onclick = $('#cancel').onclick = () => history.length > 1 ? history.back() : go('#/');
+  $('#back').onclick = $('#cancel').onclick = goBack;
   $('#save').onclick = () => {
     const v = i => $('#a' + i).value.trim(), num = v(1), cat = v(2);
     if ([1, 3, 4, 5, 6, 7].some(i => !v(i))) return toast('Барлық өрістерді толтырыңыз');
@@ -575,72 +861,66 @@ function viewAdd() {
   };
 }
 
-/* ---- Статистика: үш бөлім (Fragment-тер баламасы) ---- */
+/* ---- Статистика: төрт бөлім (Fragment-тер баламасы) ---- */
 function viewStats() {
-  const tab = st.statTab;
-  const total = one('SELECT COUNT(*) FROM rooms'), nb = one('SELECT COUNT(*) FROM bookings'), busy = one('SELECT COUNT(DISTINCT room_id) FROM bookings');
-  const rev = one('SELECT IFNULL(SUM(cost),0) FROM bookings'), nights = one('SELECT IFNULL(SUM(nights),0) FROM bookings');
-  const load = total ? Math.round(busy * 100 / total) : 0;
+  const tab = st.statTab, t = today();
+  const total = one('SELECT COUNT(*) FROM rooms'), nb = one("SELECT COUNT(*) FROM bookings WHERE status <> 'cancelled'"), rev = one("SELECT IFNULL(SUM(cost),0) FROM bookings WHERE status <> 'cancelled'");
   let inner = '';
   if (tab === 0) {
-    inner = `<p class="revenue" id="rv">${money(rev)} тг</p>
-  <p class="cap" style="font-size:16px;color:var(--ink-2)">жалпы табыс: ${nb} брондау, ${nights} тәулік</p>
-  <div class="glass rows" style="margin-top:20px">
-    <div><span>Нөмір саны</span><b>${total}</b></div><div><span>Брондалған нөмір</span><b>${busy} / ${total}, ${load} %</b></div>
-    <div><span>Ең арзан, тг</span><b>${money(one('SELECT IFNULL(MIN(price),0) FROM rooms'))}</b></div>
-    <div><span>Орташа баға, тг</span><b>${money(avgPrice())}</b></div>
-    <div><span>Ең қымбат, тг</span><b>${money(one('SELECT IFNULL(MAX(price),0) FROM rooms'))}</b></div></div>
-  <div class="glass sql">SELECT COUNT(*), AVG(price), MIN(price), MAX(price)\nFROM rooms;\nSELECT SUM(cost), SUM(nights) FROM bookings;</div>`;
+    const k = kpi(addDays(t, -30), t), fc = forecast(14), mx = Math.max(1, ...fc);
+    inner = `<p class="revenue" id="rv">${money(k.rev)} тг</p><p class="cap" style="font-size:16px;color:var(--ink-2)">соңғы 30 күнде келген қонақтардан табыс</p>
+    <div class="kpis" style="margin-top:14px"><div class="glass"><b>${k.occ} %</b><span>толымдылық (Occupancy)</span></div><div class="glass"><b>${money(k.adr)}</b><span>ADR, тг / түн</span></div><div class="glass"><b>${money(k.revpar)}</b><span>RevPAR, тг</span></div><div class="glass"><b>${k.nights ? (k.nights / Math.max(1, one("SELECT COUNT(*) FROM bookings WHERE status <> 'cancelled' AND checkin >= ? AND checkin < ?", [addDays(t, -30), t]))).toFixed(1) : 0}</b><span>орташа тұру, түн</span></div></div>
+    <h2 class="h2" style="font-size:1.35rem">Келесі 14 күн</h2><div class="fc">${fc.map((v, i) => `<i style="height:${Math.max(6, v * 100 / mx)}%" title="${pretty(addDays(t, i))}: ${v}"></i>`).join('')}</div>
+    <div class="glass sql">occupancy = сатылған түн / (нөмір × күн)\nADR = SUM(cost) / SUM(nights)\nRevPAR = SUM(cost) / (нөмір × күн)</div>`;
   } else if (tab === 1) {
+    inner = `<p class="revenue" id="rv">${money(rev)} тг</p><p class="cap" style="font-size:16px;color:var(--ink-2)">жалпы құны: ${nb} брондау</p>
+  <div class="glass rows" style="margin-top:20px"><div><span>Нөмір саны</span><b>${total}</b></div><div><span>Ең арзан, тг</span><b>${money(one('SELECT IFNULL(MIN(price),0) FROM rooms'))}</b></div><div><span>Орташа баға, тг</span><b>${money(avgPrice())}</b></div><div><span>Ең қымбат, тг</span><b>${money(one('SELECT IFNULL(MAX(price),0) FROM rooms'))}</b></div></div>
+  <div class="glass sql">SELECT COUNT(*), AVG(price), MIN(price), MAX(price) FROM rooms;\nSELECT SUM(cost) FROM bookings WHERE status <> 'cancelled';</div>`;
+  } else if (tab === 2) {
     const cats = q('SELECT category, COUNT(*) AS n, AVG(price) AS ap, AVG(area) AS aa, MIN(price) AS mp FROM rooms GROUP BY category HAVING COUNT(*) > 0 ORDER BY COUNT(*) DESC, category ASC');
     const maxC = Math.max(1, ...cats.map(c => c.n));
     const W = 360, sw = 54, gap = cats.length > 1 ? Math.min(30, (W - 32 - cats.length * sw) / (cats.length - 1)) : 0, x0 = (W - (cats.length * sw + (cats.length - 1) * gap)) / 2, len = v => 100 + 26 * v;
     const strips = cats.map((c, i) => {
       const x = x0 + i * (sw + gap), L = len(c.n), tip = 18, cx = x + sw / 2, col = STAIN[c.category] || 'var(--stain-neutral)';
       return `<defs><linearGradient id="g${i}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${col}" stop-opacity="0.95"/><stop offset="0.45" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-    <polygon points="${x},16 ${x + sw},16 ${x + sw},${16 + L - tip} ${cx},${16 + L} ${x},${16 + L - tip}" fill="#F5F5F7"/>
+    <polygon points="${x},16 ${x + sw},16 ${x + sw},${16 + L - tip} ${cx},${16 + L} ${x},${16 + L - tip}" fill="#F5EFE4"/>
     <polygon points="${x},16 ${x + sw},16 ${x + sw},${16 + L - tip} ${cx},${16 + L} ${x},${16 + L - tip}" fill="url(#g${i})"/>
-    <text transform="translate(${cx + 5},${28}) rotate(90)" font-size="13" fill="#05070F" font-family="inherit">${esc(c.category)}</text>
-    <text x="${cx}" y="${16 + L + 26}" text-anchor="middle" font-size="22" font-weight="700" fill="#64D2FF">${c.n}</text>`;
+    <text transform="translate(${cx + 5},28) rotate(90)" font-size="13" fill="#0B0B0D" font-family="inherit">${esc(c.category)}</text>
+    <text x="${cx}" y="${16 + L + 26}" text-anchor="middle" font-size="22" font-weight="700" fill="#E3CC9B">${c.n}</text>`;
     }).join('');
-    const maxL = len(maxC);
     inner = `<h2 class="h2" style="margin-top:20px">Санаттар бойынша</h2>
   <div class="glass sql">SELECT category, COUNT(*), AVG(price), AVG(area), MIN(price)\nFROM rooms GROUP BY category\nHAVING COUNT(*) &gt; 0</div>
-  <svg class="strips" viewBox="0 0 ${W} ${16 + maxL + 44}" role="img" aria-label="Санаттар бойынша нөмір саны: ${cats.map(c => c.category + ' ' + c.n).join(', ')}"><line x1="16" y1="16" x2="${W - 16}" y2="16" stroke="#FFFFFF66" stroke-width="1.5"/>${strips}</svg>
+  <svg class="strips" viewBox="0 0 ${W} ${16 + len(maxC) + 44}" role="img" aria-label="Санаттар бойынша нөмір саны"><line x1="16" y1="16" x2="${W - 16}" y2="16" stroke="#FFFFFF66" stroke-width="1.5"/>${strips}</svg>
   <div class="glass" style="padding:4px 18px">${cats.map(c => `<div class="seg"><div class="t"><span>${esc(c.category)}</span><span>${c.n} нөмір</span></div><div class="bar2"><i style="width:${c.n * 100 / maxC}%"></i></div><span class="cap">орташа ${money(c.ap)} тг, аудан ${Math.round(c.aa)} м², арзаны ${money(c.mp)} тг</span></div>`).join('')}</div>`;
   } else {
-    const revs = q('SELECT r.number, r.category, COUNT(b._id) AS n, IFNULL(SUM(b.nights),0) AS nt, IFNULL(SUM(b.cost),0) AS s FROM rooms r LEFT JOIN bookings b ON b.room_id = r._id GROUP BY r._id ORDER BY SUM(b.cost) DESC, r.number ASC');
+    const revs = q("SELECT r.number, r.category, COUNT(b._id) AS n, IFNULL(SUM(b.nights),0) AS nt, IFNULL(SUM(b.cost),0) AS s FROM rooms r LEFT JOIN bookings b ON b.room_id = r._id AND b.status <> 'cancelled' GROUP BY r._id ORDER BY SUM(b.cost) DESC, r.number ASC");
     const maxR = Math.max(1, ...revs.map(r => r.s));
     inner = `<h2 class="h2" style="margin-top:20px">Нөмірлердің табысы</h2>
-  <div class="glass sql">SELECT r.number, COUNT(b._id), SUM(b.nights), SUM(b.cost)\nFROM rooms r LEFT JOIN bookings b\n  ON b.room_id = r._id\nGROUP BY r._id ORDER BY SUM(b.cost) DESC</div>
-  <div class="glass" style="padding:4px 18px;margin-top:12px">${revs.map(r => `<div class="seg"><div class="t"><span>№${esc(r.number)}</span><span>${money(r.s)} тг</span></div><div class="bar2"><i style="width:${r.s * 100 / maxR}%"></i></div><span class="cap">${esc(r.category)}, ${r.n} брондау, ${r.nt} тәулік</span></div>`).join('')}</div>`;
+  <div class="glass sql">SELECT r.number, COUNT(b._id), SUM(b.nights), SUM(b.cost)\nFROM rooms r LEFT JOIN bookings b ON b.room_id = r._id\nGROUP BY r._id ORDER BY SUM(b.cost) DESC</div>
+  <div class="glass" style="padding:4px 18px;margin-top:12px">${revs.map(r => `<div class="seg"><div class="t"><span>№${esc(r.number)}</span><span>${money(r.s)} тг</span></div><div class="bar2"><i style="width:${r.s * 100 / maxR}%"></i></div><span class="cap">${esc(r.category)}, ${r.n} брондау, ${r.nt} түн</span></div>`).join('')}</div>`;
   }
-  app.innerHTML = `
-  <div class="bar"><button class="icon" id="back" aria-label="Артқа">‹</button><h1>Статистика</h1><span style="width:44px"></span></div>
-  <div class="in">
-  <div class="tabs" role="tablist" style="margin-top:8px">${['Жалпы', 'Санаттар', 'Табыс'].map((t, i) => `<button role="tab" aria-selected="${tab === i}" data-st="${i}">${t}</button>`).join('')}</div>
-  ${inner}
-  <p class="cap" style="margin-top:18px">Көрсеткіштер бөлім ашылған сайын SQL сұраныстарымен қайта есептеледі.</p></div>`;
+  app.innerHTML = `${bar(true, 'Статистика')}
+  <div class="in"><div class="tabs" role="tablist" style="margin-top:8px;grid-template-columns:repeat(4,1fr)">${['KPI', 'Жалпы', 'Санаттар', 'Табыс'].map((tt, i) => `<button role="tab" aria-selected="${tab === i}" data-st="${i}">${tt}</button>`).join('')}</div>
+  ${inner}<p class="cap" style="margin-top:18px">Көрсеткіштер бөлім ашылған сайын SQL сұраныстарымен қайта есептеледі.</p></div>`;
   $('#back').onclick = () => go('#/');
-  app.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { log('HOTEL_FRAG', 'Fragment ауыстырылды: ' + ['Overview', 'Categories', 'Revenue'][+b.dataset.st]); st.statTab = +b.dataset.st; viewStats(); });
-  if ($('#rv')) countUp($('#rv'), rev, n => money(n) + ' тг');
+  app.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { log('HOTEL_FRAG', 'Fragment ауыстырылды: ' + ['Kpi', 'Overview', 'Categories', 'Revenue'][+b.dataset.st]); st.statTab = +b.dataset.st; viewStats(); });
+  if ($('#rv')) countUp($('#rv'), tab === 0 ? kpi(addDays(t, -30), t).rev : rev, n => money(n) + ' тг');
 }
 
-/* ---- 3D шахматка (Hotel3DActivity баламасы: canvas, қолмен жасалған перспектива) ---- */
+/* ---- 3D шахматка ---- */
 let raf3d = 0;
 function stop3d() { cancelAnimationFrame(raf3d); raf3d = 0; }
 function view3d() {
-  const rooms = allRooms(), booked = bookedIds();
-  app.innerHTML = `
-  <div class="bar"><button class="icon" id="back" aria-label="Артқа">‹</button><h1>Қонақүй</h1><span style="width:44px"></span></div>
-  <div class="in">
-  <p class="big">3D шахматка</p>
-  <p class="cap" style="font-size:16px;color:var(--ink-2)">${rooms.length} нөмір, ${booked.size} брондалған, 4 қабат.</p>
+  const rooms = allRooms(), t = today();
+  const occ = new Set(q(`SELECT DISTINCT room_id FROM bookings WHERE status = 'in' AND checkin <= ? AND checkout > ?`, [t, t]).map(r => r.room_id));
+  app.innerHTML = `${bar(true, 'Қонақүй')}
+  <div class="in"><p class="big">3D шахматка</p>
+  <p class="cap" style="font-size:16px;color:var(--ink-2)">${rooms.length} нөмір, ${occ.size} орналасқан, 4 қабат.</p>
   <canvas id="c3" class="c3" width="720" height="760" aria-label="Қонақүйдің 3D моделі"></canvas>
-  <p class="cap">Көк куб: брондалған нөмір. Сұр куб: бос нөмір. Саусақпен бұру, екі рет басу: айналуды қосу немесе тоқтату.</p></div>`;
+  <p class="cap">Алтын куб: қонақ тұрып жатыр. Сұр куб: бос нөмір. Саусақпен бұру, екі рет басу: айналуды қосу немесе тоқтату.</p></div>`;
   $('#back').onclick = () => go('#/');
   const cv = $('#c3'), g = cv.getContext('2d');
-  const cubes = rooms.map(r => { const i = rooms.filter(x => x.floor === r.floor).findIndex(x => x._id === r._id); return { x: (i % 2) - 0.5, z: Math.floor(i / 2) - 0.5, y: r.floor - 2.5, on: booked.has(r._id) }; });
+  const cubes = rooms.map(r => { const i = rooms.filter(x => x.floor === r.floor).findIndex(x => x._id === r._id); return { x: (i % 2) - 0.5, z: Math.floor(i / 2) - 0.5, y: r.floor - 2.5, on: occ.has(r._id) }; });
   let ay = 0.6, ax = 0.45, auto = !reduce, drag = null, last = 0;
   const F = [[0, 1, 2, 3, 0, 0, -1], [4, 5, 6, 7, 0, 0, 1], [0, 1, 5, 4, 0, -1, 0], [3, 2, 6, 7, 0, 1, 0], [0, 3, 7, 4, -1, 0, 0], [1, 2, 6, 5, 1, 0, 0]];
   const V = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]];
@@ -650,15 +930,14 @@ function view3d() {
     const c2 = Math.cos(ax), s2 = Math.sin(ax); [y, z] = [y * c2 - z * s2, y * s2 + z * c2];
     return [x, y, z];
   }
-  function draw(t) {
-    if (auto && last) ay += (t - last) * 0.0007; last = t;
+  function draw(tm) {
+    if (auto && last) ay += (tm - last) * 0.0007; last = tm;
     g.clearRect(0, 0, cv.width, cv.height);
     const faces = [], S = 0.42, cam = 6.5, k = 520;
     cubes.forEach(c => {
       const pts = V.map(v => rot([(c.x * 1.5 + v[0] * S), -(c.y * 1.25 + v[1] * S * 0.8), (c.z * 1.5 + v[2] * S)]));
       F.forEach(f => {
-        const n = rot([f[4], -f[5], f[6]]);
-        if (n[2] >= 0) return;
+        const n = rot([f[4], -f[5], f[6]]); if (n[2] >= 0) return;
         const poly = f.slice(0, 4).map(i => pts[i]), d = poly.reduce((a, p) => a + p[2], 0) / 4;
         faces.push({ poly, d, c, shade: 0.55 + 0.45 * Math.max(0, -n[1] * 0.6 - n[2] * 0.5 + n[0] * 0.3) });
       });
@@ -668,7 +947,7 @@ function view3d() {
       g.beginPath();
       f.poly.forEach((p, i) => { const sc = k / (cam + p[2]); const X = cv.width / 2 + p[0] * sc, Y = cv.height / 2 + 20 + p[1] * sc; i ? g.lineTo(X, Y) : g.moveTo(X, Y); });
       g.closePath();
-      const base = f.c.on ? [10, 132, 255] : [120, 130, 150];
+      const base = f.c.on ? [201, 169, 110] : [110, 108, 104];
       g.fillStyle = `rgb(${base.map(v => Math.round(v * f.shade)).join(',')})`; g.fill();
       g.strokeStyle = 'rgba(255,255,255,0.28)'; g.lineWidth = 1.5; g.stroke();
     });
@@ -682,21 +961,17 @@ function view3d() {
   raf3d = requestAnimationFrame(draw);
 }
 
-/* ---- Бейне (VideoActivity баламасы) ---- */
+/* ---- Бейне ---- */
 function viewVideo() {
   const v = document.createElement('video');
-  const webm = !!v.canPlayType('video/webm; codecs="vp8"'), mp4 = !!v.canPlayType('video/mp4');
-  const useVideo = webm || mp4;
-  app.innerHTML = `
-  <div class="bar"><button class="icon" id="back" aria-label="Артқа">‹</button><h1>Қонақүй</h1><span style="width:44px"></span></div>
-  <div class="in">
-  <p class="big">Бейне</p>
+  const webm = !!v.canPlayType('video/webm; codecs="vp8"'), mp4 = !!v.canPlayType('video/mp4'), useVideo = webm || mp4;
+  app.innerHTML = `${bar(true, 'Қонақүй')}
+  <div class="in"><p class="big">Бейне</p>
   <p class="cap" style="font-size:16px;color:var(--ink-2)">Жобаның қысқаша анимациялық таныстырылымы: шахматка, брондау, статистика.</p>
   <div class="glass vbox">${useVideo
     ? `<video id="vid" playsinline autoplay muted loop controls preload="auto" poster="poster.jpg">${webm ? '<source src="hotel.webm" type="video/webm">' : ''}<source src="hotel.mp4" type="video/mp4"></video>`
     : '<img id="vimg" src="hotel.webp" alt="Қонақүй бейне анимациясы">'}</div>
-  ${useVideo ? '<div class="btnrow"><button class="btn" id="vp">Тоқтату</button><button class="btn ghost" id="vr">Басынан</button></div><p class="cap" id="vt"></p>' : '<p class="cap">Браузер бейнені ойнатпайды, сондықтан анимация суреті көрсетілді.</p>'}
-  </div>`;
+  ${useVideo ? '<div class="btnrow"><button class="btn" id="vp">Тоқтату</button><button class="btn ghost" id="vr">Басынан</button></div><p class="cap" id="vt"></p>' : '<p class="cap">Браузер бейнені ойнатпайды, сондықтан анимация суреті көрсетілді.</p>'}</div>`;
   $('#back').onclick = () => go('#/');
   if (useVideo) {
     const vid = $('#vid'), p = $('#vp');
@@ -714,7 +989,7 @@ addEventListener('hashchange', route);
   try {
     const SQL = await initSqlJs({ locateFile: f => 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/' + f });
     let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) { /* жеке режим */ }
-    if (saved) { try { db = new SQL.Database(fromB64(saved)); one('SELECT COUNT(*) FROM users'); } catch (e) { db = null; } }
+    if (saved) { try { db = new SQL.Database(fromB64(saved)); one('SELECT COUNT(*) FROM payments'); } catch (e) { db = null; } }
     if (!db) { db = new SQL.Database(); createSchema(); await seed(); save(); }
     db.run('PRAGMA foreign_keys = ON');
     loadSession();
