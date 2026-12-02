@@ -7,10 +7,12 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
 
+import androidx.core.content.ContextCompat;
+
 import java.util.List;
 
 /**
- * Бір нөмірдің брондауларын көрсететін адаптер.
+ * Брондаулар тізімінің адаптері: қонақ, нөмір, күндер, құны, күйі және қарызы.
  */
 public class BookingAdapter extends ArrayAdapter<Booking> {
 
@@ -32,16 +34,25 @@ public class BookingAdapter extends ArrayAdapter<Booking> {
         }
 
         ((TextView) row.findViewById(R.id.txtGuest)).setText(b.getGuest());
-        String when = b.getCheckin().isEmpty() ? b.getDate()
-                : b.getCheckin() + (b.getArrival().isEmpty() ? "" : " " + b.getArrival());
-        String line = (b.getRoomNumber().isEmpty() ? "" : "№" + b.getRoomNumber() + ", ")
-                + when + ", " + b.getNights() + " тәулік, " + b.getPersons() + " адам";
+        String line = (b.getRoomNumber().isEmpty() ? "" : "№" + b.getRoomNumber() + " · ")
+                + Dates.range(b.getCheckin(), b.getCheckout()) + " · " + b.getNights()
+                + " тәулік, " + b.getPersons() + " адам";
         String extras = b.extrasText();
         ((TextView) row.findViewById(R.id.txtInfo)).setText(
                 extras.isEmpty() ? line : line + "\n" + extras);
-        ((TextView) row.findViewById(R.id.txtCost)).setText(
-                RoomAdapter.money(b.getCost()) + " тг");
+        TextView cost = row.findViewById(R.id.txtCost);
+        cost.setText(RoomAdapter.money(b.getCost()) + " тг");
+        cost.setAlpha(b.isCancelled() ? 0.45f : 1f);
 
+        TextView status = row.findViewById(R.id.txtStatus);
+        String st = b.statusTitle();
+        if (b.balance() > 0 && !b.isCancelled()) {
+            st += " · қарыз " + RoomAdapter.money(b.balance());
+        }
+        status.setText(st);
+        status.setTextColor(ContextCompat.getColor(getContext(),
+                b.balance() > 0 && !b.isCancelled() && !b.isBooked() ? R.color.warm
+                        : b.statusColor()));
         return row;
     }
 }

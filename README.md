@@ -1,16 +1,16 @@
 <div align="center">
 
-# 🏨 Қонақүй — Hotel Manager
+# 🔑 Қонақүй Pro — система управления отелем
 
-**Android-приложение для учёта гостиничных номеров и бронирований на SQLite**
+**Офлайн-PMS для мини-отелей и гостевых домов: шахматка, брони, касса, персонал, PDF-счета, Google-карта**
 
-[Презентация (слайд-шоу)](https://hotel-deck.vercel.app) · [APK](скрины/Қонақүй.apk) · [Word-отчёт](Топтық_жұмыс_Қонақүй_ЖИТ-31_жаңартылған.docx) · [Видео](Қонақүй_видео.mp4)
+[APK](Қонақүй.apk) · [Пример PDF-счёта](скрины/pro_invoice_sample.pdf) · [Презентация](https://hotel-deck.vercel.app) · [Word-отчёт](Топтық_жұмыс_Қонақүй_ЖИТ-31_жаңартылған.docx) · [Видео](Қонақүй_видео.mp4)
 
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
 [![Language](https://img.shields.io/badge/language-Java-007396?style=flat-square&logo=openjdk&logoColor=white)](https://docs.oracle.com/javase/)
-[![Database](https://img.shields.io/badge/database-SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org)
+[![Database](https://img.shields.io/badge/database-SQLite%20v4-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org)
 [![minSdk](https://img.shields.io/badge/minSdk-24-blue?style=flat-square)](https://developer.android.com)
-[![Gradle](https://img.shields.io/badge/Gradle-9.6-02303A?style=flat-square&logo=gradle&logoColor=white)](https://gradle.org)
+[![Version](https://img.shields.io/badge/version-4.0%20Pro-C9A96E?style=flat-square)](Қонақүй.apk)
 
 Групповая работа · ЕНУ им. Л.Н. Гумилёва · группа **ЖИТ-31**
 Дисциплина «Мобильді құрылғыларды программалау»
@@ -19,17 +19,19 @@
 
 ---
 
-## О проекте
+## О продукте
 
-В маленьких гостиницах учёт номеров до сих пор ведут в бумажном журнале: найти нужный номер — минуты, посчитать среднюю цену или выручку — невозможно, а опечатку никто не проверяет.
+Маленькие отели в Казахстане до сих пор ведут брони в тетради или Excel: двойные брони, потерянные предоплаты, никто не знает реальную загрузку. Облачные PMS стоят дорого и требуют интернета.
 
-**Қонақүй** переносит этот журнал в локальную базу SQLite прямо на устройстве: поиск выполняется мгновенно, стоимость брони считается автоматически, а статистика собирается агрегатными запросами. Приложение работает полностью офлайн — ни сервера, ни интернета не требуется.
+**Қонақүй Pro** — полноценная система управления отелем, которая работает полностью на телефоне администратора: без сервера, без абонентской платы, без интернета (кроме карты). Интерфейс на казахском, деньги в тенге, оплата наличными, картой и **Kaspi**.
 
 <div align="center">
 
-| Главный экран и шахматка | Поиск и результат | Номер и брони | Статистика |
-|:---:|:---:|:---:|:---:|
-| <img src="скрины/new_01_main.png" width="190"> | <img src="скрины/new_02_board.png" width="190"> | <img src="скрины/new_03_room.png" width="190"> | <img src="скрины/new_06_strips.png" width="190"> |
+| Главный экран | Календарь броней | Ресепшн «Сегодня» |
+|:---:|:---:|:---:|
+| <img src="скрины/pro_main.jpg" width="230"> | <img src="скрины/pro_calendar.jpg" width="230"> | <img src="скрины/pro_today.jpg" width="230"> |
+| **Касса и прибыль** | **Google-карта** | **KPI владельца** |
+| <img src="скрины/pro_cash.jpg" width="230"> | <img src="скрины/pro_map.jpg" width="230"> | <img src="скрины/pro_kpi.jpg" width="230"> |
 
 </div>
 
@@ -37,121 +39,168 @@
 
 ## Возможности
 
-| | Функция | Что под капотом |
+### Брони без ошибок
+| | Функция | Как работает |
 |:---:|---|---|
-| 🔐 | **Вход и роли** admin и client: логин и пароль проверяются по таблице `users`, пароль хранится как SHA-256, сессия в `SharedPreferences` | `SELECT ... WHERE username = ? AND pass = ?` |
-| 🏨 | **Шахматка отеля**: этажи и номера плитками, занятые подсвечены, нажатие открывает номер, плитки вне результата поиска гаснут | `SELECT DISTINCT room_id FROM bookings` |
-| 🔍 | **Три режима поиска** — по категории, по этажу + максимальной цене, «дешевле средней цены»; на экране виден реальный SQL-запрос | `query()` с параметризованным `WHERE`, подзапрос `AVG(price)` |
-| ↕️ | **Четыре варианта сортировки** списка | динамический `ORDER BY` |
-| ➕ | **Добавление номера** с семью проверками ввода | `INSERT` через `ContentValues`, `UNIQUE` на номере |
-| ✏️ | **Изменение цены и числа мест** | `UPDATE ... WHERE _id = ?` |
-| 🗑️ | **Удаление номера** вместе с его бронями, групповое удаление по году ремонта | каскад `DELETE` в правильном порядке |
-| 🛏️ | **Бронирование** с живым расчётом стоимости: DatePicker, TimePicker, SeekBar, CheckBox, ToggleButton, RadioButton | `cost = nights × price` |
-| 🧊 | **3D-шахматка**: здание из кубов, вращается и крутится пальцем | OpenGL ES 2.0 |
-| 📁 | **Отчёт в файл** `hotel_report.csv` и чтение из приложения | `FileOutputStream`, `BufferedReader` |
-| 📊 | **Экран статистики** — загрузка, средняя/мин/макс цена, срез по категориям, выручка по номерам | `COUNT / AVG / MIN / MAX / SUM`, `GROUP BY … HAVING`, `LEFT JOIN` |
-| 🪵 | **Отладка через LogCat** — свой TAG в каждом классе | `Log.i / Log.w / Log.e` |
+| 🛡️ | **Запрет двойной брони** | у каждой брони интервал `[заезд, выезд)`; пересечение проверяется SQL-запросом внутри транзакции, кнопка «Бронировать» гаснет, приложение предлагает **ближайшую свободную дату** |
+| 📅 | **Календарь-шахматка** | все номера × 14 дней на `Canvas`; полосы по статусу, отметка долга, свайп на неделю, тап по пустой клетке создаёт бронь на эту дату |
+| 🔎 | **Поиск свободных номеров** | даты + число гостей → номера, где никто не живёт, с полной ценой за проживание; пресеты «Сегодня», «Выходные», «Неделя» |
+| 🔁 | **Жизненный цикл** | забронирован → заселён → выехал, или отмена; продление с проверкой следующего гостя; «не приехали» (no-show) |
+| 💸 | **Динамическая цена** | наценка на ночи пт/сб, скидка за длительное проживание, **промокоды** с лимитом использований, завтрак и трансфер |
+
+### Работа ресепшна
+| | Функция | |
+|:---:|---|---|
+| ☀️ | **«Бүгін» — рабочий стол дня** | загрузка, заезды/выезды/в отеле, заселение и выселение в один тап, предупреждение «номер не убран» |
+| 🧾 | **Счёт гостя (folio)** | минибар, SPA, прачечная, поздний выезд, такси… добавляются в бронь одним тапом |
+| 💳 | **Оплата частями** | наличные / карта / Kaspi, прогресс оплаты, выезд «с расчётом» или «в долг» |
+| 📄 | **PDF-счёт** | A4 в фирменном стиле с QR-кодом, разбивкой по услугам, отправка в WhatsApp/почту |
+| 🎫 | **QR-ваучер** | гость показывает код при заезде; в коде номер брони, комната и даты |
+| 🧹 | **Уборка (housekeeping)** | после выезда номер сам становится «грязным», горничная отмечает «чисто», номера «в ремонте» не продаются |
+| 👥 | **База гостей (CRM)** | визиты, ночи, сумма, VIP-метка, звонок и персональное предложение в мессенджер |
+
+### Для владельца
+| | Функция | |
+|:---:|---|---|
+| 💰 | **Касса** | приход по способам оплаты, расходы по категориям, прибыль за день/неделю/месяц, Z-отчёт |
+| 📈 | **KPI отеля** | Occupancy, ADR, RevPAR, средняя длительность, прогноз загрузки на 14 дней, выручка по месяцам и категориям |
+| 🧑‍💼 | **Персонал и роли** | владелец, ресепшн (без финансов), горничная (только уборка), клиент; управление аккаунтами |
+| 🗺️ | **Google-карта** | встроенная карта отеля, маршрут, «открыть в Google Maps», места рядом (аэропорт, рестораны, аптека…) |
+| 🔔 | **Утренняя сводка** | уведомление в 08:00: кто заезжает, кто выезжает, сколько номеров ждут уборки |
+| 📱 | **Виджет** | загрузка, свободные номера и заезды прямо на рабочем столе |
+| ⚙️ | **Настройки** | название, адрес, координаты, цены услуг, скидки, сезонное изменение всех цен на ±%, промокоды |
+| 💾 | **Резервная копия** | копия базы в файл и восстановление, экспорт CSV |
+
+### Для гостя (роль «клиент»)
+Поиск свободных номеров по датам, бронирование с промокодом и предоплатой, свои брони с QR-ваучером, отмена до заезда, карта и звонок в отель, 3D-модель здания.
 
 ---
 
-## Вход и роли
+## Демо-аккаунты
 
-При первом запуске открывается экран входа. Демо-аккаунты:
-
-| Логин | Пароль | Роль | Что доступно |
+| Логин | Пароль | Роль | Что видит |
 |---|---|---|---|
-| `admin` | `admin123` | админ | всё: номера, брони, статистика, файл, сброс базы |
-| `client` | `client123` | клиент | просмотр и поиск номеров, свои брони (смотреть и отменять), 3D |
+| `admin` | `admin123` | владелец | всё: касса, KPI, персонал, настройки, удаление |
+| `reception` | `reception123` | ресепшн | брони, заселение, оплата, гости, уборка, календарь |
+| `maid` | `maid123` | горничная | только список уборки |
+| `client` | `client123` | клиент | поиск, бронь, свои брони и ваучеры |
 
-Новый клиент создаётся кнопкой «Тіркелу». Рабочие данные и роли живут в базе, поэтому после обновления с версии 1 база мигрирует без потери данных (`onUpgrade`: добавляются колонки и таблица `users`).
+Демо-база строится относительно сегодняшней даты: в любой день есть гости в отеле, заезды, выезды, история за 45 дней и будущие брони, поэтому календарь и KPI всегда «живые».
 
 ---
 
 ## Соответствие силабусу МКР 3311
+
+Учебные требования по-прежнему закрыты — коммерческие функции построены поверх них.
 
 | Неделя | Тема | Где в проекте |
 |:---:|---|---|
 | 1 | Структура Android, эмулятор | проект Android Studio, проверка на AVD |
 | 2 | Архитектура приложения | три слоя: модели, `DbHelper`, интерфейс |
 | 3 | Жизненный цикл Activity, TextView, EditText, Button | `onCreate/onStart/onPause/onStop/onDestroy` пишутся в LogCat |
-| 4 | Toast, CheckBox, ToggleButton, RadioButton, DatePicker, TimePicker, SeekBar | диалог брони (`RoomActivity`) |
-| 5 | Адаптеры и списки | `RoomAdapter`, `BookingAdapter`, три `ListView` |
+| 4 | Toast, CheckBox, ToggleButton, RadioButton, DatePicker, TimePicker, SeekBar | диалог брони `BookingDialog` |
+| 5 | Адаптеры и списки | `RoomAdapter`, `BookingAdapter`, `ListView` с заголовками |
 | 6 | Меню и подменю | `main_menu.xml`, подменю «Деректер», меню зависит от роли |
-| 7 | Manifest, Intent, передача данных, сериализация | `Room`, `Booking`, `User` реализуют `Serializable`; `Room` передаётся через `Intent` |
-| 8 | Диалоги | `AlertDialog`, `DatePickerDialog`, `TimePickerDialog` |
-| 9 | Фрагменты и их жизненный цикл | статистика: `StatsOverviewFragment`, `StatsCategoriesFragment`, `StatsRevenueFragment` |
-| 10 | SQLite: подключение, сохранение | `rooms`, `bookings`, `users` |
-| 11 | update, delete, query, фильтр, сортировка, группировка | `DbHelper`, `GROUP BY`, `JOIN`, подзапрос |
-| 12 | Мультимедиа и анимация | `ObjectAnimator`, `ValueAnimator`, анимация списка, звук `ToneGenerator`, видео 15 с в `VideoActivity` (`VideoView`, `res/raw/hotel_intro.mp4`) |
-| 13 | Работа с файлами | `hotel_report.csv`, `SharedPreferences` |
-| 14 | 2D-графика | `StripChartView` на `Canvas` |
+| 7 | Manifest, Intent, передача данных, сериализация | `Room`, `Booking`, `User` — `Serializable`; даты брони передаются через `Intent` |
+| 8 | Диалоги | `AlertDialog`, `DatePickerDialog`, `TimePickerDialog`, `NumberPicker` |
+| 9 | Фрагменты | статистика: `StatsKpiFragment`, `StatsOverviewFragment`, `StatsCategoriesFragment`, `StatsRevenueFragment` |
+| 10 | SQLite: подключение, сохранение | 7 таблиц, миграции v1 → v2 → v3 → v4 без потери данных |
+| 11 | update, delete, query, фильтр, сортировка, группировка | `DbHelper`: `GROUP BY`, `JOIN`, `NOT EXISTS`, `julianday()`, транзакции |
+| 12 | Мультимедиа и анимация | анимации, `ToneGenerator`, видео в `VideoActivity` |
+| 13 | Работа с файлами | CSV-отчёт, PDF-счёт (`PdfDocument`), резервная копия базы, `FileProvider` |
+| 14 | 2D-графика | `TimelineView` (календарь), `ForecastView`, `StripChartView` на `Canvas` |
 | 15 | 3D-графика | `Hotel3DActivity`, `Hotel3DRenderer` (OpenGL ES 2.0) |
-
-Из тем самостоятельной работы силабуса (БӨЖ: сервисы, `BroadcastReceiver`, `ContentProvider`) в приложении ничего не реализовано, как и видео из недели 12.
+| БӨЖ | Сервисы, `BroadcastReceiver` | `MorningDigest` (AlarmManager + `BOOT_COMPLETED`), виджет `OccupancyWidget` |
 
 ---
 
 ## Схема базы данных
 
-База `hotel.db` (версия 2) состоит из трёх таблиц: `rooms`, `bookings` (связаны как «один ко многим») и `users`. Ниже схема основных двух.
+База `hotel.db`, версия 4. Обновление со старых версий проходит через `onUpgrade` по шагам, данные сохраняются (старые оплаты переносятся в кассу).
 
 ```mermaid
 erDiagram
     rooms ||--o{ bookings : "1 : N"
+    bookings ||--o{ charges : "услуги"
+    bookings ||--o{ payments : "оплаты"
+    users ||--o{ bookings : "клиент"
     rooms {
-        INTEGER _id PK "AUTOINCREMENT"
-        TEXT    number "UNIQUE"
-        TEXT    category
+        INTEGER _id PK
+        TEXT number "UNIQUE"
+        TEXT category
         INTEGER floor
         INTEGER beds
-        INTEGER price "тг / сутки"
-        INTEGER area "м²"
-        INTEGER year_repair
+        INTEGER price "тг / ночь"
+        TEXT hk "clean | dirty | repair"
     }
     bookings {
-        INTEGER _id PK "AUTOINCREMENT"
-        INTEGER room_id FK "→ rooms._id"
-        TEXT    guest
-        INTEGER nights
-        INTEGER persons
-        INTEGER cost "nights × price"
-        TEXT    date "YYYY-MM-DD"
+        INTEGER _id PK
+        INTEGER room_id FK
+        TEXT guest
+        TEXT phone
+        TEXT checkin "YYYY-MM-DD"
+        TEXT checkout "не включительно"
+        TEXT status "booked | in | out | cancel"
+        INTEGER cost "итог"
+        INTEGER paid
+        INTEGER extras
+        INTEGER discount
+        TEXT promo
+    }
+    charges {
+        INTEGER _id PK
+        INTEGER booking_id FK
+        TEXT title
+        INTEGER amount
+    }
+    payments {
+        INTEGER _id PK
+        INTEGER booking_id FK
+        INTEGER amount
+        TEXT method "наличные | карта | Kaspi"
+        TEXT date
+    }
+    expenses {
+        INTEGER _id PK
+        TEXT title
+        TEXT category
+        INTEGER amount
+        TEXT date
+    }
+    promos {
+        TEXT code PK
+        INTEGER pct
+        INTEGER uses
+        INTEGER max_uses
+    }
+    users {
+        INTEGER _id PK
+        TEXT username "UNIQUE"
+        TEXT pass "SHA-256"
+        TEXT role "admin | reception | maid | client"
     }
 ```
-
-При старте база заполняется демо-данными: **16 номеров** пяти категорий и **12 броней**.
-
----
 
 ## Ключевые запросы
 
-Три метода `DbHelper` закрывают три пункта задания:
-
-```java
-// а) все номера заданной категории
-return readRooms(R_CATEGORY + " = ?", new String[]{category});
-
-// ә) номера на этаже не дороже заданной цены
-return readRooms(R_FLOOR + " = ? AND " + R_PRICE + " <= ?",
-        new String[]{String.valueOf(floor), String.valueOf(maxPrice)});
-
-// б) номера дешевле средней цены по гостинице
-int avg = averagePrice();            // SELECT AVG(price) FROM rooms
-return readRooms(R_PRICE + " < ?", new String[]{String.valueOf(avg)});
-```
-
-Статистика собирается двумя «тяжёлыми» запросами:
-
 ```sql
--- срез по категориям
-SELECT category, COUNT(*), AVG(price), AVG(area), MIN(price)
-FROM rooms GROUP BY category HAVING COUNT(*) > 0
-ORDER BY COUNT(*) DESC, category ASC;
+-- номер занят, если интервалы пересекаются (выезд одного = заезд другого — не конфликт)
+SELECT ... FROM bookings b
+WHERE b.room_id = ? AND b.status IN ('booked','in')
+  AND b.checkin < :checkout AND b.checkout > :checkin;
 
--- выручка по каждому номеру, включая номера без броней
-SELECT r.number, r.category, COUNT(b._id), SUM(b.nights), SUM(b.cost)
-FROM rooms r LEFT JOIN bookings b ON b.room_id = r._id
-GROUP BY r._id ORDER BY SUM(b.cost) DESC;
+-- свободные номера на даты
+SELECT * FROM rooms
+WHERE beds >= ? AND hk <> 'repair'
+  AND NOT EXISTS (SELECT 1 FROM bookings b WHERE b.room_id = rooms._id
+                  AND b.status IN ('booked','in')
+                  AND b.checkin < :checkout AND b.checkout > :checkin)
+ORDER BY price;
+
+-- проданные номеро-ночи в периоде (для Occupancy и RevPAR)
+SELECT SUM(MAX(0, MIN(julianday(checkout), julianday(:to))
+                - MAX(julianday(checkin),  julianday(:from))))
+FROM bookings WHERE status <> 'cancel';
 ```
 
 ---
@@ -159,68 +208,55 @@ GROUP BY r._id ORDER BY SUM(b.cost) DESC;
 ## Структура проекта
 
 ```
-Hotel/app/src/main/
-├── java/com/example/hotel/
-│   ├── Room, Booking, User       модели (Serializable)
-│   ├── DbHelper.java             SQLite: 3 таблицы, все запросы, миграция v1 в v2
-│   ├── Session.java              сессия на SharedPreferences
-│   ├── LoginActivity.java        вход, регистрация, роли
-│   ├── MainActivity.java         шахматка, поиск, сортировка, меню по роли
-│   ├── RoomActivity.java         номер, брони, диалог брони
-│   ├── AddRoomActivity.java      добавление номера + валидация
-│   ├── MyBookingsActivity.java   брони клиента
-│   ├── StatsActivity.java        вкладки статистики
-│   ├── Stats*Fragment.java       3 фрагмента статистики
-│   ├── VideoActivity.java        видео (VideoView)
-│   ├── Hotel3DActivity.java      3D-шахматка (OpenGL ES 2.0)
-│   ├── Hotel3DRenderer.java      шейдеры и куб
-│   ├── RoomAdapter, BookingAdapter   адаптеры ListView
-│   └── StripChartView, StatsViews, Ui  2D-диаграмма, общие помощники
-└── res/layout/                   20 макетов на виджетах Material 3
+Hotel/app/src/main/java/com/example/hotel/
+├── Модели           Room, Booking, User, Pricing, Dates, Prefs
+├── Данные           DbHelper (7 таблиц, миграции, все SQL-запросы)
+├── Ресепшн          TodayActivity, CalendarActivity + TimelineView, BookingActivity,
+│                    BookingDialog, AvailabilityActivity, HousekeepingActivity, GuestsActivity
+├── Владелец         CashActivity, StatsActivity + 4 фрагмента, StaffActivity, SettingsActivity
+├── Гость            MyBookingsActivity, HotelMapActivity (Google-карта), Hotel3DActivity
+├── Документы        Documents (PDF-счёт, QR через ZXing)
+├── Фон              MorningDigest (утренняя сводка), OccupancyWidget (виджет)
+└── UI-кирпичи       Screen, Ui, StatsViews, ForecastView, StripChartView
 ```
 
-Архитектура — три слоя: модели, слой данных (`DbHelper`) и UI. Ни один `Activity` не пишет SQL — все обращения идут через методы `DbHelper`.
+Дизайн: почти чёрный фон, золото «шампань», текст цвета слоновой кости, заголовки с засечками, золотые «eyebrow»-подписи разделов. Все цвета — токены в `res/values/colors.xml`.
 
 ---
 
 ## Сборка и запуск
 
 ```bash
-git clone https://github.com/ab0ka/hotel-android-sqlite.git
-cd hotel-android-sqlite/Hotel
+cd Hotel
 ./gradlew assembleDebug
 ```
 
-APK окажется в `Hotel/app/build/outputs/apk/debug/`. Готовый собранный файл также лежит в корне репозитория — [`Қонақүй.apk`](Қонақүй.apk).
-
-Открыть в Android Studio: `File → Open → папка Hotel`.
+APK: `Hotel/app/build/outputs/apk/debug/`. Готовая сборка — [`Қонақүй.apk`](Қонақүй.apk) в корне.
 
 | Параметр | Значение |
 |---|---|
 | minSdk / targetSdk | 24 / 37 |
 | Язык | Java 11 |
-| Зависимости | AppCompat, Material 3, Activity, ConstraintLayout |
-| Дизайн | тёмный градиент, стеклянные скруглённые панели, крупные заголовки, один акцентный синий; шрифты системные |
-| Внешние библиотеки для БД | нет — только `android.database.sqlite` |
+| Зависимости | AppCompat, Material 3, ConstraintLayout, ZXing core (QR) |
+| Google-карта | встраиваемая карта в `WebView`, API-ключ не нужен; маршрут и места рядом открываются в Google Maps |
+| Сеть | нужна только для карты; всё остальное офлайн |
 
 ---
 
 ## Тестирование
 
-Все функции прогнаны на эмуляторе (Pixel, API 34). Результаты совпали с ожидаемыми:
+| Набор | Где | Что проверяет | Результат |
+|---|---|---|:---:|
+| `DatesTest` (7) | JVM | арифметика дат, полуинтервал `[заезд, выезд)`, долг, код брони | ✅ |
+| `BookingRulesTest` (8) | эмулятор, реальная SQLite | запрет пересечений, отмена освобождает номер, поиск свободных, ближайшая свободная дата, продление до следующего гостя, промокод, услуги в счёте, оплата не больше долга, выезд → «грязный» | ✅ |
 
-| Проверка | Ожидалось | Факт |
-|---|---|:---:|
-| а) категория «Люкс» | 3 номера | ✅ |
-| ә) 2 этаж, ≤ 40 000 ₸ | 3 номера | ✅ |
-| б) дешевле средней (42 812 ₸) | 10 номеров | ✅ |
-| Бронь на 3 суток × 78 000 ₸ | 234 000 ₸ | ✅ |
-| Дубль номера «405» | запись отклонена | ✅ |
-| Гостей больше, чем мест | бронь отклонена | ✅ |
-| Удаление номеров с ремонтом до 2020 | 16 → 13 номеров | ✅ |
-| Сброс к исходным данным | 16 номеров, 12 броней | ✅ |
+```bash
+./gradlew connectedDebugAndroidTest
+```
 
-Полный протокол из 12 сценариев и выдержки из LogCat — в отчёте.
+Ручная проверка на эмуляторе Pixel 6 (API 36): вход под всеми ролями, бронь через календарь с конфликтом и выбором ближайшей даты, заселение, оплата Kaspi, услуги, PDF-счёт, касса, KPI, карта, горничная видит только уборку.
+
+> Если путь к проекту содержит кириллицу, Gradle-задача `test` на Windows может не находить классы — это известная проблема тест-раннера; инструментальные тесты и сборка работают.
 
 ---
 
@@ -229,8 +265,8 @@ APK окажется в `Hotel/app/build/outputs/apk/debug/`. Готовый с�
 | Файл | Описание |
 |---|---|
 | [`Hotel/`](Hotel) | исходный код Android-проекта |
-| [`скрины/`](скрины) | скриншоты: `01–25` прежней версии интерфейса и `new_*` нового дизайна |
-| [`Қонақүй.apk`](Қонақүй.apk) | собранный APK (debug) |
+| [`скрины/`](скрины) | скриншоты: `pro_*` — версия 4.0 Pro, `new_*` и `01–25` — прежние версии; `pro_invoice_sample.pdf` — пример счёта |
+| [`Қонақүй.apk`](Қонақүй.apk) | собранный APK 4.0 Pro (debug) |
 | [`Топтық_жұмыс_Қонақүй_ЖИТ-31.docx`](Топтық_жұмыс_Қонақүй_ЖИТ-31.docx) | отчёт: листинги, разбор кода, тесты, 32 контрольных вопроса |
 | [`Қонақүй_презентация.html`](Қонақүй_презентация.html) | презентация для защиты: один HTML-файл с анимациями, листается стрелками и пробелом |
 

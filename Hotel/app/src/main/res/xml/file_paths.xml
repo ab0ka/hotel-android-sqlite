@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider: PDF шоттар мен есептер басқа қосымшаға беріледі -->
+<paths>
+    <cache-path name="share" path="share/" />
+</paths>

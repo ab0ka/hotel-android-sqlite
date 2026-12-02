@@ -9,10 +9,10 @@ import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
 
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
+import java.util.Map;
 
 /**
  * ListView үшін нөмірлер тізімін көрсететін адаптер.
@@ -20,15 +20,15 @@ import java.util.Set;
  */
 public class RoomAdapter extends ArrayAdapter<Room> {
 
-    private Set<Integer> booked = new HashSet<>();
+    private Map<Integer, Booking> today = new HashMap<>();
 
     public RoomAdapter(Context context, List<Room> items) {
         super(context, 0, items);
     }
 
-    /** Брондауы бар нөмірлердің _id жиыны: жолдағы «брондалған» жазуы үшін. */
-    public void setBooked(Set<Integer> ids) {
-        booked = ids;
+    /** Бүгінгі күй: нөмір -> тұрақ (тұрып жатыр немесе бүгін келеді). */
+    public void setToday(Map<Integer, Booking> occupancy) {
+        today = occupancy;
     }
 
     @Override
@@ -50,12 +50,29 @@ public class RoomAdapter extends ArrayAdapter<Room> {
                 + r.getBeds() + " төсек, " + r.getArea() + " м²");
         ((TextView) row.findViewById(R.id.txtPrice)).setText(money(r.getPrice()) + " тг");
 
-        // Күй сөзбен ғана: «брондалған» сия түсімен, «бос» бозғылт
+        // Бүгінгі күй сөзбен: тұр / келеді / бос / жөндеуде, қажет болса «жинау»
         TextView txtStatus = row.findViewById(R.id.txtStatus);
-        boolean isBooked = booked.contains(r.getId());
-        txtStatus.setText(isBooked ? "брондалған" : "бос");
-        txtStatus.setTextColor(ContextCompat.getColor(getContext(),
-                isBooked ? R.color.accent_2 : R.color.muted));
+        Booking now = today.get(r.getId());
+        String status;
+        int color;
+        if (r.isRepair()) {
+            status = "жөндеуде";
+            color = R.color.warn;
+        } else if (now != null && now.isInHouse()) {
+            status = "қонақ тұр";
+            color = R.color.accent_2;
+        } else if (now != null) {
+            status = "бүгін келеді";
+            color = R.color.accent_2;
+        } else {
+            status = "бүгін бос";
+            color = R.color.stain_2;
+        }
+        if (r.isDirty()) {
+            status += " · жинау";
+        }
+        txtStatus.setText(status);
+        txtStatus.setTextColor(ContextCompat.getColor(getContext(), color));
 
         return row;
     }

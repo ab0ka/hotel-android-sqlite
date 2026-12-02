@@ -32,6 +32,8 @@ final class StatsViews {
         if (rows.isEmpty()) {
             TextView empty = new TextView(ctx);
             empty.setText("Мәлімет жоқ");
+            empty.setTextAppearance(R.style.Text_Hotel_Caption);
+            empty.setPadding(Ui.dp(ctx, 16), Ui.dp(ctx, 14), Ui.dp(ctx, 16), Ui.dp(ctx, 14));
             container.addView(empty);
             return;
         }

@@ -33,6 +33,21 @@
                 android:inputType="textPersonName|textCapWords" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Hotel.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="Телефон">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="phone" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <!-- DatePicker және TimePicker: диалог арқылы таңдалады -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -79,6 +94,24 @@
             android:progress="0"
             android:progressTint="@color/accent_2"
             android:thumbTint="@color/ink" />
+
+        <!-- Бос па: әр өзгерісте базадан тексеріледі -->
+        <TextView
+            android:id="@+id/txtAvailability"
+            style="@style/Text.Hotel.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNextFree"
+            style="@style/Widget.Hotel.Button.Outline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="14sp"
+            android:visibility="gone" />
 
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Hotel.Input"
@@ -146,9 +179,61 @@
                 android:minHeight="48dp"
                 android:text="Карта"
                 android:textColor="@color/ink" />
+
+            <RadioButton
+                android:id="@+id/radioKaspi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="@color/accent_2"
+                android:minHeight="48dp"
+                android:text="Kaspi"
+                android:textColor="@color/ink" />
         </RadioGroup>
 
-        <!-- Живой расчёт: cost = nights x price -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPromo"
+            style="@style/Widget.Hotel.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:hint="Промокод">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editPromo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="textCapCharacters|textNoSuggestions" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <CheckBox
+            android:id="@+id/chkPaid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/accent_2"
+            android:minHeight="48dp"
+            android:text="Алдын ала толық төленді"
+            android:textColor="@color/ink"
+            android:textSize="16sp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Hotel.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:hint="Ескертпе (міндетті емес)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="3" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Тірі есеп: тұру + қосымшалар − жеңілдік -->
         <TextView
             android:id="@+id/txtCostPreview"
             style="@style/Text.Hotel.Serif"
@@ -157,7 +242,8 @@
             android:layout_marginTop="10dp"
             android:layout_marginBottom="4dp"
             android:background="@drawable/bg_stock"
+            android:lineSpacingExtra="4dp"
             android:padding="14dp"
-            android:textSize="18sp" />
+            android:textSize="16sp" />
     </LinearLayout>
 </ScrollView>

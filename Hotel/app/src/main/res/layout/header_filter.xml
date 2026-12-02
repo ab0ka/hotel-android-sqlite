@@ -18,7 +18,33 @@
         android:paddingBottom="14dp"
         android:textSize="48sp" />
 
-    <!-- Шахматка: этажи и номера плитками. Заполнено: брондалған. Контур: бос. -->
+    <!-- Жылдам әрекеттер: рөлге қарай код толтырады -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/quickActions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/txtToday"
+        style="@style/Text.Hotel.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="16dp"
+        android:textSize="15sp" />
+
+    <!-- Шахматка: этажи и номера плитками, бүгінгі күй бойынша -->
     <LinearLayout
         android:id="@+id/boardFloors"
         android:layout_width="match_parent"
@@ -37,12 +63,12 @@
         android:paddingTop="8dp"
         android:paddingEnd="16dp"
         android:paddingBottom="22dp"
-        android:text="Толтырылған плитка: брондалған нөмір. Контур: бос нөмір. Басу: нөмірді ашу." />
+        android:text="Алтын: қонақ тұр. Алтын контур: бүгін келеді. Қараңғы: бос. Қызғылт жазу: жинау керек. Басу: нөмірді ашу." />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/ink" />
+        android:background="@color/card_edge" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -97,7 +123,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Брондалған нөмір" />
+            android:text="Бүгін бос емес" />
 
         <TextView
             android:id="@+id/statLoad"
@@ -321,5 +347,5 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/ink" />
+        android:background="@color/card_edge" />
 </LinearLayout>

@@ -9,6 +9,36 @@
         app:showAsAction="ifRoom" />
 
     <item
+        android:id="@+id/action_today"
+        android:title="Бүгін"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_calendar"
+        android:title="Күнтізбе"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_available"
+        android:title="Бос нөмір іздеу"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_guests"
+        android:title="Қонақтар базасы"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_hk"
+        android:title="Жинау"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_map"
+        android:title="Қонақүй картада"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_3d"
         android:title="3D шахматка"
         app:showAsAction="never" />
@@ -47,6 +77,21 @@
                 android:title="Бастапқы мәліметтер" />
         </menu>
     </item>
+
+    <item
+        android:id="@+id/action_cash"
+        android:title="Касса"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_staff"
+        android:title="Қызметкерлер"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_settings"
+        android:title="Баптаулар"
+        app:showAsAction="never" />
 
     <item
         android:id="@+id/action_logout"

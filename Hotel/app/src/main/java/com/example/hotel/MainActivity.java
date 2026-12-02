@@ -57,6 +57,10 @@ public class MainActivity extends AppCompatActivity {
     private TextView txtLedger, statAvg, statRevenue, statLoad;
     private boolean statsShown;
     private LinearLayout boardFloors;
+    private LinearLayout quickActions;
+    private TextView txtToday;
+    /** Бүгінгі күй: нөмір -> тұрақ (тұрып жатыр немесе бүгін келеді). */
+    private java.util.Map<Integer, Booking> occToday = new java.util.HashMap<>();
     private java.util.Set<Integer> shownIds = new java.util.HashSet<>();
     private Spinner spinnerSort, spinnerCategory;
 
@@ -78,12 +82,18 @@ public class MainActivity extends AppCompatActivity {
             finish();
             return;
         }
+        if (me.isHousekeeper()) {
+            // Жинаушының басты экраны — жинау тізімі
+            startActivity(new Intent(this, HousekeepingActivity.class));
+            finish();
+            return;
+        }
 
         setContentView(R.layout.activity_main);
         Ui.applyInsets(findViewById(R.id.root), findViewById(R.id.appbar));
 
         Toolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setTitle("Қонақүй");
+        toolbar.setTitle(Prefs.hotelName(this));
         toolbar.setSubtitle(me.getFullName().equalsIgnoreCase(me.roleTitle())
                 ? me.roleTitle() : me.getFullName() + ", " + me.roleTitle());
         setSupportActionBar(toolbar);
@@ -103,12 +113,15 @@ public class MainActivity extends AppCompatActivity {
         txtSql = header.findViewById(R.id.txtSql);
         txtEmpty = header.findViewById(R.id.txtEmpty);
         txtLedger = header.findViewById(R.id.txtLedger);
-        if (!me.isAdmin()) {
+        if (!me.isOwner()) {
             // Қаржы көрсеткіштері (орташа баға, жүктеме, табыс) тек әкімшіге
             ((View) header.findViewById(R.id.statAvg).getParent().getParent())
                     .setVisibility(View.GONE);
         }
         boardFloors = header.findViewById(R.id.boardFloors);
+        quickActions = header.findViewById(R.id.quickActions);
+        txtToday = header.findViewById(R.id.txtToday);
+        buildQuickActions();
         statAvg = header.findViewById(R.id.statAvg);
         statRevenue = header.findViewById(R.id.statRevenue);
         statLoad = header.findViewById(R.id.statLoad);
@@ -151,15 +164,10 @@ public class MainActivity extends AppCompatActivity {
         });
         header.findViewById(R.id.btnFind).setOnClickListener(v -> find());
         header.findViewById(R.id.btnAll).setOnClickListener(v -> showAll());
-        // Төменгі батырма рөлге қарай: әкімшіге нөмір қосу, клиентке өз брондаулары
+        // Төменгі батырма: екі рөлге де негізгі әрекет — бос нөмір тауып, брондау
         com.google.android.material.button.MaterialButton bottom = findViewById(R.id.fabAdd);
-        if (me.isAdmin()) {
-            bottom.setText("Нөмір қосу");
-            bottom.setOnClickListener(v -> startActivity(new Intent(this, AddRoomActivity.class)));
-        } else {
-            bottom.setText("Менің брондауларым");
-            bottom.setOnClickListener(v -> startActivity(new Intent(this, MyBookingsActivity.class)));
-        }
+        bottom.setText(me.isAdmin() ? "Жаңа брондау" : "Бос нөмір іздеу");
+        bottom.setOnClickListener(v -> startActivity(new Intent(this, AvailabilityActivity.class)));
 
         listView.setOnItemClickListener((parent, view, position, id) -> {
             Room r = (Room) parent.getItemAtPosition(position);
@@ -170,7 +178,7 @@ public class MainActivity extends AppCompatActivity {
 
         listView.setOnItemLongClickListener((parent, view, position, id) -> {
             Room r = (Room) parent.getItemAtPosition(position);
-            if (r != null && me.isAdmin()) {
+            if (r != null && me.isOwner()) {
                 editOrDelete(r);
                 return true;
             }
@@ -179,6 +187,16 @@ public class MainActivity extends AppCompatActivity {
 
         updateHint();
         showAll();
+
+        if (me.isAdmin()) {
+            // Қызметкерге таңғы есеп: 08:00-де бүгінгі келу/кету/жинау
+            if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(
+                    android.Manifest.permission.POST_NOTIFICATIONS)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 7);
+            }
+            MorningDigest.schedule(this);
+        }
     }
 
     @Override
@@ -211,6 +229,7 @@ public class MainActivity extends AppCompatActivity {
         Log.d(TAG, "onResume()");
         if (db != null) {
             refresh();
+            OccupancyWidget.refresh(this);
         }
     }
 
@@ -232,12 +251,69 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /** Жоғарғы сводканы (нөмір саны, орташа баға, табыс) қайта есептейді. */
+    /** Жылдам әрекеттер қатары: әкімшіге — жұмыс экрандары, клиентке — іздеу мен брондаулар. */
+    private void buildQuickActions() {
+        quickActions.removeAllViews();
+        if (me.isAdmin()) {
+            quickAction("Бүгін", TodayActivity.class);
+            quickAction("Күнтізбе", CalendarActivity.class);
+            quickAction("Бос нөмір", AvailabilityActivity.class);
+            quickAction("Қонақтар", GuestsActivity.class);
+            quickAction("Карта", HotelMapActivity.class);
+            quickAction("Жинау", HousekeepingActivity.class);
+            if (me.isOwner()) {
+                quickAction("Касса", CashActivity.class);
+                quickAction("KPI", StatsActivity.class);
+                quickAction("Қызметкерлер", StaffActivity.class);
+            }
+        } else {
+            quickAction("Бос нөмір іздеу", AvailabilityActivity.class);
+            quickAction("Менің брондауларым", MyBookingsActivity.class);
+            quickAction("Карта", HotelMapActivity.class);
+            quickAction("3D қонақүй", Hotel3DActivity.class);
+        }
+    }
+
+    private void quickAction(String title, Class<?> screen) {
+        com.google.android.material.button.MaterialButton b =
+                new com.google.android.material.button.MaterialButton(this, null,
+                        com.google.android.material.R.attr.materialButtonOutlinedStyle);
+        b.setText(title);
+        b.setAllCaps(false);
+        b.setTextSize(15);
+        b.setCornerRadius(Ui.dp(this, 99));
+        b.setTextColor(getColor(R.color.ink));
+        b.setStrokeColor(android.content.res.ColorStateList.valueOf(getColor(R.color.card_edge)));
+        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getColor(R.color.paper_2)));
+        b.setMinHeight(Ui.dp(this, 48));
+        b.setOnClickListener(v -> startActivity(new Intent(this, screen)));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
+        quickActions.addView(b, lp);
+    }
+
+    /** Жоғарғы сводканы (бүгінгі толымдылық, орташа баға, табыс) қайта есептейді. */
     private void updateStats() {
         int rooms = db.count();
-        int busy = db.busyRooms();
-        int load = rooms == 0 ? 0 : Math.round(busy * 100f / rooms);
-        txtLedger.setText(rooms + " нөмір, " + db.bookingCount() + " брондау.");
+        String today = Dates.today();
+        int busy = db.soldNights(today, Dates.addDays(today, 1));
+        // Толымдылық: бүгінгі түнге сатылған нөмірлер (бүгін кететіндер есепке кірмейді)
+        int load = db.occupancyPct(today, Dates.addDays(today, 1));
+        if (me.isAdmin()) {
+            txtLedger.setText("Бүгін " + load + " %.");
+            int arrivals = db.arrivals(today).size();
+            int departures = db.departures(today).size();
+            Integer dirty = db.housekeepingCounts().get(Room.HK_DIRTY);
+            txtToday.setText(Dates.pretty(today) + ": " + arrivals + " келеді, " + departures
+                    + " кетеді, " + (dirty == null ? 0 : dirty) + " нөмір жинауды күтеді.");
+        } else {
+            String first = me.getFullName().split(" ")[0];
+            txtLedger.setText("Сәлем, " + first + ".");
+            int free = db.availableRooms(today, Dates.addDays(today, 1), 1).size();
+            txtToday.setText("Бүгінгі түнге " + free + " бос нөмір бар. Күндерді таңдап, "
+                    + "бірден брондаңыз.");
+        }
         statAvg.setText(RoomAdapter.money(db.averagePrice()));
         if (!statsShown) {
             // бірінші көрсетуде сандар «жиналады», кейін бірден жаңарады
@@ -298,7 +374,6 @@ public class MainActivity extends AppCompatActivity {
     private void buildBoard() {
         boardFloors.removeAllViews();
         List<Room> all = db.allUnsorted();
-        java.util.Set<Integer> booked = db.bookedRoomIds();
         java.util.TreeMap<Integer, List<Room>> byFloor = new java.util.TreeMap<>(
                 java.util.Collections.reverseOrder());
         for (Room r : all) {
@@ -329,27 +404,47 @@ public class MainActivity extends AppCompatActivity {
                     ViewGroup.LayoutParams.WRAP_CONTENT));
 
             for (Room r : e.getValue()) {
-                boolean isBooked = booked.contains(r.getId());
+                Booking now = occToday.get(r.getId());
+                boolean inHouse = now != null && now.isInHouse();
+                boolean arriving = now != null && !inHouse;
                 boolean inResult = shownIds.contains(r.getId());
                 TextView tile = new TextView(this);
-                tile.setText(r.getNumber());
+                String word = r.isRepair() ? "жөндеу" : inHouse ? "тұр" : arriving ? "келеді"
+                        : r.isDirty() ? "жинау" : "бос";
+                android.text.SpannableString text = new android.text.SpannableString(
+                        r.getNumber() + "\n" + word);
+                int cut = r.getNumber().length();
+                text.setSpan(new android.text.style.RelativeSizeSpan(0.58f), cut, text.length(), 0);
+                if (r.isDirty() && !inHouse) {
+                    text.setSpan(new android.text.style.ForegroundColorSpan(getColor(R.color.warm)),
+                            cut, text.length(), 0);
+                }
+                tile.setText(text);
                 tile.setGravity(android.view.Gravity.CENTER);
                 tile.setTextSize(18);
+                tile.setLineSpacing(0, 0.9f);
                 tile.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
                 android.graphics.drawable.GradientDrawable g =
                         new android.graphics.drawable.GradientDrawable();
                 g.setCornerRadius(Math.round(18 * d));
-                if (isBooked) {
+                if (inHouse) {
                     g.setColor(getColor(R.color.accent));
                     tile.setTextColor(getColor(R.color.accent_ink));
+                } else if (arriving) {
+                    g.setColor(getColor(R.color.paper_3));
+                    g.setStroke(Math.round(2f * d), getColor(R.color.accent_2));
+                    tile.setTextColor(getColor(R.color.ink));
+                } else if (r.isRepair()) {
+                    g.setColor(0x14FF9A91);
+                    g.setStroke(Math.round(1f * d), getColor(R.color.warn));
+                    tile.setTextColor(getColor(R.color.muted));
                 } else {
                     g.setColor(getColor(R.color.paper_2));
                     g.setStroke(Math.round(1f * d), getColor(R.color.card_edge));
                     tile.setTextColor(getColor(R.color.ink));
                 }
                 tile.setBackground(g);
-                tile.setContentDescription("Нөмір " + r.getNumber() + ", "
-                        + (isBooked ? "брондалған" : "бос"));
+                tile.setContentDescription("Нөмір " + r.getNumber() + ", " + word);
                 final Room room = r;
                 tile.setOnClickListener(v -> openRoom(room));
                 float target = inResult ? 1f : 0.2f;
@@ -361,7 +456,7 @@ public class MainActivity extends AppCompatActivity {
                 }
                 n++;
                 LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0,
-                        Math.round(58 * d), 1f);
+                        Math.round(62 * d), 1f);
                 tp.setMargins(Math.round(3 * d), 0, Math.round(3 * d), 0);
                 row.addView(tile, tp);
             }
@@ -446,7 +541,8 @@ public class MainActivity extends AppCompatActivity {
     private void apply(List<Room> list, String result, String sql) {
         data.clear();
         data.addAll(list);
-        adapter.setBooked(db.bookedRoomIds());
+        occToday = db.occupancyOn(Dates.today());
+        adapter.setToday(occToday);
         adapter.notifyDataSetChanged();
         shownIds.clear();
         for (Room r : list) {
@@ -546,9 +642,17 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
         boolean admin = me != null && me.isAdmin();
-        menu.findItem(R.id.action_stats).setVisible(admin);
-        menu.findItem(R.id.action_data).setVisible(admin);
+        boolean owner = me != null && me.isOwner();
+        menu.findItem(R.id.action_stats).setVisible(owner);
+        menu.findItem(R.id.action_data).setVisible(owner);
+        menu.findItem(R.id.action_cash).setVisible(owner);
+        menu.findItem(R.id.action_staff).setVisible(owner);
         menu.findItem(R.id.action_mybookings).setVisible(!admin);
+        menu.findItem(R.id.action_today).setVisible(admin);
+        menu.findItem(R.id.action_calendar).setVisible(admin);
+        menu.findItem(R.id.action_guests).setVisible(admin);
+        menu.findItem(R.id.action_hk).setVisible(admin);
+        menu.findItem(R.id.action_settings).setVisible(owner);
         return super.onPrepareOptionsMenu(menu);
     }
 
@@ -556,6 +660,42 @@ public class MainActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
 
+        if (id == R.id.action_today) {
+            startActivity(new Intent(this, TodayActivity.class));
+            return true;
+        }
+        if (id == R.id.action_calendar) {
+            startActivity(new Intent(this, CalendarActivity.class));
+            return true;
+        }
+        if (id == R.id.action_available) {
+            startActivity(new Intent(this, AvailabilityActivity.class));
+            return true;
+        }
+        if (id == R.id.action_guests) {
+            startActivity(new Intent(this, GuestsActivity.class));
+            return true;
+        }
+        if (id == R.id.action_hk) {
+            startActivity(new Intent(this, HousekeepingActivity.class));
+            return true;
+        }
+        if (id == R.id.action_map) {
+            startActivity(new Intent(this, HotelMapActivity.class));
+            return true;
+        }
+        if (id == R.id.action_cash) {
+            startActivity(new Intent(this, CashActivity.class));
+            return true;
+        }
+        if (id == R.id.action_staff) {
+            startActivity(new Intent(this, StaffActivity.class));
+            return true;
+        }
+        if (id == R.id.action_settings) {
+            startActivity(new Intent(this, SettingsActivity.class));
+            return true;
+        }
         if (id == R.id.action_video) {
             startActivity(new Intent(this, VideoActivity.class));
             return true;
@@ -598,7 +738,7 @@ public class MainActivity extends AppCompatActivity {
         } else if (id == R.id.action_reset) {
             new AlertDialog.Builder(this)
                     .setTitle("Бастапқы мәліметтер")
-                    .setMessage("База бастапқы 16 нөмір және 12 брондау күйіне "
+                    .setMessage("База бастапқы 16 нөмір және 36 демо-тұрақ күйіне "
                             + "келтіріледі. Жалғастырамыз ба?")
                     .setPositiveButton("Келтіру", (dialog, which) -> {
                         db.resetData();

@@ -1,39 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Apple-keynote direction: deep navy ground with soft colour light, white type,
-  translucent glass panels and translucent secondary labels. One accent: blue.
+  Premium hotel direction: near-black ground with a faint champagne glow,
+  warm ivory type, hairline gold edges, one accent: champagne gold.
+  Status colours are muted jewel tones (sapphire, emerald, coral).
 -->
 <resources>
-    <color name="paper">#FF05070F</color>
-    <color name="paper_bar">#E605070F</color>
-    <color name="paper_2">#14FFFFFF</color>
-    <color name="paper_3">#1FFFFFFF</color>
-    <color name="sheet">#FF1B2234</color>
+    <color name="paper">#FF0B0B0D</color>
+    <color name="paper_bar">#F20B0B0D</color>
+    <color name="paper_2">#0FF5EFE4</color>
+    <color name="paper_3">#1AF5EFE4</color>
+    <color name="sheet">#FF17161A</color>
 
-    <color name="ink">#FFFFFFFF</color>
-    <color name="ink_2">#D1FFFFFF</color>
-    <color name="muted">#99FFFFFF</color>
-    <color name="pencil">#80FFFFFF</color>
-    <color name="rule">#1FFFFFFF</color>
+    <color name="ink">#FFF5EFE4</color>
+    <color name="ink_2">#D9F5EFE4</color>
+    <color name="muted">#8CF5EFE4</color>
+    <color name="pencil">#73F5EFE4</color>
+    <color name="rule">#1AF5EFE4</color>
 
-    <color name="accent">#FF0A84FF</color>
-    <color name="accent_2">#FF64D2FF</color>
-    <color name="accent_deep">#FF0A5FCC</color>
-    <color name="accent_ink">#FFFFFFFF</color>
-    <color name="focus">#FF64D2FF</color>
-    <color name="warm">#FFFFB340</color>
+    <color name="accent">#FFC9A96E</color>
+    <color name="accent_2">#FFE3CC9B</color>
+    <color name="accent_deep">#FF8C6E3F</color>
+    <color name="accent_ink">#FF141210</color>
+    <color name="focus">#FFE3CC9B</color>
+    <color name="warm">#FFFF9F6B</color>
 
-    <color name="card">#1FFFFFFF</color>
-    <color name="card_edge">#33FFFFFF</color>
-    <color name="glass_dim">#0DFFFFFF</color>
+    <color name="card">#0DF5EFE4</color>
+    <color name="card_edge">#33C9A96E</color>
+    <color name="glass_dim">#08F5EFE4</color>
 
-    <color name="stain_neutral">#FF8E8E93</color>
-    <color name="stain_1">#FFFF6B8A</color>
-    <color name="stain_2">#FF30D158</color>
-    <color name="stain_3">#FFFFB340</color>
-    <color name="stain_4">#FF64D2FF</color>
+    <color name="stain_neutral">#FF8E8A84</color>
+    <color name="stain_1">#FFE58FA3</color>
+    <color name="stain_2">#FF7FCBA4</color>
+    <color name="stain_3">#FFC9A96E</color>
+    <color name="stain_4">#FF8FB8DE</color>
 
-    <color name="warn">#FFFF9A91</color>
+    <!-- Күнтізбе жолақтары: брондалған, тұрып жатыр, шықты -->
+    <color name="bar_booked">#FF2F5A88</color>
+    <color name="bar_in">#FF2C7556</color>
+    <color name="bar_out">#FF3A3A3F</color>
+
+    <color name="warn">#FFFF8F86</color>
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>
 </resources>

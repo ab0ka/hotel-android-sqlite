@@ -52,7 +52,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="24dp"
-            android:text="Сізде әлі брондау жоқ. Нөмірді таңдап, «Брондау қосу» батырмасын басыңыз." />
+            android:text="Сізде әлі брондау жоқ. Басты экранда «Бос нөмір іздеу» батырмасын басыңыз." />
     </FrameLayout>
 
     <TextView
@@ -60,5 +60,5 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="16dp"
-        android:text="Брондауды ұзақ басу: болдырмау." />
+        android:text="Басу: ваучер мен толық мәлімет. Ұзақ басу: бас тарту." />
 </LinearLayout>

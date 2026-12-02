@@ -35,6 +35,8 @@
 
     <style name="ThemeOverlay.Hotel.AlertDialog" parent="ThemeOverlay.Material3.Dialog.Alert">
         <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:windowTitleStyle">@style/Text.Hotel.AlertTitle</item>
+        <item name="colorPrimary">@color/accent</item>
         <item name="colorSurface">@color/sheet</item>
         <item name="buttonBarButtonStyle">@style/Widget.Material3.Button.TextButton.Dialog</item>
     </style>
@@ -49,14 +51,24 @@
         <item name="android:textColorPrimary">@color/ink</item>
     </style>
 
-    <!-- Headlines: very large, bold, tight, like a keynote slide -->
+    <!-- Headlines: editorial serif, like a grand hotel's letterhead -->
     <style name="Text.Hotel.Display" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="android:fontFamily">sans-serif</item>
-        <item name="fontFamily">sans-serif</item>
-        <item name="android:textFontWeight">700</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">-0.03</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="fontFamily">serif</item>
+        <item name="android:textFontWeight">500</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">-0.02</item>
         <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <!-- Eyebrow: small tracked capitals in gold above a section -->
+    <style name="Text.Hotel.Eyebrow" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.16</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/accent</item>
     </style>
 
     <style name="Text.Hotel.Serif" parent="TextAppearance.Material3.TitleMedium">
@@ -68,17 +80,27 @@
     </style>
 
     <style name="Text.Hotel.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="fontFamily">sans-serif-medium</item>
-        <item name="android:textFontWeight">600</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="fontFamily">serif</item>
+        <item name="android:textFontWeight">500</item>
         <item name="android:textColor">@color/ink</item>
         <item name="android:textSize">20sp</item>
     </style>
 
     <style name="Text.Hotel.DialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
-        <item name="android:fontFamily">sans-serif</item>
-        <item name="fontFamily">sans-serif</item>
-        <item name="android:textFontWeight">700</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="fontFamily">serif</item>
+        <item name="android:textFontWeight">500</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Text.Hotel.AlertTitle" parent="RtlOverlay.DialogWindowTitle.AppCompat">
+        <item name="android:textAppearance">@style/Text.Hotel.DialogTitleText</item>
+    </style>
+
+    <style name="Text.Hotel.DialogTitleText" parent="TextAppearance.AppCompat.Title">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">22sp</item>
         <item name="android:textColor">@color/ink</item>
     </style>
 
@@ -121,7 +143,7 @@
         <item name="android:minHeight">56dp</item>
         <item name="android:textColor">@color/btn_outline_text</item>
         <item name="backgroundTint">@color/btn_outline_bg</item>
-        <item name="rippleColor">#33FFFFFF</item>
+        <item name="rippleColor">#33C9A96E</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0</item>
         <item name="android:textSize">16sp</item>
@@ -129,8 +151,8 @@
     </style>
 
     <style name="Widget.Hotel.Tabs" parent="Widget.Material3.TabLayout">
-        <item name="tabIndicatorColor">@color/ink</item>
-        <item name="tabIndicatorHeight">3dp</item>
+        <item name="tabIndicatorColor">@color/accent</item>
+        <item name="tabIndicatorHeight">2dp</item>
         <item name="tabTextColor">@color/tab_text</item>
         <item name="tabRippleColor">@android:color/transparent</item>
         <item name="tabTextAppearance">@style/Text.Hotel.Tab</item>

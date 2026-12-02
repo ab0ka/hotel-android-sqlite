@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Soft colour light on a deep navy ground -->
+<!-- Near-black ground with a soft champagne glow at the top and a faint warm floor -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
@@ -9,11 +9,11 @@
     <item>
         <shape android:shape="rectangle">
             <gradient
-                android:centerX="0.05"
-                android:centerY="0.02"
-                android:endColor="#000A84FF"
-                android:gradientRadius="520dp"
-                android:startColor="#660A84FF"
+                android:centerX="0.15"
+                android:centerY="0.0"
+                android:endColor="#00C9A96E"
+                android:gradientRadius="560dp"
+                android:startColor="#38C9A96E"
                 android:type="radial" />
         </shape>
     </item>
@@ -21,22 +21,19 @@
         <shape android:shape="rectangle">
             <gradient
                 android:centerX="1.0"
-                android:centerY="0.38"
-                android:endColor="#0064D2FF"
-                android:gradientRadius="420dp"
-                android:startColor="#3364D2FF"
+                android:centerY="0.55"
+                android:endColor="#00E3CC9B"
+                android:gradientRadius="380dp"
+                android:startColor="#14E3CC9B"
                 android:type="radial" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
             <gradient
-                android:centerX="0.1"
-                android:centerY="1.0"
-                android:endColor="#00FFB340"
-                android:gradientRadius="480dp"
-                android:startColor="#33FFB340"
-                android:type="radial" />
+                android:angle="90"
+                android:endColor="#00000000"
+                android:startColor="#66000000" />
         </shape>
     </item>
 </layer-list>

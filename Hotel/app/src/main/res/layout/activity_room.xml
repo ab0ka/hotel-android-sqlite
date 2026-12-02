@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -9,212 +8,32 @@
 
     <include layout="@layout/appbar" />
 
-    <LinearLayout
+    <ListView
+        android:id="@+id/listBookings"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:orientation="vertical">
+        android:divider="@color/rule"
+        android:dividerHeight="1dp"
+        android:listSelector="@drawable/sel_row"
+        android:scrollbars="none" />
 
-        <!-- Номер как фраза: крупный serif -->
-        <TextView
-            android:id="@+id/txtTitle"
-            style="@style/Text.Hotel.Display"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:includeFontPadding="false"
-            android:paddingStart="16dp"
-            android:paddingTop="20dp"
-            android:paddingEnd="16dp"
-            android:textSize="92sp" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/rule" />
 
-        <TextView
-            android:id="@+id/txtCategory"
-            style="@style/Text.Hotel.Serif"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:textSize="22sp" />
-
-        <TextView
-            android:id="@+id/txtPrice"
-            style="@style/Text.Hotel.Display"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="16dp"
-            android:textSize="40sp" />
-
-        <TextView
-            android:id="@+id/txtPerBed"
-            style="@style/Text.Hotel.Caption"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="18dp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/rule" />
-
-        <!-- Табличка у экспоната: значение serif, подпись под ним -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/bg_stock"
-            android:orientation="horizontal"
-            android:paddingStart="20dp"
-            android:paddingTop="16dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="16dp">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/txtFloor"
-                    style="@style/Text.Hotel.Serif"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="22sp" />
-
-                <TextView
-                    style="@style/Text.Hotel.Caption"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="қабат" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/txtBeds"
-                    style="@style/Text.Hotel.Serif"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="22sp" />
-
-                <TextView
-                    style="@style/Text.Hotel.Caption"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="төсек" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/txtArea"
-                    style="@style/Text.Hotel.Serif"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="22sp" />
-
-                <TextView
-                    style="@style/Text.Hotel.Caption"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="ауданы" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1.8"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/txtRepair"
-                    style="@style/Text.Hotel.Serif"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="22sp" />
-
-                <TextView
-                    android:id="@+id/txtRepairAge"
-                    style="@style/Text.Hotel.Caption"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/rule" />
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/paper_bar"
+        android:padding="12dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBook"
             style="@style/Widget.Hotel.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="16dp"
-            android:text="Брондау қосу" />
-
-        <TextView
-            style="@style/Text.Hotel.Display"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingTop="32dp"
-            android:paddingEnd="16dp"
-            android:text="Брондаулар"
-            android:textSize="36sp" />
-
-        <TextView
-            android:id="@+id/txtTotal"
-            style="@style/Text.Hotel.Caption"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingTop="2dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="10dp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/rule" />
-
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-
-            <ListView
-                android:id="@+id/listBookings"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:divider="@color/rule"
-                android:dividerHeight="1dp"
-                android:listSelector="@drawable/sel_row" />
-
-            <TextView
-                android:id="@+id/txtEmptyBookings"
-                style="@style/Text.Hotel.Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="24dp"
-                android:text="Брондаулар әлі жоқ." />
-        </FrameLayout>
-    </LinearLayout>
+            android:text="Брондау" />
+    </FrameLayout>
 </LinearLayout>

@@ -111,7 +111,7 @@
             android:background="@drawable/bg_stock"
             android:lineSpacingExtra="3dp"
             android:padding="16dp"
-            android:text="Демо-аккаунттар\nadmin / admin123: әкімші\nclient / client123: клиент" />
+            android:text="Демо-аккаунттар\nadmin / admin123: әкімші (иесі)\nreception / reception123: ресепшн\nmaid / maid123: жинаушы\nclient / client123: клиент" />
 
         <TextView
             style="@style/Text.Hotel.Caption"

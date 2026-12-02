@@ -11,7 +11,7 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.tabs.TabLayout;
 
 /**
- * Статистика экраны: үш бөлім, әрқайсысы өз Fragment-і (жалпы, санаттар, табыс).
+ * Статистика экраны: төрт бөлім, әрқайсысы өз Fragment-і (KPI, жалпы, санаттар, табыс).
  * Бөлім ауыстырылғанда FragmentManager Fragment-ті ауыстырады.
  * Тек әкімшіге қолжетімді.
  */
@@ -27,7 +27,7 @@ public class StatsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         User me = Session.current(this);
-        if (me == null || !me.isAdmin()) {
+        if (me == null || !me.isOwner()) {
             Log.w(TAG, "Қолжетімсіз: статистика тек әкімшіге");
             startActivity(new Intent(this, LoginActivity.class));
             finish();
@@ -81,13 +81,16 @@ public class StatsActivity extends AppCompatActivity {
         Fragment f;
         switch (position) {
             case 1:
-                f = new StatsCategoriesFragment();
+                f = new StatsOverviewFragment();
                 break;
             case 2:
+                f = new StatsCategoriesFragment();
+                break;
+            case 3:
                 f = new StatsRevenueFragment();
                 break;
             default:
-                f = new StatsOverviewFragment();
+                f = new StatsKpiFragment();
                 break;
         }
         Log.i(TAG, "Fragment ауыстырылды: " + f.getClass().getSimpleName());

@@ -15,6 +15,13 @@ public class Room implements java.io.Serializable {
     private final int area;
     private final int yearRepair;
 
+    public static final String HK_CLEAN = "clean";
+    public static final String HK_DIRTY = "dirty";
+    public static final String HK_REPAIR = "repair";
+
+    /** Жинау күйі: таза, жинау керек немесе жөндеуде (сатуға жабық). */
+    private String hk = HK_CLEAN;
+
     public Room(int id, String number, String category, int floor,
                 int beds, int price, int area, int yearRepair) {
         this.id = id;
@@ -57,6 +64,41 @@ public class Room implements java.io.Serializable {
 
     public int getYearRepair() {
         return yearRepair;
+    }
+
+    public String getHk() {
+        return hk;
+    }
+
+    public Room withHk(String value) {
+        this.hk = value == null || value.isEmpty() ? HK_CLEAN : value;
+        return this;
+    }
+
+    public boolean isDirty() {
+        return HK_DIRTY.equals(hk);
+    }
+
+    public boolean isRepair() {
+        return HK_REPAIR.equals(hk);
+    }
+
+    public static String hkTitle(String hk) {
+        if (HK_DIRTY.equals(hk)) {
+            return "жинау керек";
+        } else if (HK_REPAIR.equals(hk)) {
+            return "жөндеуде";
+        }
+        return "таза";
+    }
+
+    public static int hkColor(String hk) {
+        if (HK_DIRTY.equals(hk)) {
+            return R.color.warm;
+        } else if (HK_REPAIR.equals(hk)) {
+            return R.color.warn;
+        }
+        return R.color.stain_2;
     }
 
     /** Нөмір үлкен (отбасылық) болып саналады ма. */
