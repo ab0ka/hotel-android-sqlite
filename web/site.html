@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15120E">
+<title>Қонақүй Астана</title>
+<meta name="description" content="Қонақүй — Астана орталығындағы бутик-отель: 16 нөмір, жабық бассейн, сауна мен хамам, SPA, ұлттық асхана мейрамханасы. Онлайн брондау.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F6F1E9; --surface: #FFFFFF; --surface-2: #EFE8DC; --ink: #1C1915; --ink-2: #4A443B; --muted: #6F675B; --rule: #E2D9CA;
+  --gold: #85662E; --gold-2: #C9A96E; --dark: #15120E; --on-dark: #F3EDE2; --on-dark-2: #F3EDE2B3; --ok: #2F7A4F; --bad: #B3442F;
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --wrap: 1200px; --gut: 16px; --r: 4px;
+  --shadow: 0 1px 2px #0000000D, 0 12px 32px -12px #0000002E;
+  color-scheme: light;
+}
+@media (min-width: 720px) { :root { --gut: 32px; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12100D; --surface: #1B1814; --surface-2: #231F1A; --ink: #F3EDE2; --ink-2: #D2C8B8; --muted: #A39A8B; --rule: #2E2922;
+    --gold: #D4B47A; --ok: #6BC28F; --bad: #F08A73; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12100D; --surface: #1B1814; --surface-2: #231F1A; --ink: #F3EDE2; --ink-2: #D2C8B8; --muted: #A39A8B; --rule: #2E2922;
+  --gold: #D4B47A; --ok: #6BC28F; --bad: #F08A73; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
+.eyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.h1, .h2, .h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.h2 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.04; }
+.h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.1; }
+.lead { font-size: 1.08rem; color: var(--ink-2); max-width: 60ch; }
+.sec { padding: clamp(72px, 11vw, 140px) 0; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-bottom: clamp(32px, 5vw, 56px); }
+.sec-head .lead { margin: 16px 0 0; }
+.dark { background: var(--dark); color: var(--on-dark); }
+.dark .lead, .dark .muted { color: var(--on-dark-2); }
+.dark .eyebrow { color: var(--gold-2); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Кнопкалар */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 26px; border: 1px solid var(--ink); border-radius: var(--r);
+  background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background .2s, color .2s, border-color .2s, opacity .2s; }
+.btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+.btn.gold { background: var(--gold-2); border-color: var(--gold-2); color: #15120E; }
+.btn.gold:hover { background: #E3CC9B; border-color: #E3CC9B; }
+.btn.line { background: transparent; color: var(--ink); }
+.btn.line:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.dark .btn.line, .hero .btn.line { color: var(--on-dark); border-color: #F3EDE299; }
+.dark .btn.line:hover, .hero .btn.line:hover { background: var(--on-dark); color: var(--dark); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+.link { background: none; border: 0; padding: 0; color: var(--gold); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; }
+
+/* Тақырып жолағы */
+.hdr { position: fixed; inset: 0 0 auto; z-index: 40; color: var(--on-dark); transition: background .3s, color .3s, box-shadow .3s; }
+.hdr.solid { background: var(--bg); color: var(--ink); box-shadow: 0 1px 0 var(--rule); }
+.hdr .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
+.logo { display: flex; flex-direction: column; line-height: 1; text-decoration: none; margin-right: auto; }
+.logo b { font: 600 28px/1 var(--serif); letter-spacing: .02em; }
+.logo span { font-size: 10px; letter-spacing: .32em; text-transform: uppercase; opacity: .75; margin-top: 4px; }
+.nav { display: none; gap: 22px; }
+.nav a { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; opacity: .9; white-space: nowrap; }
+.logo span { white-space: nowrap; }
+.lang, .burger { flex: none; }
+@media (max-width: 480px) { .hdr .wrap { gap: 10px; } .logo span { letter-spacing: .18em; font-size: 9px; } }
+.nav a:hover { opacity: 1; color: var(--gold-2); }
+.hdr.solid .nav a:hover { color: var(--gold); }
+.lang { display: flex; border: 1px solid currentColor; border-radius: 999px; overflow: hidden; opacity: .9; }
+.lang button { border: 0; background: none; padding: 6px 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; min-width: 44px; min-height: 32px; }
+.lang button[aria-pressed="true"] { background: currentColor; }
+.lang button[aria-pressed="true"] span { color: var(--dark); }
+.hdr.solid .lang button[aria-pressed="true"] span { color: var(--bg); }
+.hdr .btn { min-height: 42px; padding: 0 18px; display: none; }
+.burger { width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; }
+.burger i { display: block; width: 22px; height: 1.5px; background: currentColor; box-shadow: 0 -7px 0 currentColor, 0 7px 0 currentColor; }
+@media (min-width: 1260px) { .nav { display: flex; } .burger { display: none; } .hdr .btn { display: inline-flex; } }
+@media (min-width: 720px) and (max-width: 1259px) { .hdr .btn { display: inline-flex; } }
+
+/* Мобильді мәзір */
+.drawer { position: fixed; inset: 0; z-index: 60; background: var(--dark); color: var(--on-dark); padding: 20px var(--gut) 40px; display: flex; flex-direction: column; overflow-y: auto; }
+.drawer[hidden] { display: none; }
+.drawer .top { display: flex; justify-content: space-between; align-items: center; height: 52px; }
+.drawer nav { display: grid; gap: 4px; margin: 28px 0; }
+.drawer nav a { font: 500 2rem/1.3 var(--serif); text-decoration: none; padding: 6px 0; border-bottom: 1px solid #F3EDE21A; }
+.x { width: 44px; height: 44px; border: 0; background: none; font-size: 30px; line-height: 1; color: inherit; }
+
+/* Hero */
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; color: var(--on-dark); background: var(--dark); overflow: hidden; }
+.hero .slides { position: absolute; inset: 0; }
+.hero .slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; transform: scale(1.06); }
+.hero .slides img.on { opacity: 1; animation: kb 9s ease-out forwards; }
+@keyframes kb { from { transform: scale(1.06); } to { transform: scale(1); } }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #15120E8C 0%, #15120E26 35%, #15120E33 55%, #15120EE6 100%); }
+.hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 120px; padding-bottom: 28px; }
+.hero h1 { font: 500 clamp(2.7rem, 6.2vw, 5.6rem)/.98 var(--serif); letter-spacing: -.02em; margin: 0 0 18px; max-width: 16ch; text-wrap: balance; }
+.hero p.sub { max-width: 46ch; font-size: 1.1rem; color: var(--on-dark-2); margin: 0 0 32px; }
+.stars { color: var(--gold-2); letter-spacing: .3em; font-size: 13px; margin-bottom: 18px; }
+
+/* Брондау панелі */
+.bbar { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #F3EDE233; border: 1px solid #F3EDE233; border-radius: var(--r); overflow: hidden; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.bbar label { display: grid; gap: 2px; padding: 12px 16px; background: #15120EB3; cursor: pointer; min-width: 0; }
+.bbar label span { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); }
+.bbar input, .bbar select { border: 0; background: none; padding: 2px 0; font-size: 16px; font-weight: 500; color: var(--on-dark); outline: none; min-width: 0; width: 100%; color-scheme: dark; }
+.bbar select option { color: #15120E; }
+.bbar .btn { grid-column: 1 / -1; border-radius: 0; min-height: 56px; }
+@media (min-width: 860px) { .bbar { grid-template-columns: 1.2fr 1.2fr 1fr 1fr auto; } .bbar .btn { grid-column: auto; padding: 0 34px; } }
+.hero .note { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font-size: 13px; color: var(--on-dark-2); }
+.hero .note b { color: var(--gold-2); font-weight: 600; }
+
+/* Біз туралы */
+.about { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 900px) { .about { grid-template-columns: 1.05fr 1fr; gap: 80px; } }
+.about-img { position: relative; aspect-ratio: 4/5; background: var(--surface-2); }
+.about-img img { width: 100%; height: 100%; object-fit: cover; }
+.about-img .tag { position: absolute; left: -1px; bottom: 24px; background: var(--bg); padding: 16px 22px; max-width: 70%; }
+.about-img .tag b { font: 500 2.6rem/1 var(--serif); display: block; }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 24px; margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--rule); }
+.facts b { display: block; font: 500 2.6rem/1 var(--serif); color: var(--gold); }
+.facts span { font-size: 14px; color: var(--muted); }
+@media (min-width: 600px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+
+/* Нөмірлер */
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 82%); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; margin: 0 calc(-1 * var(--gut)); padding-left: var(--gut); padding-right: var(--gut); scroll-padding-left: var(--gut); }
+@media (min-width: 720px) { .rail { grid-auto-columns: calc((100% - 40px) / 2.3); } }
+@media (min-width: 1100px) { .rail { grid-auto-columns: calc((100% - 60px) / 3.2); } }
+.room { scroll-snap-align: start; display: flex; flex-direction: column; background: var(--surface); box-shadow: var(--shadow); min-width: 0; }
+.room .ph { position: relative; aspect-ratio: 4/3.4; overflow: hidden; background: var(--surface-2); }
+.room .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.room:hover .ph img { transform: scale(1.04); }
+.room .badge { position: absolute; top: 14px; left: 14px; background: var(--bg); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; }
+.room .body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.room .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+.room .price { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 12px; }
+.room .price b { font: 600 1.6rem/1.1 var(--serif); white-space: nowrap; display: block; }
+.room .price small { display: block; font-size: 12px; color: var(--muted); }
+.rail-nav { display: flex; gap: 8px; }
+.circ { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: none; font-size: 18px; display: grid; place-items: center; }
+.circ:hover { background: var(--ink); color: var(--bg); }
+
+/* Салыстыру кестесі */
+.cmp-wrap { overflow-x: auto; margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut); }
+.cmp { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
+.cmp th, .cmp td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.cmp thead th { font: 500 1.25rem/1.1 var(--serif); border-bottom: 1px solid var(--ink); }
+.cmp thead th small { display: block; font: 600 12px var(--sans); color: var(--gold); margin-top: 4px; }
+.cmp tbody th { font-weight: 600; white-space: nowrap; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
+.cmp td.no { color: var(--muted); }
+.cmp td .y { color: var(--ok); font-weight: 700; margin-right: 4px; }
+.ic { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Қызметтер */
+.svc { display: grid; gap: 20px; }
+@media (min-width: 760px) { .svc { grid-template-columns: repeat(3, 1fr); } }
+.card-img { position: relative; aspect-ratio: 3/4; overflow: hidden; color: var(--on-dark); display: flex; flex-direction: column; justify-content: flex-end; background: var(--dark); }
+.card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.card-img:hover img { transform: scale(1.04); }
+.card-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, #15120EE6); }
+.card-img .in { position: relative; z-index: 1; padding: 26px; }
+.card-img p { margin: 8px 0 0; color: var(--on-dark-2); font-size: 15px; }
+.card-img .pr { margin-top: 14px; display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
+.perks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 20px; }
+.perk { background: var(--bg); padding: 22px; display: flex; gap: 14px; }
+.perk .ic { width: 26px; height: 26px; color: var(--gold); }
+.perk b { display: block; font-weight: 600; }
+.perk span { font-size: 14px; color: var(--muted); }
+
+/* Мейрамхана */
+.dine { display: grid; gap: 40px; }
+@media (min-width: 900px) { .dine { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; } }
+.dine-imgs { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+.dine-imgs img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; }
+.dine-imgs img:last-child { aspect-ratio: auto; }
+.menu-list { list-style: none; padding: 0; margin: 28px 0; }
+.menu-list li { display: flex; align-items: baseline; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F3EDE21F; }
+.menu-list li span:first-child { font: 500 1.25rem/1.2 var(--serif); }
+.menu-list li i { flex: 1; border-bottom: 1px dotted #F3EDE24D; transform: translateY(-4px); }
+.menu-list li b { font-weight: 600; color: var(--gold-2); white-space: nowrap; }
+
+/* Ұсыныстар */
+.offers { display: grid; gap: 20px; }
+@media (min-width: 860px) { .offers { grid-template-columns: repeat(3, 1fr); } }
+.offer { border: 1px solid var(--rule); padding: 30px 28px; display: flex; flex-direction: column; gap: 12px; background: var(--surface); }
+.offer .big { font: 500 3.4rem/1 var(--serif); color: var(--gold); }
+.offer p { margin: 0; color: var(--ink-2); }
+.offer code { font: 700 14px var(--sans); letter-spacing: .12em; border: 1px dashed var(--gold); padding: 6px 10px; align-self: flex-start; }
+.offer .btn { margin-top: auto; align-self: flex-start; }
+
+/* Галерея */
+.gal { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; gap: 10px; }
+@media (min-width: 860px) { .gal { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; } }
+.gal button { padding: 0; border: 0; background: var(--surface-2); overflow: hidden; }
+.gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s, opacity .3s; }
+.gal button:hover img { transform: scale(1.05); }
+.gal .tall { grid-row: span 2; }
+.gal .wide { grid-column: span 2; }
+
+/* Пікірлер */
+.rv-top { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; margin-bottom: 40px; }
+.score b { font: 500 5rem/1 var(--serif); }
+.score span { display: block; color: var(--gold); letter-spacing: .2em; }
+.rvs { display: grid; gap: 20px; }
+@media (min-width: 760px) { .rvs { grid-template-columns: repeat(3, 1fr); } }
+.rv { background: var(--surface); padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); }
+.rv q { font: 500 1.3rem/1.35 var(--serif); quotes: "«" "»"; }
+.rv .who { margin-top: auto; display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
+.rv .who b { color: var(--ink); font-weight: 600; }
+.rv .st { color: var(--gold); letter-spacing: .2em; font-size: 13px; }
+
+/* Орналасуы */
+.loc { display: grid; gap: 32px; }
+@media (min-width: 900px) { .loc { grid-template-columns: 1fr 1.3fr; gap: 64px; } }
+.map { aspect-ratio: 4/3; width: 100%; border: 0; background: var(--surface-2); filter: grayscale(.35) contrast(1.05); }
+.near { list-style: none; padding: 0; margin: 24px 0; }
+.near li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.near li b { font-weight: 600; color: var(--gold); white-space: nowrap; }
+
+/* FAQ */
+.faq { max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; font: 500 1.4rem/1.25 var(--serif); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 300 28px/1 var(--sans); color: var(--gold); transition: transform .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 22px; color: var(--ink-2); max-width: 70ch; }
+
+/* Байланыс */
+.contact { display: grid; gap: 40px; }
+@media (min-width: 900px) { .contact { grid-template-columns: 1fr 1.2fr; gap: 72px; } }
+.ch { display: grid; gap: 10px; margin-top: 28px; }
+.ch a { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid #F3EDE233; text-decoration: none; transition: border-color .2s, background .2s; }
+.ch a:hover { border-color: var(--gold-2); background: #F3EDE20D; }
+.ch a .ic { color: var(--gold-2); width: 24px; height: 24px; }
+.ch a small { display: block; color: var(--on-dark-2); font-size: 13px; }
+.form { display: grid; gap: 14px; }
+.fld { display: grid; gap: 6px; }
+.fld > span { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.dark .fld > span { color: var(--on-dark-2); }
+.inp { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--surface); color: var(--ink); font-size: 16px; }
+.inp:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px #C9A96E40; }
+.dark .inp { background: #F3EDE20D; border-color: #F3EDE233; color: var(--on-dark); }
+.dark .inp::placeholder { color: #F3EDE266; }
+textarea.inp { min-height: 120px; resize: vertical; }
+.two { display: grid; gap: 14px; }
+@media (min-width: 600px) { .two { grid-template-columns: 1fr 1fr; } }
+.err { color: var(--bad); font-size: 14px; min-height: 1.2em; margin: 0; }
+.dark .err { color: #F5A08C; }
+
+/* Төменгі колонтитул */
+.foot { background: #0E0C09; color: var(--on-dark-2); padding: 64px 0 calc(40px + env(safe-area-inset-bottom)); font-size: 14px; }
+.foot .cols { display: grid; gap: 32px; }
+@media (min-width: 760px) { .foot .cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+.foot h4 { margin: 0 0 14px; color: var(--on-dark); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+.foot a { text-decoration: none; display: block; padding: 4px 0; }
+.foot a:hover { color: var(--gold-2); }
+.foot .logo { color: var(--on-dark); margin-bottom: 14px; }
+.foot .bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid #F3EDE21A; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* Мобильді төменгі батырма */
+.mcta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--rule); display: flex; gap: 10px; align-items: center; transform: translateY(110%); transition: transform .3s; }
+.mcta.on { transform: none; }
+.mcta .btn { flex: 1; }
+.mcta small { display: block; color: var(--muted); font-size: 12px; }
+.mcta b { font: 600 1.2rem/1 var(--serif); }
+@media (min-width: 720px) { .mcta { display: none; } }
+
+/* Терезелер (брондау, нөмір, басқару) */
+.ov { position: fixed; inset: 0; z-index: 70; background: #15120ECC; display: flex; justify-content: flex-end; animation: fade .25s; }
+.ov[hidden] { display: none; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes slide { from { transform: translateX(40px); opacity: 0; } }
+.panel { background: var(--bg); width: min(100%, 1080px); height: 100%; overflow-y: auto; animation: slide .35s ease; display: flex; flex-direction: column; }
+.panel.narrow { width: min(100%, 620px); }
+.p-head { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; padding: 10px var(--gut); min-height: 64px; }
+.p-head .h3 { font-size: 1.6rem; margin-right: auto; }
+.p-body { padding: 24px var(--gut) 48px; flex: 1; }
+.steps { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 24px; counter-reset: s; overflow-x: auto; }
+.steps li { counter-increment: s; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 10px; border-top: 2px solid var(--rule); white-space: nowrap; }
+.steps li::before { content: counter(s) ". "; }
+.steps li.on { color: var(--ink); border-color: var(--gold); }
+.steps li.done { color: var(--gold); border-color: var(--gold); }
+.bk-grid { display: grid; gap: 28px; }
+@media (min-width: 960px) { .bk-grid { grid-template-columns: 1fr 340px; align-items: start; } .sum { position: sticky; top: 88px; } }
+.dates-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+@media (min-width: 640px) { .dates-row { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+.opt { display: grid; grid-template-columns: 1fr; background: var(--surface); box-shadow: var(--shadow); margin-bottom: 16px; }
+@media (min-width: 640px) { .opt { grid-template-columns: 230px 1fr; } }
+.opt .ph { aspect-ratio: 16/10; background: var(--surface-2); }
+@media (min-width: 640px) { .opt .ph { aspect-ratio: auto; min-height: 100%; } }
+.opt .ph img { width: 100%; height: 100%; object-fit: cover; }
+.opt .in { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.opt .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: auto; }
+.opt .tot b { font: 600 1.6rem/1 var(--serif); display: block; }
+.opt .tot small { color: var(--muted); font-size: 13px; }
+.opt.sel { outline: 2px solid var(--gold); }
+.opt.off { opacity: .62; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-2); background: var(--bg); }
+.chip .ic { width: 14px; height: 14px; color: var(--gold); }
+.warn { color: var(--bad); font-size: 13px; font-weight: 600; }
+.okc { color: var(--ok); font-size: 13px; font-weight: 600; }
+.ex { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.ex img { width: 56px; height: 56px; object-fit: cover; background: var(--surface-2); }
+.ex .t b { display: block; font-weight: 600; }
+.ex .t span { font-size: 13px; color: var(--muted); }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); }
+.qty button { width: 40px; height: 40px; border: 0; background: none; font-size: 18px; border-radius: 50%; }
+.qty button:hover { background: var(--surface-2); }
+.qty output { min-width: 22px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sw { position: relative; width: 52px; height: 30px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface-2); padding: 0; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px #0003; transition: transform .2s; }
+.sw[aria-checked="true"] { background: var(--gold); border-color: var(--gold); }
+.sw[aria-checked="true"]::after { transform: translateX(22px); }
+.sum { background: var(--surface); box-shadow: var(--shadow); padding: 22px; }
+.sum h4 { margin: 0 0 4px; font: 500 1.5rem/1.1 var(--serif); }
+.sum .ln { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14px; }
+.sum .ln span { color: var(--ink-2); }
+.sum .ln.disc b { color: var(--ok); }
+.sum .total { border-top: 1px solid var(--ink); margin-top: 10px; padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+.sum .total b { font: 600 2rem/1 var(--serif); }
+.sum .btn { width: 100%; margin-top: 18px; }
+.sum hr { border: 0; border-top: 1px solid var(--rule); margin: 10px 0; }
+.pay { display: grid; gap: 8px; }
+.pay label { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--surface); cursor: pointer; }
+.pay label:has(input:checked) { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.pay input { accent-color: var(--gold); width: 18px; height: 18px; }
+.chk { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
+.chk input { accent-color: var(--gold); width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.done-hero { text-align: center; padding: 20px 0 8px; }
+.done-hero .seal { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; color: var(--gold); font-size: 30px; }
+.code { font: 600 2.4rem/1 var(--serif); letter-spacing: .06em; color: var(--gold); }
+.qr { display: grid; place-items: center; margin: 20px auto; width: 156px; height: 156px; padding: 12px; background: #fff; }
+.gal-m { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
+.gal-m img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--surface-2); }
+.gal-m img:first-child { grid-column: 1 / -1; aspect-ratio: 16/9; }
+.amen { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 24px; margin: 16px 0 28px; }
+.amen div { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.amen .ic { color: var(--gold); width: 22px; height: 22px; }
+.amen small { display: block; color: var(--muted); font-size: 12px; }
+.rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+.rating input { position: absolute; opacity: 0; pointer-events: none; }
+.rating label { font-size: 30px; line-height: 1; color: var(--rule); cursor: pointer; padding: 2px; }
+.rating input:checked ~ label, .rating label:hover, .rating label:hover ~ label { color: var(--gold-2); }
+.rating input:focus-visible + label { outline: 2px solid var(--gold-2); }
+.lb { position: fixed; inset: 0; z-index: 80; background: #0E0C09F2; display: grid; place-items: center; padding: 56px 12px; }
+.lb[hidden] { display: none; }
+.lb img { max-height: 82vh; width: auto; max-width: 100%; object-fit: contain; }
+.lb .x { position: absolute; top: 10px; right: 10px; color: #fff; }
+.lb .nav-b { position: absolute; top: 50%; transform: translateY(-50%); color: #fff; border-color: #fff8; }
+.toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 90; background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: var(--r); font-size: 14px; box-shadow: var(--shadow); max-width: calc(100% - 32px); animation: fade .2s; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 14px; }
+.skip:focus { left: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Мазмұнға өту</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Қонақүй"><b>Қонақүй</b><span>Astana · Boutique hotel</span></a>
+    <nav class="nav" aria-label="Негізгі мәзір">
+      <a href="#rooms" data-i="n.rooms">Нөмірлер</a><a href="#services" data-i="n.svc">SPA және демалыс</a><a href="#dining" data-i="n.dine">Мейрамхана</a>
+      <a href="#offers" data-i="n.offers">Ұсыныстар</a><a href="#reviews" data-i="n.rev">Пікірлер</a><a href="#contact" data-i="n.contact">Байланыс</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" data-lang="kk"><span>ҚАЗ</span></button><button type="button" data-lang="ru"><span>РУС</span></button></div>
+    <button class="btn gold" type="button" data-book data-i="cta.book">Брондау</button>
+    <button class="burger" type="button" id="burger" aria-label="Мәзір" aria-expanded="false" aria-controls="drawer"><i></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="top"><a class="logo" href="#top"><b>Қонақүй</b><span>Astana</span></a><button class="x" type="button" id="drawerX" aria-label="Жабу">×</button></div>
+  <nav aria-label="Мобильді мәзір">
+    <a href="#rooms" data-i="n.rooms">Нөмірлер</a><a href="#compare" data-i="n.cmp">Нөмірлерді салыстыру</a><a href="#services" data-i="n.svc">SPA және демалыс</a>
+    <a href="#dining" data-i="n.dine">Мейрамхана</a><a href="#offers" data-i="n.offers">Ұсыныстар</a><a href="#gallery" data-i="n.gal">Галерея</a>
+    <a href="#reviews" data-i="n.rev">Пікірлер</a><a href="#location" data-i="n.loc">Орналасуы</a><a href="#contact" data-i="n.contact">Байланыс</a>
+  </nav>
+  <button class="btn gold" type="button" data-book data-i="cta.book">Брондау</button>
+  <button class="btn line" type="button" data-manage style="margin-top:10px" data-i="cta.manage">Брондауды басқару</button>
+</div>
+
+<main id="main">
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="slides" id="slides"></div>
+  <div class="wrap">
+    <div class="stars" aria-label="4 жұлдыз">★★★★</div>
+    <h1 data-i="hero.t">Астананың жүрегіндегі тыныштық</h1>
+    <p class="sub" data-i="hero.s">16 нөмірлі бутик-отель: Бәйтерекке бес минут, жабық бассейн, хамам және ұлттық асхана. Сайттан тікелей брондағанда ең жақсы баға.</p>
+    <form class="bbar" id="bbar" novalidate>
+      <label><span data-i="f.ci">Келу</span><input type="date" id="qCi" required></label>
+      <label><span data-i="f.co">Кету</span><input type="date" id="qCo" required></label>
+      <label><span data-i="f.guests">Қонақтар</span><select id="qP"></select></label>
+      <label><span data-i="f.nights">Түн</span><input type="text" id="qN" readonly tabindex="-1" aria-live="polite"></label>
+      <button class="btn gold" type="submit" data-i="cta.find">Бос нөмір табу</button>
+    </form>
+    <p class="err" id="qErr" role="alert" style="color:#F5A08C"></p>
+    <div class="note"><span data-i-html="hero.n1">✓ <b>Ең жақсы баға</b> сайтта</span><span data-i-html="hero.n2">✓ Тегін бас тарту, келуге <b>24 сағат</b> қалғанша</span><span data-i-html="hero.n3">✓ Алдын ала төлемсіз</span></div>
+  </div>
+</section>
+
+<!-- ===== Біз туралы ===== -->
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="about-img reveal"><img id="aboutImg" alt="" loading="lazy"><div class="tag"><b class="num">2016</b><span class="small muted" data-i="about.since">жылдан бері қонақ күтеміз</span></div></div>
+    <div class="reveal">
+      <p class="eyebrow" data-i="about.e">Қонақүй туралы</p>
+      <h2 class="h2" data-i="about.t">Үлкен қаладағы шағын үй</h2>
+      <p class="lead" data-i="about.p1">Біз қонақты атымен танитын отельміз. Әр нөмірде ортопедиялық матрас, мақта халат пен тәпішке, үтік және тыныш терезелер бар. Ал жоғары санаттағы нөмірлерде ванна, кофе-машина мен қаланың панорамасы.</p>
+      <p class="lead" data-i="about.p2">Таңертең тандыр нанымен таңғы ас, күндіз жабық бассейн, кешке хамам мен мейрамханадағы бешбармақ. Ресепшн тәулік бойы жұмыс істейді.</p>
+      <div class="facts">
+        <div><b class="num" id="fRooms">16</b><span data-i="about.f1">нөмір, 5 санат</span></div>
+        <div><b class="num" id="fScore">4.8</b><span data-i="about.f2">қонақтар бағасы</span></div>
+        <div><b>24/7</b><span data-i="about.f3">ресепшн</span></div>
+        <div><b class="num">20</b><span data-i="about.f4">мин әуежайға дейін</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Нөмірлер ===== -->
+<section class="sec" id="rooms" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-i="rooms.e">Нөмірлер мен люкстер</p><h2 class="h2" data-i="rooms.t">Әр сапарға өз нөмірі</h2>
+        <p class="lead" data-i="rooms.p">Бес санат: іссапарға арналған Бизнес нөмірден бастап, Есіл көрінетін Люкске дейін. Бағалар бір түн үшін, барлық салықтарымен.</p></div>
+      <div class="rail-nav"><button class="circ" type="button" id="railPrev" aria-label="Алдыңғы">←</button><button class="circ" type="button" id="railNext" aria-label="Келесі">→</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Нөмір санаттары"></div>
+  </div>
+</section>
+
+<!-- ===== Салыстыру ===== -->
+<section class="sec" id="compare" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-i="cmp.e">Нөмірдегі заттар</p><h2 class="h2" data-i="cmp.t">Санаттарды салыстыру</h2>
+      <p class="lead" data-i="cmp.p">Халат, тәпішке, үтік, ванна, терезеден көрініс, төсек өлшемі: әр санатта не бар екенін бір кестеден көріңіз.</p></div></div>
+    <div class="cmp-wrap reveal"><table class="cmp" id="cmp"></table></div>
+  </div>
+</section>
+
+<!-- ===== Қызметтер ===== -->
+<section class="sec dark" id="services">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-i="svc.e">SPA және демалыс</p><h2 class="h2" data-i="svc.t">Сапардан кейінгі демалыс</h2>
+      <p class="lead" data-i="svc.p">Қызметтерді брондау кезінде бірден қосуға немесе орналасқаннан кейін «Брондауды басқару» арқылы тапсырыс беруге болады.</p></div></div>
+    <div class="svc" id="svcCards"></div>
+    <div class="perks" id="perks" style="background:#F3EDE21A;border-color:#F3EDE21A"></div>
+  </div>
+</section>
+
+<!-- ===== Мейрамхана ===== -->
+<section class="sec dark" id="dining" style="padding-top:0">
+  <div class="wrap dine">
+    <div class="dine-imgs reveal"><img id="dImg1" alt="" loading="lazy"><img id="dImg2" alt="" loading="lazy"></div>
+    <div class="reveal">
+      <p class="eyebrow" data-i="dine.e">«Дастархан» мейрамханасы</p>
+      <h2 class="h2" data-i="dine.t">Ұлттық дәм, заманауи беру</h2>
+      <p class="lead" data-i="dine.p">Таңғы ас 07:00–10:30, мейрамхана 12:00–23:00, бөлмеге тапсырыс тәулік бойы. Тамақты бөлмеге брондау нөмірі арқылы сайттан тапсырыс беруге болады.</p>
+      <ul class="menu-list" id="menuList"></ul>
+      <button class="btn line" type="button" data-manage data-i="dine.cta">Бөлмеге тапсырыс беру</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Ұсыныстар ===== -->
+<section class="sec" id="offers">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-i="off.e">Арнайы ұсыныстар</p><h2 class="h2" data-i="off.t">Тікелей брондау тиімдірек</h2></div></div>
+    <div class="offers">
+      <article class="offer reveal"><span class="big">−10%</span><h3 class="h3" data-i="off.1t">Сайттан брондау</h3><p data-i="off.1p">Төмендегі промокодты брондаудың соңғы қадамында енгізіңіз.</p><code>KONAKUY10</code><button class="btn line" type="button" data-book data-promo="KONAKUY10" data-i="cta.book">Брондау</button></article>
+      <article class="offer reveal"><span class="big">−10%</span><h3 class="h3" data-i="off.2t">Ұзақ тұру</h3><p data-i="off.2p">7 түн және одан көп тұрсаңыз, жеңілдік автоматты түрде есептеледі.</p><button class="btn line" type="button" data-book data-nights="7" data-i="off.2b">7 түнге іздеу</button></article>
+      <article class="offer reveal"><span class="big">SPA</span><h3 class="h3" data-i="off.3t">Демалыс пакеті</h3><p data-i="off.3p">Люкс нөмір, екі адамға SPA-массаж, хамам және ресторанда кешкі ас.</p><button class="btn line" type="button" data-book data-pack="spa" data-i="off.3b">Пакетті таңдау</button></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Галерея ===== -->
+<section class="sec" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-i="gal.e">Галерея</p><h2 class="h2" data-i="gal.t">Отельге көз салыңыз</h2></div></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<!-- ===== Пікірлер ===== -->
+<section class="sec" id="reviews" style="background:var(--surface-2)">
+  <div class="wrap">
+    <div class="rv-top">
+      <div><p class="eyebrow" data-i="rev.e">Қонақтар пікірі</p><h2 class="h2" data-i="rev.t">Бізге сенім білдіргендер</h2></div>
+      <div class="score"><b class="num" id="rvScore">4.8</b><span id="rvStars">★★★★★</span><small class="muted" id="rvCount"></small></div>
+    </div>
+    <div class="rvs" id="rvs"></div>
+    <p style="margin-top:28px"><button class="link" type="button" data-manage data-i="rev.cta">Пікір қалдыру</button></p>
+  </div>
+</section>
+
+<!-- ===== Орналасуы ===== -->
+<section class="sec" id="location">
+  <div class="wrap loc">
+    <div class="reveal">
+      <p class="eyebrow" data-i="loc.e">Орналасуы</p>
+      <h2 class="h2" data-i="loc.t">Сол жағалау, Нұржол бульвары</h2>
+      <p class="lead" data-i="loc.p">Отель Астананың іскерлік және мәдени орталығында. Тегін жабық тұрақ, әуежайдан трансфер сұраныс бойынша.</p>
+      <ul class="near" id="near"></ul>
+      <a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=51.128207,71.430411" data-i="loc.cta">Маршрут құру</a>
+    </div>
+    <iframe class="map reveal" title="Қонақүй картада" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=51.128207,71.430411&z=15&output=embed"></iframe>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-i="faq.e">Сұрақтар</p><h2 class="h2" data-i="faq.t">Жиі қойылатын сұрақтар</h2></div></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ===== Байланыс ===== -->
+<section class="sec dark" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow" data-i="con.e">Байланыс</p>
+      <h2 class="h2" data-i="con.t">Сұрағыңыз бар ма? Жазыңыз</h2>
+      <p class="lead" data-i="con.p">Ресепшн тәулік бойы жауап береді. Хабарлама отель әкімшісінің жүйесіне бірден түседі.</p>
+      <div class="ch">
+        <a href="tel:+77000000000"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>+7 700 000 00 00</b><small data-i="con.call">Қоңырау шалу, 24/7</small></span></a>
+        <a href="https://wa.me/77000000000" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg><span><b>WhatsApp</b><small data-i="con.wa">Жылдам жауап</small></span></a>
+        <a href="mailto:hello@konakuy.kz"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>hello@konakuy.kz</b><small data-i="con.mail">Топтық брондау және іс-шаралар</small></span></a>
+      </div>
+    </div>
+    <form class="form" id="contactForm" novalidate>
+      <div class="two">
+        <label class="fld"><span data-i="f.name">Аты-жөніңіз</span><input class="inp" id="cName" autocomplete="name" required></label>
+        <label class="fld"><span data-i="f.contact">Телефон немесе e-mail</span><input class="inp" id="cContact" autocomplete="tel" required></label>
+      </div>
+      <label class="fld"><span data-i="f.msg">Хабарлама</span><textarea class="inp" id="cMsg" required></textarea></label>
+      <p class="err" id="cErr" role="alert"></p>
+      <button class="btn gold" type="submit" data-i="cta.send">Жіберу</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="#top"><b>Қонақүй</b><span>Astana · Boutique hotel</span></a><p data-i="foot.p">Астана, Нұржол бульвары. Тәулік бойы ресепшн, тегін Wi-Fi және тұрақ.</p></div>
+      <div><h4 data-i="foot.h1">Отель</h4><a href="#rooms" data-i="n.rooms">Нөмірлер</a><a href="#services" data-i="n.svc">SPA және демалыс</a><a href="#dining" data-i="n.dine">Мейрамхана</a><a href="#gallery" data-i="n.gal">Галерея</a></div>
+      <div><h4 data-i="foot.h2">Қонақтарға</h4><a href="#" data-manage data-i="cta.manage">Брондауды басқару</a><a href="#offers" data-i="n.offers">Ұсыныстар</a><a href="#faq" data-i="n.faq">Сұрақтар</a><a href="#contact" data-i="n.contact">Байланыс</a></div>
+      <div><h4 data-i="foot.h3">Қызметкерлерге</h4><a href="index.html" data-i="foot.staff">Қонақүй Pro жүйесіне кіру</a></div>
+    </div>
+    <div class="bottom"><span>© <span id="yr"></span> Қонақүй · ЖИТ-31</span><span data-i="foot.demo">Оқу жобасы: брондаулар браузердегі SQLite базасына жазылады</span></div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta"><div><small data-i="m.from">бастап</small><b id="mFrom"></b></div><button class="btn gold" type="button" data-book data-i="cta.book">Брондау</button></div>
+<div class="ov" id="ov" hidden></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Фото"><button class="x" type="button" id="lbX" aria-label="Жабу">×</button><button class="circ nav-b" type="button" id="lbP" style="left:12px" aria-label="Алдыңғы">←</button><img id="lbImg" alt=""><button class="circ nav-b" type="button" id="lbN" style="right:12px" aria-label="Келесі">→</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="core.js"></script>
+<script>
+'use strict';
+/* ====== Қонақүй: қонақтарға арналған сайт. Брондаулар index.html-дегі базаға (core.js) жазылады ====== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const IMG = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?w=${w}&q=72&auto=format&fit=crop`;
+const P = { /* Unsplash фотолары (тегін лицензия) */
+  hero: ['1578683010236-d716f9a3f461', '1529290130-4ca3753253ae', '1517248135467-4c7edcad34c4'],
+  about: '1591088398332-8a7791972843', pool: '1529290130-4ca3753253ae', sauna: '1600334129128-685c5582fd35', spa: '1544161515-4ab6ce6db874',
+  rest: '1517248135467-4c7edcad34c4', food: '1414235077428-338989a2e8c0', breakfast: '1533089860892-a7c6f0a88666', towels: '1540555700478-4be289fbecef',
+  bath: '1584622650111-993a426fbf0a', bath2: '1552321554-5fefe8c9ef14', yoga: '1506126613408-eca07ce68773'
+};
+
+/* ---- Баптаулар (Android Prefs.java мәндерімен бірдей) ---- */
+const CFG = { breakfast: 3500, transfer: 9000, weekendPct: 15, longNights: 7, longPct: 10, maxDays: 365, maxNights: 30, checkin: '14:00', checkout: '12:00' };
+const PROMOS = { KONAKUY10: 10, ZHIT31: 15 };
+const EXTRAS = [
+  { k: 'breakfast', type: 'sw', img: P.breakfast, price: CFG.breakfast, per: 'pn' },
+  { k: 'transfer', type: 'sw', img: P.hero[0], price: CFG.transfer, per: 'once' },
+  { k: 'pool', type: 'qty', img: P.pool, price: 5000, per: 'visit' },
+  { k: 'sauna', type: 'qty', img: P.sauna, price: 12000, per: 'session' },
+  { k: 'spa', type: 'qty', img: P.spa, price: 18000, per: 'session' },
+  { k: 'dinner', type: 'qty', img: P.food, price: 9500, per: 'person' },
+  { k: 'early', type: 'sw', img: P.towels, price: 10000, per: 'once' },
+  { k: 'late', type: 'sw', img: P.bath2, price: 10000, per: 'once' }
+];
+const MENU = [['beshbarmak', 6500], ['plov', 4200], ['lagman', 3800], ['steak', 14500], ['caesar', 3900], ['baursak', 1800], ['kids', 2900], ['dessert', 2500]];
+
+/* ---- Санаттар: сипаттама, фото және «нөмірдегі заттар» (сыныбына қарай) ---- */
+const CATS = {
+  'Стандарт': { slug: 'std', img: ['1631049307264-da0ec9d70304', '1618773928121-c32242e63f39', '1552321554-5fefe8c9ef14'],
+    a: { bed: 'q', bath: 'shower', robe: 'ask', slip: 1, iron: 'ask', view: 'yard', coffee: 'kettle', desk: 0, minibar: 0, sofa: 0, kids: 0, safe: 1 } },
+  'Бизнес': { slug: 'biz', img: ['1591088398332-8a7791972843', '1566665797739-1674de7a421a', '1629140727571-9b5c6f6267b4'],
+    a: { bed: 'k', bath: 'rain', robe: 1, slip: 1, iron: 1, view: 'city', coffee: 'machine', desk: 1, minibar: 1, sofa: 0, kids: 0, safe: 1 } },
+  'Жартылай люкс': { slug: 'jr', img: ['1590490360182-c33d57733427', '1505693416388-ac5ce068fe85', '1584622650111-993a426fbf0a'],
+    a: { bed: 'k', bath: 'tub', robe: 1, slip: 1, iron: 1, view: 'city', coffee: 'machine', desk: 1, minibar: 1, sofa: 1, kids: 0, safe: 1 } },
+  'Люкс': { slug: 'lux', img: ['1578683010236-d716f9a3f461', '1582719478250-c89cae4dc85b', '1611892440504-42a792e24d32'],
+    a: { bed: 'kk', bath: 'both', robe: 'silk', slip: 1, iron: 'board', view: 'pano', coffee: 'nespresso', desk: 1, minibar: 1, sofa: 'room', kids: 0, safe: 1 } },
+  'Отбасылық': { slug: 'fam', img: ['1595576508898-0ad5c879a061', '1615874959474-d609969a20ed', '1560185007-cde436f6a4d0'],
+    a: { bed: 'fam', bath: 'tub', robe: 'kids', slip: 1, iron: 1, view: 'park', coffee: 'machine', desk: 0, minibar: 1, sofa: 1, kids: 1, safe: 1 } }
+};
+const CAT_ORDER = ['Стандарт', 'Бизнес', 'Жартылай люкс', 'Отбасылық', 'Люкс'];
+const AMEN_ROWS = ['bed', 'bath', 'robe', 'slip', 'iron', 'view', 'coffee', 'desk', 'minibar', 'sofa', 'kids', 'safe'];
+
+/* ---- Иконкалар (қарапайым сызықтық SVG) ---- */
+const ICON = {
+  bed: '<path d="M3 18v-7h18v7M3 14h18M6 11V7h5v4M13 11V7h5v4M3 18v2M21 18v2"/>',
+  bath: '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>',
+  robe: '<path d="M9 3 5 6l-2 9 4 1V21h10v-5l4-1-2-9-4-3-3 5z"/>',
+  slip: '<path d="M4 15c0-5 2-9 5-9s4 4 4 7-1 6-4 6-5-1-5-4zM13 13c2-1 4-1 6 0 1 1 1 4-1 5"/>',
+  iron: '<path d="M3 17h17l-1-5a6 6 0 0 0-6-5H8M3 17l1-4h9M7 20h12"/>',
+  view: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 12h18"/>',
+  coffee: '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/>',
+  desk: '<path d="M3 8h18M5 8v12M19 8v12M5 13h6M8 4h8v4"/>',
+  minibar: '<rect x="6" y="3" width="12" height="18" rx="1"/><path d="M6 10h12M9 6v2M9 13v3"/>',
+  sofa: '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M2 12a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v6H2zM5 18v2M19 18v2"/>',
+  kids: '<circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/>',
+  safe: '<rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="12" cy="12" r="3"/><path d="M12 9v1M7 20v1M17 20v1"/>',
+  wifi: '<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r=".8"/>',
+  park: '<path d="M12 3 6 11h3l-4 6h14l-4-6h3zM12 17v4"/>',
+  car: '<path d="M3 16v-4l2-5h14l2 5v4zM3 16v3M21 16v3M7 13h.01M17 13h.01"/>',
+  plane: '<path d="M2 16l20-8-5 12-4-5-5 3 1-5z"/>',
+  gym: '<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  area: '<path d="M4 4h16v16H4zM4 9h5V4"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+};
+const ic = (k, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ''}</svg>`;
+
+/* ====== Аударма: қазақша және орысша ====== */
+const T = {
+  kk: {
+    skip: 'Мазмұнға өту', 'n.rooms': 'Нөмірлер', 'n.cmp': 'Нөмірлерді салыстыру', 'n.svc': 'SPA және демалыс', 'n.dine': 'Мейрамхана', 'n.offers': 'Ұсыныстар', 'n.gal': 'Галерея',
+    'n.rev': 'Пікірлер', 'n.loc': 'Орналасуы', 'n.contact': 'Байланыс', 'n.faq': 'Сұрақтар',
+    'cta.book': 'Брондау', 'cta.find': 'Бос нөмір табу', 'cta.manage': 'Брондауды басқару', 'cta.send': 'Жіберу', 'cta.more': 'Толығырақ', 'cta.select': 'Таңдау', 'cta.selected': 'Таңдалды',
+    'cta.next': 'Жалғастыру', 'cta.back': 'Артқа', 'cta.confirm': 'Брондауды растау', 'cta.close': 'Жабу', 'cta.find2': 'Іздеу',
+    'hero.t': 'Астананың жүрегіндегі тыныштық', 'hero.s': '16 нөмірлі бутик-отель: Бәйтерекке бес минут, жабық бассейн, хамам және ұлттық асхана. Сайттан тікелей брондағанда ең жақсы баға.',
+    'hero.n1': '✓ <b>Ең жақсы баға</b> сайтта', 'hero.n2': '✓ Тегін бас тарту, келуге <b>24 сағат</b> қалғанша', 'hero.n3': '✓ Алдын ала төлемсіз',
+    'f.ci': 'Келу', 'f.co': 'Кету', 'f.guests': 'Қонақтар', 'f.nights': 'Түн', 'f.name': 'Аты-жөніңіз', 'f.contact': 'Телефон немесе e-mail', 'f.msg': 'Хабарлама',
+    'f.phone': 'Телефон', 'f.email': 'E-mail (міндетті емес)', 'f.time': 'Келу уақыты', 'f.wish': 'Тілектер (міндетті емес)', 'f.promo': 'Промокод', 'f.code': 'Брондау нөмірі',
+    'about.since': 'жылдан бері қонақ күтеміз', 'about.e': 'Қонақүй туралы', 'about.t': 'Үлкен қаладағы шағын үй',
+    'about.p1': 'Біз қонақты атымен танитын отельміз. Әр нөмірде ортопедиялық матрас, мақта халат пен тәпішке, үтік және тыныш терезелер бар. Ал жоғары санаттағы нөмірлерде ванна, кофе-машина мен қаланың панорамасы.',
+    'about.p2': 'Таңертең тандыр нанымен таңғы ас, күндіз жабық бассейн, кешке хамам мен мейрамханадағы бешбармақ. Ресепшн тәулік бойы жұмыс істейді.',
+    'about.f1': 'нөмір, 5 санат', 'about.f2': 'қонақтар бағасы', 'about.f3': 'ресепшн', 'about.f4': 'мин әуежайға дейін',
+    'rooms.e': 'Нөмірлер мен люкстер', 'rooms.t': 'Әр сапарға өз нөмірі', 'rooms.p': 'Бес санат: іссапарға арналған Бизнес нөмірден бастап, Есіл көрінетін Люкске дейін. Бағалар бір түн үшін, барлық салықтарымен.',
+    'cmp.e': 'Нөмірдегі заттар', 'cmp.t': 'Санаттарды салыстыру', 'cmp.p': 'Халат, тәпішке, үтік, ванна, терезеден көрініс, төсек өлшемі: әр санатта не бар екенін бір кестеден көріңіз.',
+    'svc.e': 'SPA және демалыс', 'svc.t': 'Сапардан кейінгі демалыс', 'svc.p': 'Қызметтерді брондау кезінде бірден қосуға немесе орналасқаннан кейін «Брондауды басқару» арқылы тапсырыс беруге болады.',
+    'dine.e': '«Дастархан» мейрамханасы', 'dine.t': 'Ұлттық дәм, заманауи беру', 'dine.p': 'Таңғы ас 07:00–10:30, мейрамхана 12:00–23:00, бөлмеге тапсырыс тәулік бойы. Тамақты бөлмеге брондау нөмірі арқылы сайттан тапсырыс беруге болады.', 'dine.cta': 'Бөлмеге тапсырыс беру',
+    'off.e': 'Арнайы ұсыныстар', 'off.t': 'Тікелей брондау тиімдірек', 'off.1t': 'Сайттан брондау', 'off.1p': 'Төмендегі промокодты брондаудың соңғы қадамында енгізіңіз.',
+    'off.2t': 'Ұзақ тұру', 'off.2p': '7 түн және одан көп тұрсаңыз, жеңілдік автоматты түрде есептеледі.', 'off.2b': '7 түнге іздеу',
+    'off.3t': 'Демалыс пакеті', 'off.3p': 'Люкс нөмір, екі адамға SPA-массаж, хамам және ресторанда кешкі ас.', 'off.3b': 'Пакетті таңдау',
+    'gal.e': 'Галерея', 'gal.t': 'Отельге көз салыңыз', 'rev.e': 'Қонақтар пікірі', 'rev.t': 'Бізге сенім білдіргендер', 'rev.cta': 'Пікір қалдыру', 'rev.count': n => `${n} пікір негізінде`,
+    'loc.e': 'Орналасуы', 'loc.t': 'Сол жағалау, Нұржол бульвары', 'loc.p': 'Отель Астананың іскерлік және мәдени орталығында. Тегін жабық тұрақ, әуежайдан трансфер сұраныс бойынша.', 'loc.cta': 'Маршрут құру',
+    'faq.e': 'Сұрақтар', 'faq.t': 'Жиі қойылатын сұрақтар',
+    'con.e': 'Байланыс', 'con.t': 'Сұрағыңыз бар ма? Жазыңыз', 'con.p': 'Ресепшн тәулік бойы жауап береді. Хабарлама отель әкімшісінің жүйесіне бірден түседі.',
+    'con.call': 'Қоңырау шалу, 24/7', 'con.wa': 'Жылдам жауап', 'con.mail': 'Топтық брондау және іс-шаралар', 'con.ok': 'Рақмет! Хабарламаңыз ресепшнге жетті.',
+    'foot.p': 'Астана, Нұржол бульвары. Тәулік бойы ресепшн, тегін Wi-Fi және тұрақ.', 'foot.h1': 'Отель', 'foot.h2': 'Қонақтарға', 'foot.h3': 'Қызметкерлерге', 'foot.staff': 'Қонақүй Pro жүйесіне кіру',
+    'foot.demo': 'Оқу жобасы: брондаулар браузердегі SQLite базасына жазылады', 'm.from': 'бастап',
+    cat: { 'Стандарт': 'Стандарт', 'Бизнес': 'Бизнес', 'Жартылай люкс': 'Жартылай люкс', 'Люкс': 'Люкс', 'Отбасылық': 'Отбасылық' },
+    catd: { 'Стандарт': 'Жарық, тыныш нөмір: ыңғайлы төсек, душ, тегін Wi-Fi. Қысқа сапарға таптырмас таңдау.',
+      'Бизнес': 'Іссапарға арналған: кең жұмыс үстелі, кофе-машина, тропикалық душ және қала көрінісі.',
+      'Жартылай люкс': 'Қонақ аймағы бар кең нөмір: диван, ванна, мақта халат пен тәпішке.',
+      'Люкс': 'Бөлек қонақ бөлмесі, Есіл мен Бәйтерек көрінетін панорамалық терезелер, ванна мен душ, жібек халат.',
+      'Отбасылық': 'Ата-ана мен балаларға: үлкен төсек пен екі жеке төсек, балалар халаты мен бұрышы.' },
+    am: { bed: 'Төсек', bath: 'Жуынатын бөлме', robe: 'Халат', slip: 'Тәпішке', iron: 'Үтік', view: 'Терезеден көрініс', coffee: 'Кофе және шай', desk: 'Жұмыс үстелі', minibar: 'Мини-бар', sofa: 'Қонақ аймағы', kids: 'Балаларға', safe: 'Сейф' },
+    av: { q: 'Queen 160×200', k: 'King 180×200', kk: 'King 200×200', fam: 'King + 2 жеке төсек', shower: 'Душ', rain: 'Тропикалық душ', tub: 'Ванна', both: 'Ванна және душ',
+      ask: 'Сұраныс бойынша', silk: 'Жібек халат', kids: 'Ересек және балалар халаты', board: 'Үтік және үтіктеу тақтасы', yard: 'Ішкі аула', city: 'Қала', pano: 'Есіл мен Бәйтерек панорамасы', park: 'Саябақ',
+      kettle: 'Шәйнек, шай', machine: 'Кофе-машина', nespresso: 'Nespresso', room: 'Бөлек қонақ бөлмесі', yes: 'Бар', no: '—', kidsy: 'Балалар бесігі, ойын бұрышы' },
+    m2: 'м²', guests: n => `${n} қонаққа дейін`, nightsW: n => `${n} түн`, per: 'түн', from: 'бастап', left: n => `Тек ${n} нөмір қалды`, avail: 'Бос', none: 'Бұл күндері бос емес',
+    nearFree: d => `Жақын бос күн: ${d}`, rooms: n => `${n} нөмір`, persons: n => `${n} қонақ`, total: 'Барлығы', forStay: n => `${n} түнге`, perNight: 'бір түнге',
+    s1: 'Нөмір', s2: 'Қызметтер', s3: 'Деректер', s4: 'Растау', bookTitle: 'Брондау', yourStay: 'Сіздің сапарыңыз',
+    room: 'Тұру', weekend: n => `оның ішінде ${n} демалыс түні (+${CFG.weekendPct}%)`, disc: 'Жеңілдік', toPay: 'Төлеуге', payAt: 'Төлем отельде, келген күні',
+    ex: { breakfast: 'Таңғы ас «Шведтік үстел»', transfer: 'Әуежайдан трансфер', pool: 'Бассейн: күндізгі абонемент', sauna: 'Фин саунасы және хамам, 2 сағат', spa: 'SPA-массаж, 60 минут',
+      dinner: 'Ресторанда кешкі ас (сет)', early: 'Ерте келу, 08:00-ден', late: 'Кеш шығу, 18:00-ге дейін' },
+    exPer: { pn: 'адамға / түнге', once: 'бір рет', visit: 'адамға', session: 'сеанс', person: 'адамға' },
+    exNote: 'Бассейнге тұратын қонақтар 07:00–10:00 тегін кіреді.',
+    pay: { cash: ['Отельде қолма-қол', 'Келген күні ресепшнде'], card: ['Отельде картамен', 'Visa, Mastercard, UnionPay'], kaspi: ['Kaspi QR', 'Келген күні немесе бірден'] },
+    agree: 'Брондау шарттарымен келісемін: келуге 24 сағат қалғанша тегін бас тарту, кейін бір түннің құны.',
+    errName: 'Аты-жөніңізді жазыңыз', errPhone: 'Телефонды +7 7XX XXX XX XX форматында жазыңыз', errEmail: 'E-mail дұрыс емес', errAgree: 'Шарттармен келісіңіз',
+    errDates: 'Келу мен кету күнін тексеріңіз', errPast: 'Келу күні бүгіннен ерте бола алмайды', errFar: `Брондау тек ${CFG.maxDays} күн алдын ала ашық`, errLong: `Бір брондау ${CFG.maxNights} түннен аспайды`,
+    errPromo: 'Мұндай промокод жоқ', promoOk: p => `Промокод қабылданды: −${p}%`, errGone: 'Өкінішке қарай, бұл нөмір жаңа ғана брондалды. Басқа санатты таңдаңыз.', errMsg: 'Барлық өрісті толтырыңыз',
+    dup: n => `Бұл брондау бұрын жасалған (${n}). Қайталама жазылмады.`, doneT: 'Брондау расталды', doneP: 'Брондау нөмірін сақтаңыз. Ол келу кезінде және брондауды басқару үшін керек.',
+    doneRoom: (c, n) => `${c}, нөмір ${n}`, ics: 'Күнтізбеге қосу', print: 'Басып шығару',
+    mgT: 'Брондауды басқару', mgP: 'Брондау нөмірі мен телефонды жазыңыз.', mgNf: 'Брондау табылмады. Нөмір мен телефонды тексеріңіз.',
+    st: { booked: 'Расталған', in: 'Отельдесіз', out: 'Аяқталған', cancelled: 'Бас тартылған' },
+    cancel: 'Брондаудан бас тарту', cancelQ: 'Брондаудан бас тартасыз ба? Бұл әрекетті қайтару мүмкін емес.', cancelled: 'Брондау тоқтатылды',
+    order: 'Бөлмеге тапсырыс', orderBtn: s => `Тапсырыс беру · ${s} ₸`, orderOk: 'Тапсырыс қабылданды, сомасы шотқа қосылды', orderEmpty: 'Мәзірден тағам таңдаңыз',
+    leaveRv: 'Пікір қалдыру', rvText: 'Сапар қалай өтті?', rvSent: 'Рақмет! Пікіріңіз модерациядан кейін жарияланады.', rvNeed: 'Баға мен мәтінді жазыңыз', paid: 'Төленді', balance: 'Қалдық', services: 'Қызметтер',
+    menu: { beshbarmak: 'Бешбармақ', plov: 'Палау', lagman: 'Лағман', steak: 'Рибай стейк', caesar: '«Цезарь» салаты', baursak: 'Бауырсақ пен шай', kids: 'Балалар мәзірі', dessert: 'Күн десерті' },
+    svc: [['Жабық бассейн', '25 метрлік бассейн, жылы су және шезлонгтар. Таңертең тұратын қонақтарға тегін.', '07:00–22:00'],
+      ['Сауна және хамам', 'Фин саунасы, түрік хамамы, салқын бассейн және шай бөлмесі.', '12 000 ₸ · 2 сағат'],
+      ['SPA-массаж', 'Классикалық, тас терапиясы және ароматерапия. Шебердің жазбасы ресепшнде.', '18 000 ₸ · 60 минут']],
+    perks: [['wifi', 'Жылдам Wi-Fi', 'Бүкіл отельде тегін'], ['car', 'Тұрақ', 'Жабық, тәулік бойы, тегін'], ['plane', 'Трансфер', `Әуежайдан ${money(CFG.transfer)} ₸`], ['gym', 'Фитнес', '06:00–23:00, тегін']],
+    near: [['Бәйтерек', '5 мин жаяу'], ['Хан Шатыр', '10 мин'], ['«Астана Опера»', '8 мин'], ['«Нұрлы жол» вокзалы', '15 мин'], ['Нұрсұлтан Назарбаев әуежайы', '20 мин']],
+    faq: [['Орналасу және шығу уақыты қандай?', `Орналасу ${CFG.checkin}-ден, шығу ${CFG.checkout}-ге дейін. Ерте келу мен кеш шығуды брондау кезінде қосуға болады.`],
+      ['Брондаудан қалай бас тартамын?', 'Сайттағы «Брондауды басқару» бөлімінде брондау нөмірі мен телефон арқылы. Келуге 24 сағат қалғанша тегін.'],
+      ['Алдын ала төлеу керек пе?', 'Жоқ. Төлем келген күні: қолма-қол, картамен немесе Kaspi QR арқылы.'],
+      ['Балалармен келуге бола ма?', '6 жасқа дейінгі балалар тегін. Отбасылық нөмірде балалар халаты, бесік пен ойын бұрышы бар.'],
+      ['Жануарлармен келуге бола ма?', '5 кг-ға дейінгі үй жануарларына алдын ала келісім бойынша рұқсат етіледі.'],
+      ['Тамақты бөлмеге тапсырыс беруге бола ма?', 'Иә, тәулік бойы. «Брондауды басқару» бөлімінде мәзірден таңдаңыз, сома шотқа қосылады.']]
+  },
+  ru: {
+    skip: 'Перейти к содержанию', 'n.rooms': 'Номера', 'n.cmp': 'Сравнить номера', 'n.svc': 'SPA и отдых', 'n.dine': 'Ресторан', 'n.offers': 'Предложения', 'n.gal': 'Галерея',
+    'n.rev': 'Отзывы', 'n.loc': 'Расположение', 'n.contact': 'Контакты', 'n.faq': 'Вопросы',
+    'cta.book': 'Забронировать', 'cta.find': 'Найти номер', 'cta.manage': 'Управление бронью', 'cta.send': 'Отправить', 'cta.more': 'Подробнее', 'cta.select': 'Выбрать', 'cta.selected': 'Выбрано',
+    'cta.next': 'Продолжить', 'cta.back': 'Назад', 'cta.confirm': 'Подтвердить бронь', 'cta.close': 'Закрыть', 'cta.find2': 'Найти',
+    'hero.t': 'Тишина в самом сердце Астаны', 'hero.s': 'Бутик-отель на 16 номеров: пять минут до Байтерека, крытый бассейн, хамам и национальная кухня. Лучшая цена при бронировании на сайте.',
+    'hero.n1': '✓ <b>Лучшая цена</b> на сайте', 'hero.n2': '✓ Бесплатная отмена за <b>24 часа</b> до заезда', 'hero.n3': '✓ Без предоплаты',
+    'f.ci': 'Заезд', 'f.co': 'Выезд', 'f.guests': 'Гости', 'f.nights': 'Ночей', 'f.name': 'Ваше имя', 'f.contact': 'Телефон или e-mail', 'f.msg': 'Сообщение',
+    'f.phone': 'Телефон', 'f.email': 'E-mail (необязательно)', 'f.time': 'Время заезда', 'f.wish': 'Пожелания (необязательно)', 'f.promo': 'Промокод', 'f.code': 'Номер брони',
+    'about.since': 'года принимаем гостей', 'about.e': 'Об отеле', 'about.t': 'Маленький дом в большом городе',
+    'about.p1': 'Мы отель, где гостя знают по имени. В каждом номере ортопедический матрас, хлопковые халат и тапочки, утюг и тихие окна. В номерах высших категорий ещё ванна, кофемашина и панорама города.',
+    'about.p2': 'Утром завтрак с тандырным хлебом, днём крытый бассейн, вечером хамам и бешбармак в ресторане. Ресепшн работает круглосуточно.',
+    'about.f1': 'номеров, 5 категорий', 'about.f2': 'оценка гостей', 'about.f3': 'ресепшн', 'about.f4': 'мин до аэропорта',
+    'rooms.e': 'Номера и люксы', 'rooms.t': 'Свой номер для каждой поездки', 'rooms.p': 'Пять категорий: от Бизнес-номера для командировки до Люкса с видом на Есиль. Цены за ночь с учётом всех налогов.',
+    'cmp.e': 'Что есть в номере', 'cmp.t': 'Сравнение категорий', 'cmp.p': 'Халат, тапочки, утюг, ванна, вид из окна, размер кровати: всё, что есть в каждой категории, в одной таблице.',
+    'svc.e': 'SPA и отдых', 'svc.t': 'Отдых после дороги', 'svc.p': 'Услуги можно добавить сразу при бронировании или заказать после заселения через «Управление бронью».',
+    'dine.e': 'Ресторан «Дастархан»', 'dine.t': 'Национальный вкус в современной подаче', 'dine.p': 'Завтрак 07:00–10:30, ресторан 12:00–23:00, room service круглосуточно. Еду в номер можно заказать на сайте по номеру брони.', 'dine.cta': 'Заказать в номер',
+    'off.e': 'Специальные предложения', 'off.t': 'Напрямую выгоднее', 'off.1t': 'Бронирование на сайте', 'off.1p': 'Введите промокод на последнем шаге бронирования.',
+    'off.2t': 'Долгое проживание', 'off.2p': 'От 7 ночей скидка считается автоматически.', 'off.2b': 'Искать на 7 ночей',
+    'off.3t': 'Пакет «Отдых»', 'off.3p': 'Люкс, SPA-массаж на двоих, хамам и ужин в ресторане.', 'off.3b': 'Выбрать пакет',
+    'gal.e': 'Галерея', 'gal.t': 'Загляните в отель', 'rev.e': 'Отзывы гостей', 'rev.t': 'Нам доверяют', 'rev.cta': 'Оставить отзыв', 'rev.count': n => `на основе ${n} отзывов`,
+    'loc.e': 'Расположение', 'loc.t': 'Левый берег, бульвар Нуржол', 'loc.p': 'Отель в деловом и культурном центре Астаны. Бесплатный крытый паркинг, трансфер из аэропорта по запросу.', 'loc.cta': 'Построить маршрут',
+    'faq.e': 'Вопросы', 'faq.t': 'Частые вопросы',
+    'con.e': 'Контакты', 'con.t': 'Есть вопрос? Напишите нам', 'con.p': 'Ресепшн отвечает круглосуточно. Сообщение сразу попадает в систему администратора отеля.',
+    'con.call': 'Позвонить, 24/7', 'con.wa': 'Быстрый ответ', 'con.mail': 'Групповые брони и мероприятия', 'con.ok': 'Спасибо! Сообщение передано на ресепшн.',
+    'foot.p': 'Астана, бульвар Нуржол. Круглосуточный ресепшн, бесплатные Wi-Fi и парковка.', 'foot.h1': 'Отель', 'foot.h2': 'Гостям', 'foot.h3': 'Сотрудникам', 'foot.staff': 'Вход в Қонақүй Pro',
+    'foot.demo': 'Учебный проект: брони записываются в базу SQLite в браузере', 'm.from': 'от',
+    cat: { 'Стандарт': 'Стандарт', 'Бизнес': 'Бизнес', 'Жартылай люкс': 'Полулюкс', 'Люкс': 'Люкс', 'Отбасылық': 'Семейный' },
+    catd: { 'Стандарт': 'Светлый тихий номер: удобная кровать, душ, бесплатный Wi-Fi. Лучший выбор для короткой поездки.',
+      'Бизнес': 'Для командировок: просторный рабочий стол, кофемашина, тропический душ и вид на город.',
+      'Жартылай люкс': 'Просторный номер с гостиной зоной: диван, ванна, хлопковые халат и тапочки.',
+      'Люкс': 'Отдельная гостиная, панорамные окна на Есиль и Байтерек, ванна и душ, шёлковый халат.',
+      'Отбасылық': 'Для родителей и детей: большая кровать и две отдельные, детские халаты и уголок.' },
+    am: { bed: 'Кровать', bath: 'Ванная комната', robe: 'Халат', slip: 'Тапочки', iron: 'Утюг', view: 'Вид из окна', coffee: 'Кофе и чай', desk: 'Рабочий стол', minibar: 'Мини-бар', sofa: 'Гостиная зона', kids: 'Для детей', safe: 'Сейф' },
+    av: { q: 'Queen 160×200', k: 'King 180×200', kk: 'King 200×200', fam: 'King + 2 односпальные', shower: 'Душ', rain: 'Тропический душ', tub: 'Ванна', both: 'Ванна и душ',
+      ask: 'По запросу', silk: 'Шёлковый халат', kids: 'Взрослые и детские халаты', board: 'Утюг и гладильная доска', yard: 'Внутренний двор', city: 'Город', pano: 'Панорама Есиля и Байтерека', park: 'Парк',
+      kettle: 'Чайник, чай', machine: 'Кофемашина', nespresso: 'Nespresso', room: 'Отдельная гостиная', yes: 'Есть', no: '—', kidsy: 'Детская кроватка, игровой уголок' },
+    m2: 'м²', guests: n => `до ${n} гостей`, nightsW: n => `${n} ${plural(n, 'ночь', 'ночи', 'ночей')}`, per: 'ночь', from: 'от', left: n => `Осталось ${n} ${plural(n, 'номер', 'номера', 'номеров')}`, avail: 'Свободно', none: 'На эти даты занято',
+    nearFree: d => `Ближайшая свободная дата: ${d}`, rooms: n => `${n} ${plural(n, 'номер', 'номера', 'номеров')}`, persons: n => `${n} ${plural(n, 'гость', 'гостя', 'гостей')}`, total: 'Итого', forStay: n => `за ${n} ${plural(n, 'ночь', 'ночи', 'ночей')}`, perNight: 'за ночь',
+    s1: 'Номер', s2: 'Услуги', s3: 'Данные', s4: 'Готово', bookTitle: 'Бронирование', yourStay: 'Ваша поездка',
+    room: 'Проживание', weekend: n => `из них ${n} выходных ночей (+${CFG.weekendPct}%)`, disc: 'Скидка', toPay: 'К оплате', payAt: 'Оплата в отеле в день заезда',
+    ex: { breakfast: 'Завтрак «Шведский стол»', transfer: 'Трансфер из аэропорта', pool: 'Бассейн: дневной абонемент', sauna: 'Финская сауна и хамам, 2 часа', spa: 'SPA-массаж, 60 минут',
+      dinner: 'Ужин в ресторане (сет)', early: 'Ранний заезд с 08:00', late: 'Поздний выезд до 18:00' },
+    exPer: { pn: 'с человека / ночь', once: 'разово', visit: 'с человека', session: 'сеанс', person: 'с человека' },
+    exNote: 'Проживающие гости посещают бассейн бесплатно с 07:00 до 10:00.',
+    pay: { cash: ['Наличными в отеле', 'В день заезда на ресепшне'], card: ['Картой в отеле', 'Visa, Mastercard, UnionPay'], kaspi: ['Kaspi QR', 'В день заезда или сразу'] },
+    agree: 'Согласен с условиями: бесплатная отмена за 24 часа до заезда, позже — стоимость одной ночи.',
+    errName: 'Укажите имя', errPhone: 'Укажите телефон в формате +7 7XX XXX XX XX', errEmail: 'Неверный e-mail', errAgree: 'Подтвердите согласие с условиями',
+    errDates: 'Проверьте даты заезда и выезда', errPast: 'Дата заезда не может быть раньше сегодняшней', errFar: `Бронирование открыто только на ${CFG.maxDays} дней вперёд`, errLong: `Одна бронь не дольше ${CFG.maxNights} ночей`,
+    errPromo: 'Такого промокода нет', promoOk: p => `Промокод принят: −${p}%`, errGone: 'К сожалению, этот номер только что забронировали. Выберите другую категорию.', errMsg: 'Заполните все поля',
+    dup: n => `Эта бронь уже создана (${n}). Повторно не записана.`, doneT: 'Бронь подтверждена', doneP: 'Сохраните номер брони: он нужен при заезде и для управления бронью.',
+    doneRoom: (c, n) => `${c}, номер ${n}`, ics: 'Добавить в календарь', print: 'Распечатать',
+    mgT: 'Управление бронью', mgP: 'Введите номер брони и телефон.', mgNf: 'Бронь не найдена. Проверьте номер и телефон.',
+    st: { booked: 'Подтверждена', in: 'Вы в отеле', out: 'Завершена', cancelled: 'Отменена' },
+    cancel: 'Отменить бронь', cancelQ: 'Отменить бронь? Это действие нельзя отменить.', cancelled: 'Бронь отменена',
+    order: 'Заказ в номер', orderBtn: s => `Заказать · ${s} ₸`, orderOk: 'Заказ принят, сумма добавлена в счёт', orderEmpty: 'Выберите блюда из меню',
+    leaveRv: 'Оставить отзыв', rvText: 'Как прошла поездка?', rvSent: 'Спасибо! Отзыв появится после модерации.', rvNeed: 'Поставьте оценку и напишите текст', paid: 'Оплачено', balance: 'Остаток', services: 'Услуги',
+    menu: { beshbarmak: 'Бешбармак', plov: 'Плов', lagman: 'Лагман', steak: 'Стейк рибай', caesar: 'Салат «Цезарь»', baursak: 'Баурсаки с чаем', kids: 'Детское меню', dessert: 'Десерт дня' },
+    svc: [['Крытый бассейн', '25-метровый бассейн, тёплая вода и шезлонги. Утром бесплатно для проживающих.', '07:00–22:00'],
+      ['Сауна и хамам', 'Финская сауна, турецкий хамам, купель и чайная комната.', '12 000 ₸ · 2 часа'],
+      ['SPA-массаж', 'Классический, стоун-терапия и ароматерапия. Запись к мастеру на ресепшне.', '18 000 ₸ · 60 минут']],
+    perks: [['wifi', 'Быстрый Wi-Fi', 'Бесплатно по всему отелю'], ['car', 'Паркинг', 'Крытый, круглосуточный, бесплатный'], ['plane', 'Трансфер', `Из аэропорта ${money(CFG.transfer)} ₸`], ['gym', 'Фитнес', '06:00–23:00, бесплатно']],
+    near: [['Байтерек', '5 мин пешком'], ['Хан Шатыр', '10 мин'], ['«Астана Опера»', '8 мин'], ['Вокзал «Нурлы жол»', '15 мин'], ['Аэропорт им. Нурсултана Назарбаева', '20 мин']],
+    faq: [['Во сколько заезд и выезд?', `Заезд с ${CFG.checkin}, выезд до ${CFG.checkout}. Ранний заезд и поздний выезд можно добавить при бронировании.`],
+      ['Как отменить бронь?', 'В разделе «Управление бронью» на сайте по номеру брони и телефону. Бесплатно за 24 часа до заезда.'],
+      ['Нужна ли предоплата?', 'Нет. Оплата в день заезда: наличными, картой или через Kaspi QR.'],
+      ['Можно с детьми?', 'Дети до 6 лет бесплатно. В семейном номере детские халаты, кроватка и игровой уголок.'],
+      ['Можно с животными?', 'Питомцы до 5 кг по предварительному согласованию.'],
+      ['Можно заказать еду в номер?', 'Да, круглосуточно. В «Управлении бронью» выберите блюда из меню, сумма добавится в счёт.']]
+  }
+};
+function plural(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
+let LANG = 'kk';
+try { LANG = localStorage.getItem('site.lang') === 'ru' ? 'ru' : 'kk'; } catch (e) { /* жеке режим */ }
+const t = (k, ...a) => { const v = T[LANG][k]; return typeof v === 'function' ? v(...a) : v ?? k; };
+const catName = c => T[LANG].cat[c] || c;
+/* Браузерлердің көбі kk-KZ айларын білмейді, сондықтан қазақша атаулар қолмен беріледі */
+const KK_M = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+const fmtDate = s => { const d = new Date(s + 'T12:00:00'); return LANG === 'ru' ? d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : d.getDate() + ' ' + KK_M[d.getMonth()]; };
+const fmtShort = s => { const d = new Date(s + 'T12:00:00'); return LANG === 'ru' ? d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', weekday: 'short' }) : `${wday(s)}, ${d.getDate()} ${KK_M[d.getMonth()].slice(0, 3)}`; };
+const code = id => 'QN-' + String(id).padStart(5, '0');
+const digits = s => String(s).replace(/\D/g, '');
+const phoneKey = s => digits(s).slice(-10);
+function toast(msg) { $$('.toast').forEach(e => e.remove()); const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = msg; document.body.appendChild(e); setTimeout(() => e.remove(), 3600); }
+function imgEl(id, w, alt = '', cls = '') { return `<img src="${IMG(id, w)}" alt="${esc(alt)}" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''} onerror="this.style.visibility='hidden'">`; }
+
+/* ====== Деректер: санаттар бойынша қорытынды ====== */
+function catStats() {
+  const out = {};
+  q("SELECT category, COUNT(*) AS n, MIN(price) AS pmin, MAX(price) AS pmax, MIN(area) AS amin, MAX(area) AS amax, MAX(beds) AS beds FROM rooms WHERE hk <> 'repair' GROUP BY category")
+    .forEach(r => { out[r.category] = r; });
+  return out;
+}
+const freeInCat = (cat, ci, co, persons) => availableRooms(ci, co, persons).filter(r => r.category === cat);
+function weekendNights(ci, n) { let w = 0; for (let i = 0; i < n; i++) { const d = new Date(addDays(ci, i) + 'T12:00:00').getDay(); if (d === 5 || d === 6) w++; } return w; }
+/* Pricing.java баламасы: демалыс түндеріне үстеме, ұзақ тұру мен промокод жеңілдігі (ең көбі 50%) */
+function quote(price, ci, co, persons, ex, promo) {
+  const n = daysBetween(ci, co), wk = weekendNights(ci, n);
+  const room = n * price + Math.round(wk * price * CFG.weekendPct / 100);
+  const lines = [];
+  EXTRAS.forEach(e => {
+    const v = ex[e.k]; if (!v) return;
+    const qty = e.type === 'sw' ? (e.per === 'pn' ? persons * n : 1) : v;
+    lines.push({ k: e.k, qty: e.type === 'sw' && e.per !== 'pn' ? 1 : qty, sum: qty * e.price });
+  });
+  const extras = lines.reduce((a, l) => a + l.sum, 0);
+  const longPct = n >= CFG.longNights ? CFG.longPct : 0, promoPct = PROMOS[promo] || 0, pct = Math.min(50, longPct + promoPct);
+  const discount = Math.round(room * pct / 100);
+  return { n, wk, room, lines, extras, pct, longPct, promoPct, discount, total: room + extras - discount };
+}
+
+/* ====== Брондау күйі ====== */
+const B = { ci: '', co: '', persons: 2, cat: null, ex: {}, promo: '', step: 1, result: null, busy: false };
+function resetEx() { B.ex = {}; EXTRAS.forEach(e => { B.ex[e.k] = e.type === 'sw' ? false : 0; }); }
+resetEx();
+function defaultDates() { const ci = addDays(today(), 1); return [ci, addDays(ci, 2)]; }
+function checkDates(ci, co) {
+  if (!ci || !co || co <= ci) return t('errDates');
+  if (ci < today()) return t('errPast');
+  if (daysBetween(today(), ci) > CFG.maxDays) return t('errFar');
+  if (daysBetween(ci, co) > CFG.maxNights) return t('errLong');
+  return '';
+}
+
+/* ====== Бет бөлімдерін салу ====== */
+function renderStatic() {
+  document.documentElement.lang = LANG === 'ru' ? 'ru' : 'kk';
+  $$('[data-i]').forEach(e => { e.textContent = t(e.dataset.i); });
+  $$('[data-i-html]').forEach(e => { e.innerHTML = t(e.dataset.iHtml); });
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
+  const max = one("SELECT IFNULL(MAX(beds),4) FROM rooms WHERE hk <> 'repair'");
+  const sel = $('#qP'), cur = +sel.value || B.persons;
+  sel.innerHTML = Array.from({ length: max }, (_, i) => `<option value="${i + 1}" ${i + 1 === cur ? 'selected' : ''}>${t('persons', i + 1)}</option>`).join('');
+  syncNights();
+  renderRooms(); renderCompare(); renderServices(); renderMenu(); renderGallery(); renderReviews(); renderLists();
+}
+function syncNights() { const ci = $('#qCi').value, co = $('#qCo').value; $('#qN').value = ci && co && co > ci ? t('nightsW', daysBetween(ci, co)) : '—'; }
+
+function renderRooms() {
+  const st = catStats(), cats = CAT_ORDER.filter(c => st[c]);
+  $('#fRooms').textContent = one('SELECT COUNT(*) FROM rooms');
+  $('#rail').innerHTML = cats.map(c => {
+    const s = st[c], m = CATS[c] || CATS['Стандарт'];
+    return `<article class="room">
+      <div class="ph">${imgEl(m.img[0], 900, catName(c))}<span class="badge">${t('rooms', s.n)}</span></div>
+      <div class="body"><h3 class="h3">${esc(catName(c))}</h3>
+        <div class="meta"><span>${s.amin === s.amax ? s.amin : s.amin + '–' + s.amax} ${t('m2')}</span><span>${t('guests', s.beds)}</span><span>${t('av')[m.a.bed]}</span></div>
+        <p class="muted small" style="margin:0">${esc(T[LANG].catd[c] || '')}</p>
+        <div class="chips">${['robe', 'slip', 'iron', 'bath'].map(k => m.a[k] && m.a[k] !== 'ask' ? `<span class="chip">${ic(k)}${k === 'bath' ? t('av')[m.a.bath] : t('am')[k]}</span>` : '').join('')}</div>
+        <div class="price"><div><small>${t('from')}</small><b class="num">${money(s.pmin)} ₸</b><small>${t('perNight')}</small></div>
+          <button class="link" type="button" data-room="${esc(c)}">${t('cta.more')}</button>
+          <button class="btn" type="button" data-book data-cat="${esc(c)}" style="flex-basis:100%">${t('cta.book')}</button></div>
+      </div></article>`;
+  }).join('');
+  const min = Math.min(...cats.map(c => st[c].pmin));
+  $('#mFrom').textContent = money(min) + ' ₸';
+}
+
+function amenVal(k, v) {
+  const av = t('av');
+  if (v === 0 || v === undefined) return [false, av.no];
+  if (v === 1) return [true, k === 'kids' ? av.kidsy : av.yes];
+  if (v === 'ask') return [false, av.ask];
+  return [true, av[v] || v];
+}
+function renderCompare() {
+  const st = catStats(), cats = CAT_ORDER.filter(c => st[c]);
+  $('#cmp').innerHTML = `<caption class="sr">${t('cmp.t')}</caption><thead><tr><th scope="col"></th>${cats.map(c => `<th scope="col">${esc(catName(c))}<small>${t('from')} ${money(st[c].pmin)} ₸</small></th>`).join('')}</tr></thead>
+    <tbody><tr><th scope="row">${ic('area')}${LANG === 'ru' ? 'Площадь' : 'Ауданы'}</th>${cats.map(c => `<td class="num">${st[c].amin === st[c].amax ? st[c].amin : st[c].amin + '–' + st[c].amax} ${t('m2')}</td>`).join('')}</tr>
+    <tr><th scope="row">${ic('user')}${LANG === 'ru' ? 'Гостей' : 'Қонақ саны'}</th>${cats.map(c => `<td class="num">${st[c].beds}</td>`).join('')}</tr>
+    ${AMEN_ROWS.map(k => `<tr><th scope="row">${ic(k)}${t('am')[k]}</th>${cats.map(c => { const [y, txt] = amenVal(k, (CATS[c] || CATS['Стандарт']).a[k]); return `<td class="${y ? '' : 'no'}">${y ? '<span class="y" aria-hidden="true">✓</span>' : ''}${esc(txt)}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+}
+
+function renderServices() {
+  const imgs = [P.pool, P.sauna, P.spa];
+  $('#svcCards').innerHTML = t('svc').map(([h, p, pr], i) => `<article class="card-img reveal in">${imgEl(imgs[i], 900, h)}<div class="in"><h3 class="h3">${esc(h)}</h3><p>${esc(p)}</p><span class="pr">${esc(pr)}</span></div></article>`).join('');
+  $('#perks').innerHTML = t('perks').map(([k, b, s]) => `<div class="perk" style="background:var(--dark)">${ic(k)}<div><b>${esc(b)}</b><span style="color:var(--on-dark-2)">${esc(s)}</span></div></div>`).join('');
+}
+function renderMenu() { $('#menuList').innerHTML = MENU.slice(0, 6).map(([k, p]) => `<li><span>${esc(t('menu')[k])}</span><i></i><b class="num">${money(p)} ₸</b></li>`).join(''); }
+const GAL = ['1578683010236-d716f9a3f461', '1529290130-4ca3753253ae', '1533089860892-a7c6f0a88666', '1584622650111-993a426fbf0a', '1517248135467-4c7edcad34c4', '1590490360182-c33d57733427', '1544161515-4ab6ce6db874', '1595576508898-0ad5c879a061', '1414235077428-338989a2e8c0', '1591088398332-8a7791972843'];
+function renderGallery() {
+  const cls = ['tall', '', '', 'tall', 'wide', '', '', '', 'wide', ''];
+  $('#gal').innerHTML = GAL.map((id, i) => `<button type="button" class="${cls[i]}" data-lb="${i}" aria-label="Фото ${i + 1}">${imgEl(id, 800)}</button>`).join('');
+}
+function renderReviews() {
+  const all = q("SELECT * FROM feedback WHERE kind = 'review' AND done = 1 AND rating > 0 ORDER BY date DESC, _id DESC");
+  const avg = all.length ? all.reduce((a, r) => a + r.rating, 0) / all.length : 0;
+  $('#rvScore').textContent = avg ? (Math.round(avg * 10) / 10).toFixed(1) : '—';
+  $('#fScore').textContent = avg ? (Math.round(avg * 10) / 10).toFixed(1) : '—';
+  $('#rvStars').textContent = '★'.repeat(Math.round(avg)) + '☆'.repeat(5 - Math.round(avg));
+  $('#rvCount').textContent = t('rev.count', all.length);
+  $('#rvs').innerHTML = all.slice(0, 6).map(r => `<article class="rv"><span class="st" aria-label="${r.rating}/5">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span><q>${esc(r.text)}</q>
+    <div class="who"><b>${esc(r.name)}</b><span>${fmtDate(r.date)}</span></div></article>`).join('');
+}
+function renderLists() {
+  $('#near').innerHTML = t('near').map(([a, b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('');
+  $('#faqList').innerHTML = t('faq').map(([q1, a]) => `<details><summary>${esc(q1)}</summary><p>${esc(a)}</p></details>`).join('');
+}
+
+/* ====== Терезе (overlay) ====== */
+let lastFocus = null;
+function openOv(html, narrow) {
+  const ov = $('#ov'); lastFocus = document.activeElement;
+  ov.innerHTML = `<div class="panel${narrow ? ' narrow' : ''}" role="dialog" aria-modal="true">${html}</div>`;
+  ov.hidden = false; document.body.style.overflow = 'hidden';
+  const f = ov.querySelector('.p-body input, .p-body button, .p-head button'); f && f.focus({ preventScroll: true });
+  return ov.firstElementChild;
+}
+function closeOv() { const ov = $('#ov'); ov.hidden = true; ov.innerHTML = ''; document.body.style.overflow = ''; lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); }
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov') closeOv(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#lb').hidden) closeLb(); else if (!$('#ov').hidden) closeOv(); else if (!$('#drawer').hidden) toggleDrawer(false); } });
+const head = (title, back) => `<div class="p-head">${back ? `<button class="circ" type="button" data-back aria-label="${t('cta.back')}">←</button>` : ''}<h2 class="h3">${esc(title)}</h2><button class="x" type="button" data-close aria-label="${t('cta.close')}">×</button></div>`;
+
+/* ---- Нөмір туралы толық ақпарат ---- */
+function openRoom(cat) {
+  const s = catStats()[cat], m = CATS[cat] || CATS['Стандарт'];
+  const p = openOv(`${head(catName(cat))}<div class="p-body">
+    <div class="gal-m">${m.img.map(id => imgEl(id, 1100, catName(cat))).join('')}</div>
+    <p class="eyebrow">${s.amin === s.amax ? s.amin : s.amin + '–' + s.amax} ${t('m2')} · ${t('guests', s.beds)} · ${t('rooms', s.n)}</p>
+    <p class="lead" style="margin-top:0">${esc(T[LANG].catd[cat] || '')}</p>
+    <div class="amen">${AMEN_ROWS.map(k => { const [y, txt] = amenVal(k, m.a[k]); return y || m.a[k] === 'ask' ? `<div>${ic(k)}<span>${t('am')[k]}<small>${esc(txt)}</small></span></div>` : ''; }).join('')}
+      <div>${ic('wifi')}<span>Wi-Fi<small>${LANG === 'ru' ? 'Бесплатно' : 'Тегін'}</small></span></div></div>
+    <div class="sum" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><small class="muted">${t('from')}</small><div class="num" style="font:600 2rem/1 var(--serif)">${money(s.pmin)} ₸</div><small class="muted">${t('perNight')}</small></div>
+      <button class="btn gold" type="button" data-book data-cat="${esc(cat)}">${t('cta.book')}</button></div></div>`, true);
+  p.querySelector('[data-close]').onclick = closeOv;
+}
+
+/* ---- Брондау: 4 қадам ---- */
+function openBooking(opts = {}) {
+  if (!B.ci || !B.co) { const [a, b] = defaultDates(); B.ci = $('#qCi').value || a; B.co = $('#qCo').value || b; }
+  if (opts.nights) B.co = addDays(B.ci, opts.nights);
+  if (opts.cat) B.cat = opts.cat;
+  if (opts.promo) B.promo = opts.promo;
+  if (opts.pack === 'spa') { B.cat = 'Люкс'; B.persons = Math.max(2, B.persons); resetEx(); B.ex.spa = 2; B.ex.sauna = 1; B.ex.dinner = 2; }
+  B.step = 1; B.result = null; B.busy = false;
+  renderBooking();
+}
+function renderBooking() {
+  const steps = [t('s1'), t('s2'), t('s3'), t('s4')];
+  const body = B.step === 1 ? stepRooms() : B.step === 2 ? stepExtras() : B.step === 3 ? stepGuest() : stepDone();
+  const ov = $('#ov');
+  const html = `${head(t('bookTitle'), B.step > 1 && B.step < 4)}<div class="p-body">
+    <ol class="steps">${steps.map((s, i) => `<li class="${i + 1 === B.step ? 'on' : i + 1 < B.step ? 'done' : ''}" ${i + 1 === B.step ? 'aria-current="step"' : ''}>${s}</li>`).join('')}</ol>
+    ${B.step < 4 ? `<div class="bk-grid"><div id="stepBody">${body}</div><aside class="sum" id="sum" aria-live="polite">${summary()}</aside></div>` : body}</div>`;
+  if (ov.hidden || !ov.querySelector('.steps')) openOv(html); else { ov.firstElementChild.innerHTML = html; ov.firstElementChild.scrollTop = 0; }
+  const p = ov.firstElementChild;
+  p.querySelector('[data-close]').onclick = closeOv;
+  const bk = p.querySelector('[data-back]'); if (bk) bk.onclick = () => { B.step--; renderBooking(); };
+  bindStep(p);
+}
+function curQuote() {
+  if (!B.cat) return null;
+  const free = freeInCat(B.cat, B.ci, B.co, B.persons); if (!free.length) return null;
+  return { r: free[0], ...quote(free[0].price, B.ci, B.co, B.persons, B.ex, B.promo) };
+}
+function summary() {
+  const qq = curQuote(), n = daysBetween(B.ci, B.co);
+  let h = `<h4>${t('yourStay')}</h4><p class="muted small" style="margin:0 0 10px">${fmtShort(B.ci)} → ${fmtShort(B.co)} · ${t('nightsW', n)} · ${t('persons', B.persons)}</p>`;
+  if (!qq) return h + `<p class="muted small">${B.cat ? t('none') : (LANG === 'ru' ? 'Выберите категорию номера' : 'Нөмір санатын таңдаңыз')}</p>`;
+  h += `<hr><div class="ln"><span>${esc(catName(B.cat))} · ${t('nightsW', qq.n)}</span><b class="num">${money(qq.room)} ₸</b></div>`;
+  if (qq.wk) h += `<p class="muted" style="font-size:12px;margin:-4px 0 4px">${t('weekend', qq.wk)}</p>`;
+  qq.lines.forEach(l => { h += `<div class="ln"><span>${esc(t('ex')[l.k])}${l.qty > 1 ? ' × ' + l.qty : ''}</span><b class="num">${money(l.sum)} ₸</b></div>`; });
+  if (qq.discount) h += `<div class="ln disc"><span>${t('disc')} −${qq.pct}%${qq.promoPct ? ' (' + esc(B.promo) + ')' : ''}</span><b class="num">−${money(qq.discount)} ₸</b></div>`;
+  h += `<div class="total"><span>${t('toPay')}</span><b class="num">${money(qq.total)} ₸</b></div><p class="muted" style="font-size:12px;margin:8px 0 0">${t('payAt')}</p>`;
+  if (B.step === 1 || B.step === 2) h += `<button class="btn" type="button" id="sumNext">${t('cta.next')}</button>`;
+  return h;
+}
+function refreshSum(p) { const s = p.querySelector('#sum'); if (!s) return; s.innerHTML = summary(); const nx = s.querySelector('#sumNext'); if (nx) nx.onclick = () => { B.step++; renderBooking(); }; }
+
+function stepRooms() {
+  const st = catStats(), max = one("SELECT IFNULL(MAX(beds),4) FROM rooms WHERE hk <> 'repair'"), err = checkDates(B.ci, B.co);
+  const lim = `min="${today()}" max="${addDays(today(), CFG.maxDays)}"`;
+  let h = `<div class="dates-row">
+    <label class="fld"><span>${t('f.ci')}</span><input class="inp" type="date" id="bCi" value="${B.ci}" ${lim}></label>
+    <label class="fld"><span>${t('f.co')}</span><input class="inp" type="date" id="bCo" value="${B.co}" min="${addDays(B.ci, 1)}" max="${addDays(B.ci, CFG.maxNights)}"></label>
+    <label class="fld"><span>${t('f.guests')}</span><select class="inp" id="bP">${Array.from({ length: max }, (_, i) => `<option value="${i + 1}" ${i + 1 === B.persons ? 'selected' : ''}>${t('persons', i + 1)}</option>`).join('')}</select></label>
+    <div class="fld"><span>${t('f.nights')}</span><div class="inp num" style="display:flex;align-items:center">${err ? '—' : t('nightsW', daysBetween(B.ci, B.co))}</div></div></div>`;
+  if (err) return h + `<p class="err" role="alert">${esc(err)}</p>`;
+  h += CAT_ORDER.filter(c => st[c]).map(c => {
+    const m = CATS[c] || CATS['Стандарт'], free = freeInCat(c, B.ci, B.co, B.persons), fits = st[c].beds >= B.persons;
+    let right;
+    if (free.length) {
+      const qq = quote(free[0].price, B.ci, B.co, B.persons, {}, '');
+      right = `<div class="tot"><b class="num">${money(qq.room)} ₸</b><small>${t('forStay', qq.n)} · ${money(free[0].price)} ₸ / ${t('per')}</small></div>
+        <button class="btn${B.cat === c ? '' : ' line'}" type="button" data-pick="${esc(c)}" aria-pressed="${B.cat === c}">${B.cat === c ? t('cta.selected') : t('cta.select')}</button>`;
+    } else {
+      let near = null;
+      if (fits) q("SELECT * FROM rooms WHERE category = ? AND beds >= ? AND hk <> 'repair' ORDER BY price", [c, B.persons]).forEach(r => {
+        const d = nextFreeDate(r._id, B.ci, daysBetween(B.ci, B.co)); if (d && (!near || d < near)) near = d; });
+      right = `<div><span class="warn">${fits ? t('none') : t('guests', st[c].beds)}</span>${near ? `<br><button class="link" type="button" data-shift="${near}">${t('nearFree', fmtDate(near))}</button>` : ''}</div>`;
+    }
+    return `<article class="opt${B.cat === c ? ' sel' : ''}${free.length ? '' : ' off'}"><div class="ph">${imgEl(m.img[0], 600, catName(c))}</div><div class="in">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3 class="h3" style="font-size:1.6rem">${esc(catName(c))}</h3>
+      ${free.length && free.length <= 2 ? `<span class="warn">${t('left', free.length)}</span>` : free.length ? `<span class="okc">${t('avail')}</span>` : ''}</div>
+      <div class="meta muted small" style="display:flex;gap:4px 14px;flex-wrap:wrap"><span>${st[c].amin}–${st[c].amax} ${t('m2')}</span><span>${t('guests', st[c].beds)}</span><span>${t('av')[m.a.bed]}</span><span>${t('av')[m.a.bath] || ''}</span></div>
+      <div class="chips">${['robe', 'slip', 'iron', 'coffee', 'view'].map(k => { const [y, txt] = amenVal(k, m.a[k]); return y ? `<span class="chip">${ic(k)}${esc(k === 'robe' || k === 'slip' || k === 'iron' ? t('am')[k] : txt)}</span>` : ''; }).join('')}</div>
+      <div class="row">${right}</div></div></article>`;
+  }).join('');
+  return h;
+}
+function stepExtras() {
+  const n = daysBetween(B.ci, B.co);
+  return `<p class="muted small" style="margin-top:0">${t('exNote')}</p>` + EXTRAS.map(e => {
+    const v = B.ex[e.k], label = t('ex')[e.k], per = t('exPer')[e.per];
+    const ctrl = e.type === 'sw'
+      ? `<button class="sw" type="button" role="switch" aria-checked="${!!v}" data-sw="${e.k}" aria-label="${esc(label)}"></button>`
+      : `<div class="qty" role="group" aria-label="${esc(label)}"><button type="button" data-q="${e.k}" data-d="-1" aria-label="−">−</button><output>${v}</output><button type="button" data-q="${e.k}" data-d="1" aria-label="+">+</button></div>`;
+    const hint = e.per === 'pn' ? ` · ${t('persons', B.persons)} × ${t('nightsW', n)}` : '';
+    return `<div class="ex">${imgEl(e.img, 160)}<div class="t"><b>${esc(label)}</b><span class="num">${money(e.price)} ₸ ${per}${hint}</span></div>${ctrl}</div>`;
+  }).join('');
+}
+function stepGuest() {
+  const times = ['12:00', '14:00', '16:00', '18:00', '20:00', '22:00', '00:00'];
+  return `<form class="form" id="gForm" novalidate>
+    <label class="fld"><span>${t('f.name')}</span><input class="inp" id="gName" autocomplete="name" required value="${esc(B.g?.name || '')}"></label>
+    <div class="two"><label class="fld"><span>${t('f.phone')}</span><input class="inp" id="gPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required value="${esc(B.g?.phone || '')}"></label>
+      <label class="fld"><span>${t('f.email')}</span><input class="inp" id="gMail" type="email" autocomplete="email" value="${esc(B.g?.mail || '')}"></label></div>
+    <div class="two"><label class="fld"><span>${t('f.time')}</span><select class="inp" id="gTime">${times.map(x => `<option ${x === (B.g?.time || '14:00') ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      <div class="fld"><span>${t('f.promo')}</span><div style="display:flex;gap:8px"><input class="inp" id="gPromo" autocomplete="off" value="${esc(B.promo)}" style="text-transform:uppercase"><button class="btn line" type="button" id="gPromoBtn" style="padding:0 16px">OK</button></div><p class="small" id="promoMsg" style="margin:0">${B.promo && PROMOS[B.promo] ? `<span class="okc">${t('promoOk', PROMOS[B.promo])}</span>` : ''}</p></div></div>
+    <label class="fld"><span>${t('f.wish')}</span><textarea class="inp" id="gWish" style="min-height:80px">${esc(B.g?.wish || '')}</textarea></label>
+    <div class="pay" role="radiogroup" aria-label="${LANG === 'ru' ? 'Способ оплаты' : 'Төлем тәсілі'}">${Object.entries(t('pay')).map(([k, [a, b]], i) => `<label><input type="radio" name="gPay" value="${k}" ${(B.g?.pay || 'cash') === k ? 'checked' : ''}><span><b>${esc(a)}</b><br><small class="muted">${esc(b)}</small></span></label>`).join('')}</div>
+    <label class="chk"><input type="checkbox" id="gAgree" ${B.g?.agree ? 'checked' : ''}><span>${esc(t('agree'))}</span></label>
+    <p class="err" id="gErr" role="alert"></p>
+    <button class="btn gold" type="submit" id="gSubmit">${t('cta.confirm')}</button></form>`;
+}
+function stepDone() {
+  const r = B.result; if (!r) return '';
+  return `<div class="done-hero"><div class="seal" aria-hidden="true">✓</div><p class="eyebrow">${t('doneT')}</p><div class="code">${code(r.id)}</div>
+    <div class="qr" id="qr"></div><p class="lead" style="margin:0 auto 24px">${t('doneP')}</p></div>
+    <div class="sum" style="max-width:520px;margin:0 auto">
+      <div class="ln"><span>${t('f.ci')}</span><b>${fmtShort(r.ci)}, ${CFG.checkin}</b></div><div class="ln"><span>${t('f.co')}</span><b>${fmtShort(r.co)}, ${CFG.checkout}</b></div>
+      <div class="ln"><span>${t('s1')}</span><b>${esc(t('doneRoom', catName(r.cat), r.number))}</b></div><div class="ln"><span>${t('f.guests')}</span><b>${t('persons', r.persons)}</b></div>
+      <div class="ln"><span>${t('f.name')}</span><b>${esc(r.name)}</b></div>
+      <div class="total"><span>${t('toPay')}</span><b class="num">${money(r.total)} ₸</b></div>
+      <div style="display:grid;gap:8px;margin-top:18px"><button class="btn" type="button" id="icsBtn">${t('ics')}</button><button class="btn line" type="button" id="prBtn">${t('print')}</button></div></div>`;
+}
+
+function bindStep(p) {
+  refreshSum(p);
+  if (B.step === 1) {
+    const onDate = () => {
+      B.ci = p.querySelector('#bCi').value; let co = p.querySelector('#bCo').value;
+      if (B.ci && (!co || co <= B.ci)) co = addDays(B.ci, 1);
+      if (B.ci && daysBetween(B.ci, co) > CFG.maxNights) co = addDays(B.ci, CFG.maxNights);
+      B.co = co; B.persons = +p.querySelector('#bP').value;
+      if (B.cat && !freeInCat(B.cat, B.ci, B.co, B.persons).length) B.cat = null;
+      syncHeroFromB(); renderBooking();
+    };
+    ['#bCi', '#bCo', '#bP'].forEach(s => p.querySelector(s).addEventListener('change', onDate));
+    p.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { B.cat = b.dataset.pick; renderBooking(); });
+    p.querySelectorAll('[data-shift]').forEach(b => b.onclick = () => { const n = daysBetween(B.ci, B.co); B.ci = b.dataset.shift; B.co = addDays(B.ci, n); syncHeroFromB(); renderBooking(); });
+    if (B.cat && !freeInCat(B.cat, B.ci, B.co, B.persons).length) B.cat = null;
+  }
+  if (B.step === 2) {
+    p.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => { const k = b.dataset.sw; B.ex[k] = !B.ex[k]; b.setAttribute('aria-checked', B.ex[k]); refreshSum(p); });
+    p.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const k = b.dataset.q; B.ex[k] = Math.max(0, Math.min(10, B.ex[k] + +b.dataset.d)); b.parentElement.querySelector('output').textContent = B.ex[k]; refreshSum(p); });
+  }
+  if (B.step === 3) {
+    const f = p.querySelector('#gForm'), save = () => { B.g = { name: f.gName.value, phone: f.gPhone.value, mail: f.gMail.value, time: f.gTime.value, wish: f.gWish.value, pay: (f.querySelector('[name=gPay]:checked') || {}).value, agree: f.gAgree.checked }; };
+    const applyPromo = () => {
+      const v = f.gPromo.value.trim().toUpperCase(), m = p.querySelector('#promoMsg');
+      if (!v) { B.promo = ''; m.innerHTML = ''; } else if (PROMOS[v]) { B.promo = v; m.innerHTML = `<span class="okc">${t('promoOk', PROMOS[v])}</span>`; } else { B.promo = ''; m.innerHTML = `<span class="warn">${t('errPromo')}</span>`; }
+      refreshSum(p);
+    };
+    p.querySelector('#gPromoBtn').onclick = applyPromo; f.gPromo.addEventListener('change', applyPromo);
+    f.gPhone.addEventListener('input', () => { f.gPhone.value = maskPhone(f.gPhone.value); });
+    f.addEventListener('input', () => { save(); p.querySelector('#gErr').textContent = ''; });
+    f.onsubmit = e => { e.preventDefault(); save(); submitBooking(p); };
+  }
+  if (B.step === 4) {
+    try { new QRCode(p.querySelector('#qr'), { text: `QONAQUY|${code(B.result.id)}|${B.result.number}|${B.result.ci}|${B.result.co}`, width: 132, height: 132, colorDark: '#15120E', colorLight: '#FFFFFF' }); } catch (e) { p.querySelector('#qr').remove(); }
+    p.querySelector('#icsBtn').onclick = () => downloadIcs(B.result);
+    p.querySelector('#prBtn').onclick = () => print();
+  }
+}
+function maskPhone(v) {
+  let d = digits(v); if (d.startsWith('8')) d = '7' + d.slice(1); if (d && !d.startsWith('7')) d = '7' + d; d = d.slice(0, 11);
+  const p = [d.slice(1, 4), d.slice(4, 7), d.slice(7, 9), d.slice(9, 11)].filter(Boolean);
+  return d ? '+7' + (p.length ? ' ' + p.join(' ') : '') : '';
+}
+
+/* Брондауды жазу: бір рет қана (батырма бұғатталады, қайталама тексеріледі), бос екені жазар алдында қайта тексеріледі */
+function submitBooking(p) {
+  if (B.busy) return;
+  const g = B.g, err = p.querySelector('#gErr'), btn = p.querySelector('#gSubmit');
+  const fail = m => { err.textContent = m; };
+  if (!g.name.trim() || g.name.trim().length < 2) return fail(t('errName'));
+  if (digits(g.phone).length !== 11) return fail(t('errPhone'));
+  if (g.mail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g.mail.trim())) return fail(t('errEmail'));
+  if (!g.agree) return fail(t('errAgree'));
+  const de = checkDates(B.ci, B.co); if (de) return fail(de);
+  B.busy = true; btn.disabled = true; err.textContent = '';
+  try {
+    const pk = phoneKey(g.phone);
+    const dup = q(`SELECT b.*, r.number AS number, r.category AS category FROM bookings b JOIN rooms r ON r._id = b.room_id WHERE b.${HOLDS} AND b.checkin = ? AND b.checkout = ? AND r.category = ?`, [B.ci, B.co, B.cat])
+      .find(b => phoneKey(b.phone) === pk);
+    if (dup) { toast(t('dup', code(dup._id))); B.result = { id: dup._id, ci: dup.checkin, co: dup.checkout, cat: dup.category, number: dup.number, persons: dup.persons, name: dup.guest, total: dup.cost }; B.step = 4; renderBooking(); return; }
+    const qq = curQuote();
+    if (!qq) { B.busy = false; btn.disabled = false; return fail(t('errGone')); }
+    const r = qq.r;
+    if (conflicts(r._id, B.ci, B.co).length) { B.busy = false; btn.disabled = false; return fail(t('errGone')); }
+    const exTxt = qq.lines.map(l => `${T.kk.ex[l.k]}${l.qty > 1 ? ' ×' + l.qty : ''}`).join(', ');
+    const note = ['Сайт', g.mail.trim() && 'e-mail: ' + g.mail.trim(), 'келу ' + g.time, exTxt && 'қызметтер: ' + exTxt,
+      qq.discount && `жеңілдік ${qq.pct}%${qq.promoPct ? ' (' + B.promo + ')' : ''} −${qq.discount} тг`, g.wish.trim() && 'тілек: ' + g.wish.trim()].filter(Boolean).join(' · ');
+    db.run('INSERT INTO bookings (room_id,guest,phone,nights,persons,cost,date,user_id,checkin,checkout,status,pay,breakfast,transfer,note) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      [r._id, g.name.trim(), maskPhone(g.phone), qq.n, B.persons, qq.total, today(), 0, B.ci, B.co, 'booked', g.pay || 'cash', B.ex.breakfast ? 1 : 0, B.ex.transfer ? 1 : 0, note]);
+    const id = one('SELECT last_insert_rowid()');
+    save();
+    console.log('[SITE] Жаңа брондау ' + code(id) + ', нөмір ' + r.number + ', ' + qq.total + ' тг');
+    B.result = { id, ci: B.ci, co: B.co, cat: B.cat, number: r.number, persons: B.persons, name: g.name.trim(), total: qq.total };
+    B.step = 4; renderBooking(); renderRooms();
+  } catch (e) { console.error(e); B.busy = false; btn.disabled = false; fail(String(e.message || e)); }
+}
+function downloadIcs(r) {
+  const d = s => s.replace(/-/g, '');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Qonaquy//Site//KK', 'BEGIN:VEVENT', `UID:${code(r.id)}@konakuy.kz`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+    `DTSTART;VALUE=DATE:${d(r.ci)}`, `DTEND;VALUE=DATE:${d(r.co)}`, `SUMMARY:Қонақүй ${code(r.id)}`, 'LOCATION:Астана\\, Нұржол бульвары', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = code(r.id) + '.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ====== Брондауды басқару: іздеу, бас тарту, бөлмеге тапсырыс, пікір ====== */
+let MG = null;
+function openManage() {
+  MG = null;
+  const p = openOv(`${head(t('mgT'))}<div class="p-body"><p class="muted" style="margin-top:0">${t('mgP')}</p>
+    <form class="form" id="mgForm" novalidate><div class="two"><label class="fld"><span>${t('f.code')}</span><input class="inp" id="mgCode" placeholder="QN-00123" autocomplete="off" required></label>
+    <label class="fld"><span>${t('f.phone')}</span><input class="inp" id="mgPhone" type="tel" inputmode="tel" placeholder="+7 7__ ___ __ __" required></label></div>
+    <p class="err" id="mgErr" role="alert"></p><button class="btn" type="submit">${t('cta.find2')}</button></form><div id="mgOut"></div></div>`, true);
+  p.querySelector('[data-close]').onclick = closeOv;
+  const f = p.querySelector('#mgForm');
+  f.mgPhone.addEventListener('input', () => { f.mgPhone.value = maskPhone(f.mgPhone.value); });
+  if (B.result) { f.mgCode.value = code(B.result.id); f.mgPhone.value = B.g ? maskPhone(B.g.phone) : ''; }
+  f.onsubmit = e => {
+    e.preventDefault();
+    const id = +digits(f.mgCode.value), b = id ? q('SELECT b.*, r.number AS number, r.category AS category FROM bookings b JOIN rooms r ON r._id = b.room_id WHERE b._id = ?', [id])[0] : null;
+    if (!b || !phoneKey(f.mgPhone.value) || phoneKey(b.phone) !== phoneKey(f.mgPhone.value)) { p.querySelector('#mgErr').textContent = t('mgNf'); p.querySelector('#mgOut').innerHTML = ''; return; }
+    p.querySelector('#mgErr').textContent = ''; MG = { id: b._id, phone: f.mgPhone.value, cart: {} }; renderManage(p);
+  };
+}
+function renderManage(p) {
+  const b = q('SELECT b.*, r.number AS number, r.category AS category FROM bookings b JOIN rooms r ON r._id = b.room_id WHERE b._id = ?', [MG.id])[0]; if (!b) return;
+  const bal = balance(b), canOrder = b.status === 'booked' || b.status === 'in', canRv = (b.status === 'in' || b.status === 'out') && !one('SELECT COUNT(*) FROM feedback WHERE booking_id = ?', [b._id]);
+  const cartSum = Object.entries(MG.cart).reduce((a, [k, n]) => a + n * MENU.find(m => m[0] === k)[1], 0);
+  const out = p.querySelector('#mgOut');
+  out.innerHTML = `<div class="sum" style="margin-top:28px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h4>${code(b._id)}</h4><span class="${b.status === 'cancelled' ? 'warn' : 'okc'}">${t('st')[b.status] || b.status}</span></div>
+    <p class="muted small" style="margin:4px 0 10px">${esc(b.guest)} · ${esc(t('doneRoom', catName(b.category), b.number))}</p>
+    <div class="ln"><span>${t('f.ci')} → ${t('f.co')}</span><b>${fmtShort(b.checkin)} → ${fmtShort(b.checkout)}</b></div>
+    <div class="ln"><span>${t('f.guests')}</span><b>${t('persons', b.persons)}</b></div>
+    <div class="ln"><span>${t('total')}</span><b class="num">${money(b.cost)} ₸</b></div><div class="ln"><span>${t('paid')}</span><b class="num">${money(b.paid)} ₸</b></div>
+    <div class="total"><span>${t('balance')}</span><b class="num">${money(bal)} ₸</b></div>
+    ${b.status === 'booked' ? `<button class="btn line" type="button" id="mgCancel" style="margin-top:18px">${t('cancel')}</button>` : ''}</div>
+    ${canOrder ? `<h3 class="h3" style="margin:36px 0 8px">${t('order')}</h3>${MENU.map(([k, pr]) => `<div class="ex" style="grid-template-columns:1fr auto"><div class="t"><b>${esc(t('menu')[k])}</b><span class="num">${money(pr)} ₸</span></div>
+      <div class="qty"><button type="button" data-m="${k}" data-d="-1" aria-label="−">−</button><output>${MG.cart[k] || 0}</output><button type="button" data-m="${k}" data-d="1" aria-label="+">+</button></div></div>`).join('')}
+      <button class="btn gold" type="button" id="mgOrder" style="margin-top:18px;width:100%" ${cartSum ? '' : 'disabled'}>${t('orderBtn', money(cartSum))}</button>` : ''}
+    ${canRv ? `<h3 class="h3" style="margin:36px 0 12px">${t('leaveRv')}</h3><form class="form" id="rvForm" novalidate>
+      <div class="rating" role="radiogroup" aria-label="1–5">${[5, 4, 3, 2, 1].map(n => `<input type="radio" name="rv" id="rv${n}" value="${n}"><label for="rv${n}" title="${n}">★</label>`).join('')}</div>
+      <label class="fld"><span>${t('rvText')}</span><textarea class="inp" id="rvText" required></textarea></label><p class="err" id="rvErr" role="alert"></p>
+      <button class="btn" type="submit">${t('cta.send')}</button></form>` : ''}`;
+  const c = out.querySelector('#mgCancel');
+  if (c) c.onclick = () => { if (!confirm(t('cancelQ'))) return; cancelBooking(b._id); toast(t('cancelled')); renderManage(p); renderRooms(); };
+  out.querySelectorAll('[data-m]').forEach(x => x.onclick = () => { const k = x.dataset.m; MG.cart[k] = Math.max(0, Math.min(20, (MG.cart[k] || 0) + +x.dataset.d)); renderManage(p); });
+  const o = out.querySelector('#mgOrder');
+  if (o) o.onclick = () => {
+    if (!cartSum) return toast(t('orderEmpty'));
+    o.disabled = true;
+    const items = Object.entries(MG.cart).filter(([, n]) => n).map(([k, n]) => `${T.kk.menu[k]} ×${n}`).join(', ');
+    db.run('UPDATE bookings SET cost = cost + ?, note = note || ? WHERE _id = ?', [cartSum, ` · бөлмеге тапсырыс ${pretty(today())}: ${items} (${cartSum} тг)`, b._id]); save();
+    MG.cart = {}; toast(t('orderOk')); renderManage(p);
+  };
+  const rf = out.querySelector('#rvForm');
+  if (rf) rf.onsubmit = e => {
+    e.preventDefault();
+    const r = +(rf.querySelector('[name=rv]:checked') || {}).value || 0, txt = rf.rvText.value.trim();
+    if (!r || txt.length < 3) { rf.querySelector('#rvErr').textContent = t('rvNeed'); return; }
+    run("INSERT INTO feedback (kind,name,contact,rating,text,date,booking_id,done) VALUES ('review',?,?,?,?,?,?,0)", [b.guest, b.phone, r, txt, today(), b._id]);
+    toast(t('rvSent')); renderManage(p);
+  };
+}
+
+/* ====== Галерея терезесі ====== */
+let lbI = 0;
+function openLb(i) { lbI = (i + GAL.length) % GAL.length; $('#lbImg').src = IMG(GAL[lbI], 1600); $('#lb').hidden = false; $('#lbX').focus(); }
+function closeLb() { $('#lb').hidden = true; }
+$('#lbX').onclick = closeLb; $('#lbP').onclick = () => openLb(lbI - 1); $('#lbN').onclick = () => openLb(lbI + 1);
+$('#lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLb(); });
+
+/* ====== Жалпы оқиғалар ====== */
+function toggleDrawer(on) { $('#drawer').hidden = !on; $('#burger').setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) $('#drawerX').focus(); }
+$('#burger').onclick = () => toggleDrawer(true);
+$('#drawerX').onclick = () => toggleDrawer(false);
+$('#drawer').addEventListener('click', e => { if (e.target.closest('a')) toggleDrawer(false); });
+document.addEventListener('click', e => {
+  const bk = e.target.closest('[data-book]');
+  if (bk) { e.preventDefault(); toggleDrawer(false); if (!$('#ov').hidden && !bk.closest('#ov')) closeOv(); return openBooking({ cat: bk.dataset.cat, promo: bk.dataset.promo, nights: +bk.dataset.nights || 0, pack: bk.dataset.pack }); }
+  const mg = e.target.closest('[data-manage]'); if (mg) { e.preventDefault(); toggleDrawer(false); return openManage(); }
+  const rm = e.target.closest('[data-room]'); if (rm) return openRoom(rm.dataset.room);
+  const lb = e.target.closest('[data-lb]'); if (lb) return openLb(+lb.dataset.lb);
+  const lg = e.target.closest('[data-lang]');
+  if (lg && lg.dataset.lang !== LANG) { LANG = lg.dataset.lang; try { localStorage.setItem('site.lang', LANG); } catch (err) { /* */ } renderStatic(); if (!$('#ov').hidden && $('#ov .steps')) renderBooking(); }
+});
+function syncHeroFromB() { $('#qCi').value = B.ci; $('#qCo').value = B.co; $('#qCo').min = addDays(B.ci, 1); $('#qCo').max = addDays(B.ci, CFG.maxNights); $('#qP').value = B.persons; syncNights(); }
+$('#qCi').addEventListener('change', () => {
+  const ci = $('#qCi').value; if (!ci) return;
+  $('#qCo').min = addDays(ci, 1); $('#qCo').max = addDays(ci, CFG.maxNights);
+  if (!$('#qCo').value || $('#qCo').value <= ci || daysBetween(ci, $('#qCo').value) > CFG.maxNights) $('#qCo').value = addDays(ci, 1);
+  syncNights();
+});
+$('#qCo').addEventListener('change', syncNights);
+$('#bbar').onsubmit = e => {
+  e.preventDefault();
+  const ci = $('#qCi').value, co = $('#qCo').value, er = checkDates(ci, co);
+  $('#qErr').textContent = er; if (er) return;
+  B.ci = ci; B.co = co; B.persons = +$('#qP').value; B.cat = null;
+  openBooking();
+};
+$('#railPrev').onclick = () => $('#rail').scrollBy({ left: -$('#rail').clientWidth * 0.8, behavior: 'smooth' });
+$('#railNext').onclick = () => $('#rail').scrollBy({ left: $('#rail').clientWidth * 0.8, behavior: 'smooth' });
+$('#contactForm').onsubmit = e => {
+  e.preventDefault();
+  const n = $('#cName').value.trim(), c = $('#cContact').value.trim(), m = $('#cMsg').value.trim();
+  if (!n || !c || !m) { $('#cErr').textContent = t('errMsg'); return; }
+  run("INSERT INTO feedback (kind,name,contact,text,date) VALUES ('message',?,?,?,?)", [n, c, m, today()]);
+  $('#cErr').textContent = ''; e.target.reset(); toast(t('con.ok'));
+};
+const hdr = $('#hdr'), mcta = $('#mcta');
+function onScroll() { const y = scrollY; hdr.classList.toggle('solid', y > innerHeight * 0.6 - 72); mcta.classList.toggle('on', y > innerHeight * 0.9); }
+addEventListener('scroll', onScroll, { passive: true });
+
+/* Hero слайд-шоуы */
+function startSlides() {
+  const box = $('#slides'); box.innerHTML = P.hero.map((id, i) => `<img src="${IMG(id, 2000)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} class="${i ? '' : 'on'}">`).join('');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i = 0; const imgs = box.querySelectorAll('img');
+  setInterval(() => { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 7000);
+}
+function reveal() {
+  if (!('IntersectionObserver' in window)) { $$('.reveal').forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal:not(.in)').forEach(e => io.observe(e));
+}
+
+/* ====== Іске қосу ====== */
+(async function init() {
+  $('#yr').textContent = new Date().getFullYear();
+  $('#aboutImg').src = IMG(P.about, 1100); $('#dImg1').src = IMG(P.rest, 900); $('#dImg2').src = IMG(P.food, 700);
+  const [ci, co] = defaultDates();
+  $('#qCi').min = today(); $('#qCi').max = addDays(today(), CFG.maxDays); $('#qCi').value = ci;
+  $('#qCo').min = addDays(ci, 1); $('#qCo').max = addDays(ci, CFG.maxNights); $('#qCo').value = co;
+  startSlides(); onScroll();
+  try {
+    await openDb();
+    renderStatic(); reveal();
+    /* Әкімші басқа қойындыда өзгерту енгізсе (бас тарту, жаңа нөмір, пікірді жариялау), сайт жаңарады */
+    window.onDbSync = () => { renderRooms(); renderCompare(); renderReviews(); if (!$('#ov').hidden && $('#ov .steps') && B.step < 4) renderBooking(); };
+  } catch (e) {
+    console.error(e); renderLists();
+    $('#rail').innerHTML = `<p class="err">${LANG === 'ru' ? 'Не удалось загрузить базу (нужен интернет для SQLite). Обновите страницу.' : 'Базаны жүктеу мүмкін болмады (SQLite үшін интернет керек). Бетті жаңартыңыз.'}</p>`;
+  }
+})();
+</script>
+</body>
+</html>
