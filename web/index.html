@@ -35,6 +35,24 @@ button { cursor: pointer; }
 .bar h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
 .icon { display: inline-grid; place-items: center; vertical-align: middle; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--glass-2); color: var(--ink); font-size: 20px; }
 .icon:active { background: var(--glass); }
+.icon { position: relative; }
+.icon .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.badge { position: absolute; top: 2px; right: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--warn); color: #fff; font: 700 11px/18px system-ui, sans-serif; text-align: center; }
+.icon.ring { animation: ring .9s ease 2; }
+@keyframes ring { 0%, 100% { rotate: 0deg; } 20% { rotate: 14deg; } 40% { rotate: -12deg; } 60% { rotate: 8deg; } 80% { rotate: -4deg; } }
+/* Хабарламалар: жоғарғы оң жақтағы карточкалар және тізім */
+.notifs { position: fixed; top: calc(var(--safe-t) + 64px); right: 12px; z-index: 40; display: grid; gap: 8px; width: min(360px, calc(100vw - 24px)); }
+.notif { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: start; padding: 12px 14px; border-radius: 18px; background: var(--sheet); border: 1px solid var(--edge); box-shadow: 0 18px 40px -16px #000C; animation: rise .3s ease both; }
+.notif b { display: block; font-size: 14px; }
+.notif span { color: var(--ink-2); font-size: 13px; line-height: 1.35; }
+.notif .x { color: var(--muted); font-size: 18px; line-height: 1; padding: 2px 4px; }
+.ev-ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; background: var(--glass-2); border: 1px solid var(--edge); }
+.ev-ic.booking { color: #9CC6FF; border-color: #5AA2FF; } .ev-ic.payment { color: #8FE3AE; border-color: #4CC97A; }
+.ev-ic.cancel { color: var(--warn); border-color: var(--warn); } .ev-ic.review, .ev-ic.message { color: var(--accent); }
+.ev { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 36px 1fr; gap: 12px; width: 100%; padding: 12px 4px; border-top: 1px solid var(--rule); }
+.ev:first-child { border-top: 0; }
+.ev b { font-size: 14px; } .ev p { margin: 2px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.35; } .ev small { color: var(--muted); font-size: 12px; }
+.ev.new b::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: var(--warn); vertical-align: middle; }
 .big { margin: 20px 0 8px; font-size: clamp(2.6rem, 13vw, 4.2rem); line-height: 1.04; font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; }
 .h2 { margin: 36px 0 12px; font-size: clamp(2rem, 9.5vw, 2.8rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
 .cap { color: var(--muted); font-size: 14px; }
@@ -221,7 +239,14 @@ const pill = st => `<span class="pill ${st}">${STATUS_NAME[st] || st}</span>`;
 /* ====== Сессия ====== */
 function loadSession() { try { me = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) { me = null; } }
 function saveSession(u) { me = u; try { localStorage.setItem(SESSION_KEY, JSON.stringify(u)); } catch (e) { /* жеке режим */ } }
-function logout() { me = null; try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* ештеңе */ } log('HOTEL_LOGIN', 'Шықты'); go('#/'); route(); }
+/* Әкімші аккаунтты өзгертсе (рөл, бұғаттау, жою), ашық сессия бірден жаңарады */
+function syncMe() {
+  if (!me) return;
+  const u = q('SELECT _id, username, role, full_name, active FROM users WHERE _id = ?', [me.id])[0];
+  if (!u || u.username !== me.username || !u.active) { me = null; try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* */ } if (u && !u.active) toast('Аккаунт бұғатталған'); return; }
+  if (u.role !== me.role || u.full_name !== me.full_name) saveSession({ id: u._id, username: u.username, role: u.role, full_name: u.full_name });
+}
+function logout() { me = null; document.title = 'Қонақүй'; try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* ештеңе */ } log('HOTEL_LOGIN', 'Шықты'); go('#/'); route(); }
 
 /* ====== Экрандар ====== */
 const app = $('#app');
@@ -231,6 +256,7 @@ function route() {
   const h = location.hash || '#/';
   window.scrollTo(0, 0);
   stop3d();
+  syncMe();
   if (!me) return viewLogin();
   if (isMaid() && !h.startsWith('#/hk')) { if (h !== '#/hk') go('#/hk'); return viewHk(); }
   if (h.startsWith('#/room/')) viewRoom(+h.slice(7));
@@ -238,6 +264,7 @@ function route() {
   else if (h === '#/stats' && isAdmin()) viewStats();
   else if (h === '#/cash' && isAdmin()) viewCash();
   else if (h === '#/add' && isAdmin()) viewAdd();
+  else if (h === '#/staff' && isAdmin()) viewStaff();
   else if (h === '#/cal' && isStaff()) viewCal();
   else if (h === '#/today' && isStaff()) viewToday();
   else if (h === '#/hk' && isStaff()) viewHk();
@@ -279,6 +306,7 @@ function viewLogin() {
     <div class="btnrow" style="flex-direction:column"><button class="btn" type="submit" id="lgo">${reg ? 'Тіркелу' : 'Кіру'}</button>
     <button class="btn ghost" type="button" id="ltoggle">${reg ? 'Кіру экранына оралу' : 'Тіркелу'}</button></div>
   </form>
+  <p class="cap" style="text-align:center;margin-top:16px"><a href="site.html" style="color:inherit">← Қонақтарға арналған сайт</a></p>
   ${reg ? '' : '<div class="glass sql" style="margin-top:20px">Демо-аккаунттар\nadmin / admin123: иесі\nreception / reception123: ресепшн\nmaid / maid123: жинаушы\nclient / client123: клиент</div><p class="cap">Иесі барлығын басқарады, ресепшн қаржысыз жұмыс істейді, жинаушыға тек жинау тізімі, клиент нөмір іздеп брондайды.</p>'}
   </div>`;
   $('#ltoggle').onclick = () => { st.register = !reg; viewLogin(); };
@@ -296,8 +324,10 @@ function viewLogin() {
       run('INSERT INTO users (username,pass,role,full_name) VALUES (?,?,?,?)', [u, await sha(u, p), 'client', name]);
       toast('Аккаунт құрылды, енді кіріңіз'); st.register = false; return viewLogin();
     }
-    const row = q('SELECT _id, username, role, full_name FROM users WHERE username = ? AND pass = ?', [u, await sha(u, p)])[0];
+    const row = q('SELECT _id, username, role, full_name, active FROM users WHERE username = ? AND pass = ?', [u, await sha(u, p)])[0];
     if (!row) return fail('Логин немесе құпиясөз қате');
+    if (!row.active) return fail('Аккаунт бұғатталған. Әкімшіге хабарласыңыз');
+    touchLogin(row._id); lastPushed = one('SELECT IFNULL(MAX(_id),0) FROM events');
     saveSession({ id: row._id, username: row.username, role: row.role, full_name: row.full_name });
     log('HOTEL_LOGIN', 'Кірді: ' + row.username + ' (' + row.role + ')');
     go('#/'); route();
@@ -323,7 +353,7 @@ function viewMain() {
   if (!isStaff()) quick.push(['Менің брондауларым', '#/my', true]);
   const arrN = one("SELECT COUNT(*) FROM bookings WHERE status = 'booked' AND checkin = ?", [t]), depN = one("SELECT COUNT(*) FROM bookings WHERE status = 'in' AND checkout = ?", [t]);
   app.innerHTML = `
-  <div class="bar"><h1>Қонақүй<small>${esc(ROLE_NAME[me.role])}: ${esc(me.full_name)}</small></h1><span>${isAdmin() ? '<button class="icon" id="bStats" aria-label="Статистика">▥</button> ' : ''}<button class="icon" id="bVideo" aria-label="Бейне">▶</button> <button class="icon" id="bMenu" aria-label="Мәзір">⋯</button></span></div>
+  <div class="bar"><h1>Қонақүй<small>${esc(ROLE_NAME[me.role])}: ${esc(me.full_name)}</small></h1><span>${isAdmin() ? '<button class="icon" id="bStats" aria-label="Статистика">▥</button> ' : ''}${isStaff() ? bellHtml() + ' ' : ''}<button class="icon" id="bVideo" aria-label="Бейне">▶</button> <button class="icon" id="bMenu" aria-label="Мәзір">⋯</button></span></div>
   <div class="in">
   <p class="big">Бүгін ${load} %.</p>
   <div class="chips">${quick.map(c => `<button class="chip" data-go="${c[1]}">${c[0]}</button>`).join('')}</div>
@@ -357,6 +387,7 @@ function viewMain() {
   $('#bVideo').onclick = () => go('#/video');
   $('#bBottom').onclick = () => go(isStaff() ? '#/cal' : '#/avail');
   $('#bMenu').onclick = openMenu;
+  if ($('#bBell')) $('#bBell').onclick = openInbox;
   $('#bAll').onclick = () => { st.mode = 0; st.applied = { mode: 0 }; viewMain(); };
   $('#sort').onchange = e => { sortIdx = +e.target.value; viewMain(); };
   $('#bFind').onclick = find;
@@ -390,15 +421,16 @@ function openMenu() {
   const adm = isAdmin();
   const s = sheet(`<h3>Мәзір</h3><div class="menu">
     ${isStaff() ? '<button data-a="cal">Күнтізбе</button><button data-a="today">Бүгін</button><button data-a="hk">Жинау</button>' : ''}
+    ${isStaff() ? `<button data-a="inbox">Хабарламалар${unreadEvents() ? ' · ' + unreadEvents() + ' жаңа' : ''}</button>` : ''}
     ${isStaff() ? `<button data-a="fb">Пікірлер мен хабарламалар${newFeedback() ? ' · ' + newFeedback() + ' жаңа' : ''}</button>` : ''}
     <button data-a="avail">Бос нөмір іздеу</button><button data-a="3d">3D шахматка</button><button data-a="video">Бейне</button><button data-a="site">Қонақтарға арналған сайт ↗</button>
-    ${adm ? '<button data-a="cash">Касса</button><button data-a="stats">Статистика және KPI</button>' : ''}
+    ${adm ? '<button data-a="cash">Касса</button><button data-a="stats">Статистика және KPI</button><button data-a="staff">Қызметкерлер</button>' : ''}
     ${isStaff() ? '' : '<button data-a="my">Менің брондауларым</button>'}
     ${adm ? '<button data-a="data">Деректер ›</button>' : ''}
     <button data-a="out">Шығу</button></div>`);
   s.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
     const a = b.dataset.a; s.remove();
-    ({ cal: () => go('#/cal'), today: () => go('#/today'), hk: () => go('#/hk'), avail: () => go('#/avail'), '3d': () => go('#/3d'), video: () => go('#/video'), cash: () => go('#/cash'), stats: () => go('#/stats'), my: () => go('#/my'), fb: () => go('#/fb'), site: () => open('site.html', '_blank'), data: dataMenu, out: logout })[a]();
+    ({ cal: () => go('#/cal'), today: () => go('#/today'), hk: () => go('#/hk'), avail: () => go('#/avail'), '3d': () => go('#/3d'), video: () => go('#/video'), cash: () => go('#/cash'), stats: () => go('#/stats'), staff: () => go('#/staff'), my: () => go('#/my'), fb: () => go('#/fb'), inbox: openInbox, site: () => open('site.html', '_blank'), data: dataMenu, out: logout })[a]();
   });
 }
 function dataMenu() {
@@ -444,7 +476,7 @@ function deleteOld() {
 }
 async function resetDataNow() {
   ['payments', 'expenses', 'bookings', 'rooms', 'users'].forEach(t => db.run('DROP TABLE IF EXISTS ' + t));
-  createSchema(); await seed(); save(); st.mode = 0; st.applied = { mode: 0 };
+  createSchema(); await seed(); migrate(); save(); st.mode = 0; st.applied = { mode: 0 };
   const u = q('SELECT _id, username, role, full_name FROM users WHERE username = ?', [me.username])[0];
   if (u) saveSession({ id: u._id, username: u.username, role: u.role, full_name: u.full_name });
 }
@@ -601,6 +633,141 @@ function viewFeedback() {
   $('#back').onclick = () => go('#/');
   app.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => { run('UPDATE feedback SET done = 1 WHERE _id = ?', [+b.dataset.ok]); toast('Белгіленді'); viewFeedback(); });
   app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Жою керек пе?')) return; run('DELETE FROM feedback WHERE _id = ?', [+b.dataset.del]); toast('Жойылды'); viewFeedback(); });
+}
+
+/* ---- Хабарламалар: сайттағы оқиғалар (events кестесі). Әр қызметкердің оқылған шегі users.seen_event ---- */
+const EV = { booking: ['Жаңа брондау', '＋'], payment: ['Онлайн-төлем', '₸'], cancel: ['Бас тарту', '×'], order: ['Бөлмеге тапсырыс', '🍽'], review: ['Жаңа пікір', '★'], message: ['Хабарлама', '✉'], guest: ['Жаңа қонақ', '☺'] };
+const BELL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+let lastPushed = 0;
+const seenEvent = () => me ? one('SELECT seen_event FROM users WHERE _id = ?', [me.id]) : 0;
+const unreadEvents = () => isStaff() ? one('SELECT COUNT(*) FROM events WHERE _id > ?', [seenEvent()]) : 0;
+function bellHtml() { const n = unreadEvents(); document.title = (n ? `(${n}) ` : '') + 'Қонақүй'; return `<button class="icon" id="bBell" aria-label="Хабарламалар${n ? ', ' + n + ' жаңа' : ''}">${BELL}${n ? `<span class="badge">${n > 99 ? '99+' : n}</span>` : ''}</button>`; }
+function refreshBell() {
+  const n = unreadEvents(), b = $('#bBell');
+  if (!b) document.title = (n ? `(${n}) ` : '') + 'Қонақүй';
+  if (b) b.outerHTML = bellHtml(), $('#bBell').onclick = openInbox;
+}
+const evAmount = e => e.amount ? (e.kind === 'cancel' ? '−' : '') + money(e.amount) + ' тг' : '';
+const evIcon = e => `<span class="ev-ic ${e.kind}" aria-hidden="true">${(EV[e.kind] || ['', '•'])[1]}</span>`;
+function openEvent(e) { if (e.booking_id && one('SELECT COUNT(*) FROM bookings WHERE _id = ?', [e.booking_id])) go('#/b/' + e.booking_id); else if (e.kind === 'review' || e.kind === 'message') go('#/fb'); else if (e.kind === 'guest' && isAdmin()) { st.staffTab = 1; go('#/staff'); } }
+function openInbox() {
+  const seen = seenEvent(), list = q('SELECT * FROM events ORDER BY _id DESC LIMIT 60');
+  const perm = 'Notification' in window ? Notification.permission : 'none';
+  const s = sheet(`<h3>Хабарламалар</h3><p class="cap">Сайттағы брондаулар, төлемдер, бас тартулар, тапсырыстар мен пікірлер. Жаңасы: ${list.filter(e => e._id > seen).length}</p>
+    ${perm === 'default' ? '<button class="btn ghost" id="nPerm" style="width:100%;margin:6px 0 10px">Жүйелік хабарламаларды қосу</button>' : perm === 'denied' ? '<p class="cap">Жүйелік хабарламалар браузерде өшірілген.</p>' : ''}
+    <div class="glass" style="padding:4px 14px">${list.length ? list.map(e => `<button class="ev ${e._id > seen ? 'new' : ''}" data-ev="${e._id}">${evIcon(e)}<span><b>${(EV[e.kind] || [e.kind])[0]}${e.amount ? ' · ' + evAmount(e) : ''}</b><p>${esc(e.text)}</p><small>${stamp(e.at)}</small></span></button>`).join('') : '<div class="empty">Әзірге хабарлама жоқ. Сайттан брондау жасалғанда осында шығады.</div>'}</div>
+    <div class="btnrow"><button class="btn" id="nRead">Барлығы оқылды</button></div>`);
+  const markRead = () => { const mx = one('SELECT IFNULL(MAX(_id),0) FROM events'); run('UPDATE users SET seen_event = ? WHERE _id = ?', [mx, me.id]); lastPushed = Math.max(lastPushed, mx); refreshBell(); };
+  s.querySelector('#nRead').onclick = () => { markRead(); s.remove(); toast('Барлығы оқылды'); };
+  const np = s.querySelector('#nPerm'); if (np) np.onclick = () => Notification.requestPermission().then(r => { np.remove(); toast(r === 'granted' ? 'Жүйелік хабарламалар қосылды' : 'Рұқсат берілмеді'); });
+  s.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { const e = q('SELECT * FROM events WHERE _id = ?', [+b.dataset.ev])[0]; markRead(); s.remove(); if (e) openEvent(e); });
+}
+/* Басқа қойындыдан жаңа оқиға келсе: карточка, дыбыс, қоңырау, браузер хабарламасы (қойынды жасырын болса) */
+function pushEvents() {
+  if (!isStaff()) return;
+  const fresh = q('SELECT * FROM events WHERE _id > ? ORDER BY _id', [Math.max(lastPushed, seenEvent())]);
+  if (!fresh.length) return refreshBell();
+  lastPushed = fresh[fresh.length - 1]._id;
+  let box = $('#notifs'); if (!box) { box = document.createElement('div'); box.id = 'notifs'; box.className = 'notifs'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+  fresh.slice(-3).forEach(e => {
+    const c = document.createElement('button'); c.className = 'notif'; c.type = 'button';
+    c.innerHTML = `${evIcon(e)}<span><b>${(EV[e.kind] || [e.kind])[0]}${e.amount ? ' · ' + evAmount(e) : ''}</b><span>${esc(e.text)}</span></span><span class="x" aria-hidden="true">×</span>`;
+    c.onclick = ev => { c.remove(); if (!ev.target.classList.contains('x')) { run('UPDATE users SET seen_event = MAX(seen_event, ?) WHERE _id = ?', [e._id, me.id]); refreshBell(); openEvent(e); } };
+    box.prepend(c); setTimeout(() => c.remove(), 12000);
+    if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
+      try { const n = new Notification('Қонақүй: ' + (EV[e.kind] || [e.kind])[0], { body: e.text + (e.amount ? ' · ' + evAmount(e) : ''), tag: 'ev' + e._id }); n.onclick = () => { focus(); openEvent(e); n.close(); }; } catch (err) { /* */ }
+    }
+  });
+  log('HOTEL_PUSH', fresh.length + ' жаңа оқиға');
+  beep(); refreshBell();
+  const b = $('#bBell'); if (b) { b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); }
+}
+
+/* ---- Қызметкерлер (тек әкімші): қосу, рөл, құпиясөз, бұғаттау, жою ---- */
+const ROLE_HINT = { admin: 'барлығы: касса, статистика, нөмірлер, қызметкерлер', reception: 'брондау, орналастыру, төлем, пікірлер; қаржысыз', maid: 'тек жинау тізімі', client: 'тек өз брондаулары' };
+const activeAdmins = () => one("SELECT COUNT(*) FROM users WHERE role = 'admin' AND active = 1");
+const stamp = s => s ? pretty(s.slice(0, 10)) + (s.length > 10 ? ', ' + s.slice(11) : '') : '';
+function genPass() { const a = 'abcdefghjkmnpqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint8Array(8)); return [...r].map(x => a[x % a.length]).join(''); }
+function viewStaff() {
+  const tab = st.staffTab || 0;
+  const staff = q("SELECT * FROM users WHERE role <> 'client' ORDER BY active DESC, CASE role WHEN 'admin' THEN 0 WHEN 'reception' THEN 1 ELSE 2 END, full_name");
+  const guests = q("SELECT u.*, (SELECT COUNT(*) FROM bookings b WHERE b.user_id = u._id) AS n FROM users u WHERE role = 'client' ORDER BY active DESC, u._id DESC");
+  const card = u => {
+    const self = u._id === me.id;
+    const info = [u.role === 'client' ? [u.phone, u.email].filter(Boolean).join(' · ') || 'логин ' + u.username : 'логин ' + u.username,
+      u.role === 'client' ? u.n + ' брондау' : '', u.last_login ? 'соңғы кіру ' + stamp(u.last_login) : 'әлі кірмеген'].filter(Boolean).join(' · ');
+    return `<div class="glass" style="padding:16px 18px${u.active ? '' : ';opacity:.6'}">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap"><b>${esc(u.full_name)}${self ? ' <span class="pill">сіз</span>' : ''}</b>
+      <span><span class="pill ${u.role === 'admin' ? 'booked' : u.role === 'reception' ? 'in' : u.role === 'maid' ? 'dirty' : ''}">${ROLE_NAME[u.role] || u.role}</span>${u.active ? '' : ' <span class="pill cancelled">бұғатталған</span>'}</span></div>
+    <p class="cap" style="margin:6px 0 0">${esc(info)}</p>
+    <div class="btnrow" style="margin:12px 0 0"><button class="btn ghost" data-ed="${u._id}">Өзгерту</button>${self ? '' : `<button class="btn ghost" data-blk="${u._id}">${u.active ? 'Бұғаттау' : 'Ашу'}</button><button class="btn danger" data-del="${u._id}">Жою</button>`}</div></div>`;
+  };
+  app.innerHTML = `${bar(true, 'Қызметкерлер')}
+  <div class="in"><p class="big">Қызметкерлер</p>
+  <p class="cap" style="font-size:16px;color:var(--ink-2)">${staff.filter(u => u.active).length} белсенді қызметкер, ${guests.length} қонақ аккаунты</p>
+  <div class="tabs" role="tablist" style="grid-template-columns:1fr 1fr;margin-top:8px"><button role="tab" aria-selected="${tab === 0}" data-t="0">Қызметкерлер · ${staff.length}</button><button role="tab" aria-selected="${tab === 1}" data-t="1">Қонақтар · ${guests.length}</button></div>
+  ${tab === 0 ? `<button class="btn" id="sadd" style="width:100%">Жаңа қызметкер</button>
+    <div class="stack" style="margin-top:12px">${staff.map(card).join('')}</div>
+    <div class="glass sql" style="margin-top:16px">Рөлдер\n${['admin', 'reception', 'maid'].map(r => ROLE_NAME[r] + ': ' + ROLE_HINT[r]).join('\n')}</div>`
+  : `<div class="stack">${guests.length ? guests.map(card).join('') : '<div class="glass"><div class="empty">Қонақ аккаунттары әлі жоқ. Олар сайтта тіркеледі.</div></div>'}</div>`}</div>`;
+  $('#back').onclick = () => go('#/');
+  app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { st.staffTab = +b.dataset.t; viewStaff(); });
+  if ($('#sadd')) $('#sadd').onclick = () => staffDialog(null);
+  const byId = id => q('SELECT * FROM users WHERE _id = ?', [id])[0];
+  const lastAdmin = u => u.role === 'admin' && u.active && activeAdmins() <= 1;
+  app.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => staffDialog(byId(+b.dataset.ed)));
+  app.querySelectorAll('[data-blk]').forEach(b => b.onclick = () => {
+    const u = byId(+b.dataset.blk); if (!u) return;
+    if (u.active && lastAdmin(u)) return toast('Кемінде бір белсенді әкімші қалуы керек');
+    run('UPDATE users SET active = ? WHERE _id = ?', [u.active ? 0 : 1, u._id]);
+    log('HOTEL_STAFF', (u.active ? 'Бұғатталды: ' : 'Ашылды: ') + u.username); toast(u.active ? 'Бұғатталды, енді кіре алмайды' : 'Аккаунт ашылды'); viewStaff();
+  });
+  app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    const u = byId(+b.dataset.del); if (!u) return;
+    if (lastAdmin(u)) return toast('Кемінде бір белсенді әкімші қалуы керек');
+    if (!confirm(`«${u.full_name}» аккаунтын жою керек пе? Брондаулары сақталады.`)) return;
+    run('DELETE FROM users WHERE _id = ?', [u._id]); log('HOTEL_STAFF', 'Жойылды: ' + u.username); toast('Аккаунт жойылды'); viewStaff();
+  });
+}
+function staffDialog(u) {
+  const isNew = !u, self = !!u && u._id === me.id;
+  const roles = isNew || u.role !== 'client' ? ['admin', 'reception', 'maid'] : ['client', 'reception', 'maid', 'admin'];
+  const cur = isNew ? 'reception' : u.role;
+  const s = sheet(`<h3>${isNew ? 'Жаңа қызметкер' : esc(u.full_name)}</h3><p class="cap">${isNew ? 'Логин мен құпиясөзді қызметкерге беріңіз: ол сайттағы «Қызметкер» қойындысынан немесе осы жерден кіреді.' : 'Логин: ' + esc(u.username)}</p>
+    <div class="field"><label for="sn">Аты-жөні</label><input id="sn" autocomplete="off" value="${isNew ? '' : esc(u.full_name)}"></div>
+    ${isNew ? '<div class="field"><label for="su">Логин</label><input id="su" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="мысалы, aigerim"></div>' : ''}
+    <div class="field"><label for="sr">Рөлі</label><select id="sr" ${self ? 'disabled' : ''}>${roles.map(r => `<option value="${r}" ${r === cur ? 'selected' : ''}>${ROLE_NAME[r]}</option>`).join('')}</select></div>
+    <p class="cap" id="srh" style="margin-top:0"></p>
+    <div class="field"><label for="sp">${isNew ? 'Құпиясөз, кемінде 6 таңба' : 'Жаңа құпиясөз (бос болса, өзгермейді)'}</label>
+      <div style="display:flex;gap:8px"><input id="sp" autocomplete="new-password" autocapitalize="none" spellcheck="false"><button class="btn ghost" id="sgen" type="button" style="flex:none">Құру</button></div></div>
+    <p class="cap" id="serr" role="alert" style="color:var(--warn)"></p>
+    <div class="btnrow"><button class="btn ghost" id="sx">Болдырмау</button><button class="btn" id="sok">${isNew ? 'Қосу' : 'Сақтау'}</button></div>`);
+  const $s = x => s.querySelector(x), hint = () => { $s('#srh').textContent = ROLE_HINT[$s('#sr').value] + (self ? '. Өз рөліңізді өзгерте алмайсыз.' : ''); };
+  hint(); $s('#sr').onchange = hint;
+  $s('#sgen').onclick = () => { $s('#sp').value = genPass(); };
+  $s('#sx').onclick = () => s.remove();
+  $s('#sn').focus();
+  $s('#sok').onclick = async () => {
+    const name = $s('#sn').value.trim(), role = $s('#sr').value, pw = $s('#sp').value.trim(), err = m => { $s('#serr').textContent = m; };
+    if (name.length < 2) return err('Аты-жөнін жазыңыз');
+    if (isNew) {
+      const login = $s('#su').value.trim().toLowerCase();
+      if (!/^[a-z0-9._-]{3,20}$/.test(login)) return err('Логин: 3–20 латын әрпі, сан, нүкте, сызықша');
+      if (one('SELECT COUNT(*) FROM users WHERE username = ?', [login])) return err('Мұндай логин бар: ' + login);
+      if (pw.length < 6) return err('Құпиясөз кемінде 6 таңба болуы керек');
+      run('INSERT INTO users (username,pass,role,full_name,active) VALUES (?,?,?,?,1)', [login, await sha(login, pw), role, name]);
+      log('HOTEL_STAFF', 'Қосылды: ' + login + ' (' + role + ')');
+      s.remove(); st.staffTab = 0; toast(`Қосылды: ${login}`); return viewStaff();
+    }
+    if (pw && pw.length < 6) return err('Құпиясөз кемінде 6 таңба болуы керек');
+    if (u.role === 'admin' && role !== 'admin' && u.active && activeAdmins() <= 1) return err('Кемінде бір белсенді әкімші қалуы керек');
+    run('UPDATE users SET full_name = ?, role = ? WHERE _id = ?', [name, self ? u.role : role, u._id]);
+    if (pw) run('UPDATE users SET pass = ? WHERE _id = ?', [await sha(u.username, pw), u._id]);
+    log('HOTEL_STAFF', 'Өзгертілді: ' + u.username + (pw ? ', құпиясөз жаңарды' : ''));
+    s.remove(); toast(pw ? 'Сақталды, құпиясөз жаңарды' : 'Сақталды');
+    if (role !== u.role && (role === 'client') !== (u.role === 'client')) st.staffTab = role === 'client' ? 1 : 0;
+    route();
+  };
 }
 
 function viewMy() {
@@ -872,11 +1039,12 @@ addEventListener('hashchange', route);
 (async function init() {
   try {
     await openDb();
-    loadSession();
-    if (me && !one('SELECT COUNT(*) FROM users WHERE _id = ? AND username = ?', [me.id, me.username])) { me = null; }
-    route();
+    loadSession(); syncMe();
+    if (me) { lastPushed = one('SELECT IFNULL(MAX(_id),0) FROM events'); const n = unreadEvents(); if (n) setTimeout(() => toast(`${n} жаңа хабарлама · қоңырауды басыңыз`), 600); }
+    route(); if (me) refreshBell();
     /* Сайттан брондау немесе пікір келсе, ашық бет жаңарады (ашық терезе жабылмайды) */
     window.onDbSync = () => {
+      syncMe(); if (me) pushEvents();
       if (!me || document.querySelector('.scrim')) return;
       const y = scrollY; route(); scrollTo(0, y); toast('Деректер жаңартылды');
     };

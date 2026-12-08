@@ -83,6 +83,10 @@ async function seed() {
   for (const [u, p, role, name] of [['admin', 'admin123', 'admin', 'Әкімші'], ['reception', 'reception123', 'reception', 'Ресепшн Айгүл'], ['maid', 'maid123', 'maid', 'Жинаушы Гүлнар'], ['client', 'client123', 'client', 'Қонақ Клиентов']])
     db.run('INSERT INTO users (username,pass,role,full_name) VALUES (?,?,?,?)', [u, await sha(u, p), role, name]);
 }
+/* Сәтті кірген соң: соңғы кіру уақытын жазу */
+const nowStamp = () => today() + ' ' + new Date().toTimeString().slice(0, 5);
+function addEvent(kind, bookingId, text, amount = 0) { run('INSERT INTO events (kind,booking_id,text,amount,at) VALUES (?,?,?,?,?)', [kind, bookingId || 0, text, amount || 0, nowStamp()]); }
+function touchLogin(id) { run('UPDATE users SET last_login = ? WHERE _id = ?', [nowStamp(), id]); }
 const toB64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
 const fromB64 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
 function save() { try { localStorage.setItem(KEY, toB64(db.export())); } catch (e) { /* жад толса, сессия ішінде жұмыс істей береді */ } }
@@ -148,6 +152,19 @@ function migrate() {
   db.run(`CREATE TABLE IF NOT EXISTS feedback (_id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL DEFAULT 'message',
     name TEXT NOT NULL, contact TEXT NOT NULL DEFAULT '', rating INTEGER NOT NULL DEFAULT 0, text TEXT NOT NULL,
     date TEXT NOT NULL, booking_id INTEGER NOT NULL DEFAULT 0, done INTEGER NOT NULL DEFAULT 0)`);
+  /* Сайттағы қонақ аккаунттары: телефон немесе e-mail арқылы кіру */
+  const ucols = q('PRAGMA table_info(users)').map(c => c.name);
+  if (!ucols.includes('phone')) db.run("ALTER TABLE users ADD COLUMN phone TEXT NOT NULL DEFAULT ''");
+  if (!ucols.includes('email')) db.run("ALTER TABLE users ADD COLUMN email TEXT NOT NULL DEFAULT ''");
+  /* Қызметкерлерді басқару: бұғаттау және соңғы кіру уақыты */
+  if (!ucols.includes('active')) db.run('ALTER TABLE users ADD COLUMN active INTEGER NOT NULL DEFAULT 1');
+  /* Шот-түбіртек үшін брондау құрамы (JSON): тұру, қызметтер, жеңілдік, бөлмеге тапсырыс */
+  if (!q('PRAGMA table_info(bookings)').some(c => c.name === 'items')) db.run("ALTER TABLE bookings ADD COLUMN items TEXT NOT NULL DEFAULT ''");
+  if (!ucols.includes('last_login')) db.run("ALTER TABLE users ADD COLUMN last_login TEXT NOT NULL DEFAULT ''");
+  /* Қызметкерлерге хабарламалар: сайттағы әр оқиға (брондау, төлем, бас тарту, тапсырыс, пікір) осында жазылады */
+  db.run(`CREATE TABLE IF NOT EXISTS events (_id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, booking_id INTEGER NOT NULL DEFAULT 0,
+    text TEXT NOT NULL, amount INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL)`);
+  if (!ucols.includes('seen_event')) db.run('ALTER TABLE users ADD COLUMN seen_event INTEGER NOT NULL DEFAULT 0');
   if (one('SELECT COUNT(*) FROM feedback')) return;
   /* Демо-пікірлер: оқу жобасындағы үлгі деректер, бетті бос қалдырмау үшін */
   const t = today();
