@@ -1528,6 +1528,7 @@ function submitBooking(p) {
   } catch (e) { console.error(e); B.busy = false; btn.disabled = false; fail(String(e.message || e)); }
 }
 function downloadIcs(r) {
+  if (window.AndroidApp && AndroidApp.addToCalendar) { AndroidApp.addToCalendar('Қонақүй ' + code(r.id), r.ci, r.co, 'Астана, Нұржол бульвары'); return; } // Android қосымшасында: телефон күнтізбесі
   const d = s => s.replace(/-/g, '');
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Qonaquy//Site//KK', 'BEGIN:VEVENT', `UID:${code(r.id)}@konakuy.kz`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
     `DTSTART;VALUE=DATE:${d(r.ci)}`, `DTEND;VALUE=DATE:${d(r.co)}`, `SUMMARY:Қонақүй ${code(r.id)}`, 'LOCATION:Астана\\, Нұржол бульвары', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');

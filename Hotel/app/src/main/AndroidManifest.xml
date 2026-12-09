@@ -31,10 +31,25 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Hotel">
 
-        <!-- Кіру экраны: қосымшаның бастапқы нүктесі -->
+        <!-- Қонақтарға арналған сайт және веб-панель (WebView): басты белгіше -->
+        <activity
+            android:name=".SiteActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Java-дағы Pro қосымшасы: кіру экраны, екінші белгіше -->
         <activity
             android:name=".LoginActivity"
             android:exported="true"
+            android:label="@string/app_pro"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize"
             tools:ignore="DiscouragedApi,LockedOrientationActivity">

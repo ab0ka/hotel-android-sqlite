@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.hotel"
         minSdk = 24
         targetSdk = 37
-        versionCode = 4
-        versionName = "4.0 Pro"
+        versionCode = 5
+        versionName = "5.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -40,4 +40,33 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+}
+
+/* Сайт пен веб-панель (../web) APK ішіне assets/web ретінде көшіріледі: бір ғана нұсқа, қолмен көшіру қажет емес */
+abstract class WebAssetsTask : DefaultTask() {
+    @get:InputDirectory
+    abstract val webDir: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val out = outputDir.get().asFile.resolve("web")
+        out.deleteRecursively()
+        out.mkdirs()
+        val keep = setOf("html", "js", "webp", "jpg", "mp4")
+        webDir.get().asFile.listFiles()!!.filter { it.isFile && it.extension in keep }
+            .forEach { it.copyTo(out.resolve(it.name), overwrite = true) }
+    }
+}
+
+val webAssets = tasks.register<WebAssetsTask>("webAssets") {
+    webDir.set(rootProject.layout.projectDirectory.dir("../web"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(webAssets, WebAssetsTask::outputDir)
+    }
 }

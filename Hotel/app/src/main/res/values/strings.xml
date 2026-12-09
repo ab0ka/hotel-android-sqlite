@@ -1,4 +1,10 @@
 <resources>
     <string name="app_name">Қонақүй</string>
     <string name="widget_desc">Бүгінгі толымдылық, келетіндер мен кететіндер</string>
+    <string name="app_pro">Қонақүй Pro</string>
+    <string name="site_offline_t">Интернет қажет</string>
+    <string name="site_offline_m">Сайт фотосуреттер мен SQLite кітапханасын интернеттен жүктейді. Байланысты тексеріп, қайталаңыз.</string>
+    <string name="site_retry">Қайталау</string>
+    <string name="site_pro">Pro қосымшасы</string>
+    <string name="site_no_calendar">Күнтізбе қосымшасы табылмады</string>
 </resources>

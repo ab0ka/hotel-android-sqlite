@@ -10,7 +10,7 @@
 [![Language](https://img.shields.io/badge/language-Java-007396?style=flat-square&logo=openjdk&logoColor=white)](https://docs.oracle.com/javase/)
 [![Database](https://img.shields.io/badge/database-SQLite%20v4-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org)
 [![minSdk](https://img.shields.io/badge/minSdk-24-blue?style=flat-square)](https://developer.android.com)
-[![Version](https://img.shields.io/badge/version-4.0%20Pro-C9A96E?style=flat-square)](Қонақүй.apk)
+[![Version](https://img.shields.io/badge/version-5.0-C9A96E?style=flat-square)](Қонақүй.apk)
 
 Групповая работа · ЕНУ им. Л.Н. Гумилёва · группа **ЖИТ-31**
 Дисциплина «Мобильді құрылғыларды программалау»
@@ -94,6 +94,15 @@
 | 💬 | **Обратная связь** | форма, звонок, WhatsApp; сообщения и отзывы попадают в админку: меню → «Пікірлер мен хабарламалар», отзыв появляется на сайте после «Жариялау» |
 
 Запуск: `python -m http.server 8765 --directory web`, затем открыть `http://localhost:8765/site.html` (админка: `index.html`). Фото взяты с Unsplash (бесплатная лицензия).
+
+**В Android-приложении (с версии 5.0).** После установки APK на телефоне два значка:
+
+| Значок | Что открывает |
+|---|---|
+| **Қонақүй** | новый сайт для гостей (`SiteActivity`, WebView). При входе сотрудника открывается золотая админка `index.html` |
+| **Қонақүй Pro** | нативное Java-приложение: шахматка, 3D, видео, виджет, PDF-счёт и остальные экраны по силабусу |
+
+Файлы `web/` при сборке копируются в APK (`assets/web`, Gradle-задача `webAssets`), отдельной копии в проекте нет. WebView открывает их по адресу `https://appassets.androidplatform.net/web/`, поэтому работают `localStorage`, SHA-256 и SQLite WASM. «Печать» счёта-квитанции идёт в системную печать Android (PDF), «В календарь» открывает календарь телефона, телефон, WhatsApp и карта открываются в своих приложениях, кнопка «Назад» сначала закрывает открытое окно. У сайта и нативного приложения базы раздельные: у сайта своя, внутри WebView. Для фото, шрифтов и библиотеки sql.js нужен интернет.
 
 ---
 
@@ -262,7 +271,7 @@ APK: `Hotel/app/build/outputs/apk/debug/`. Готовая сборка — [`Қ�
 | Язык | Java 11 |
 | Зависимости | AppCompat, Material 3, ConstraintLayout, ZXing core (QR) |
 | Google-карта | встраиваемая карта в `WebView`, API-ключ не нужен; маршрут и места рядом открываются в Google Maps |
-| Сеть | нужна только для карты; всё остальное офлайн |
+| Сеть | нативное приложение: только для карты; сайт внутри приложения: для фото, шрифтов и sql.js |
 
 ---
 
@@ -289,7 +298,7 @@ APK: `Hotel/app/build/outputs/apk/debug/`. Готовая сборка — [`Қ�
 |---|---|
 | [`Hotel/`](Hotel) | исходный код Android-проекта |
 | [`скрины/`](скрины) | скриншоты: `pro_*` — версия 4.0 Pro, `new_*` и `01–25` — прежние версии; `pro_invoice_sample.pdf` — пример счёта |
-| [`Қонақүй.apk`](Қонақүй.apk) | собранный APK 4.0 Pro (debug) |
+| [`Қонақүй.apk`](Қонақүй.apk) | собранный APK 5.0 (debug): сайт и Pro-приложение |
 | [`Топтық_жұмыс_Қонақүй_ЖИТ-31.docx`](Топтық_жұмыс_Қонақүй_ЖИТ-31.docx) | отчёт: листинги, разбор кода, тесты, 32 контрольных вопроса |
 | [`Қонақүй_презентация.html`](Қонақүй_презентация.html) | презентация для защиты: один HTML-файл с анимациями, листается стрелками и пробелом |
 
