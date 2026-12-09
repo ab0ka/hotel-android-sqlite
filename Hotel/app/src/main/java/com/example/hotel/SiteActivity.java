@@ -5,11 +5,13 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
 import android.os.Bundle;
 import android.print.PrintAttributes;
 import android.print.PrintManager;
 import android.provider.CalendarContract;
+import android.util.Base64;
 import android.util.Log;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
@@ -29,6 +31,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.ParseException;
@@ -44,6 +48,8 @@ import java.util.TimeZone;
  * Файлдар APK-дағы assets/web ішінде, WebView оларды https://appassets.androidplatform.net/web/
  * мекенжайы арқылы ашады: localStorage, SHA-256 (crypto.subtle) және SQLite WASM жұмыс істейді.
  * Сайттың басып шығару және күнтізбеге қосу батырмалары Android-тың өз құралдарына беріледі.
+ * Сайт базасы әр өзгерісте databases/site.db файлына жазылады: Android Studio-ның Database Inspector
+ * құралы оны hotel.db (Pro қосымшасы) жанынан көрсетеді.
  */
 public class SiteActivity extends AppCompatActivity {
 
@@ -69,6 +75,9 @@ public class SiteActivity extends AppCompatActivity {
             + "if((o&&!o.hidden)||(l&&!l.hidden)||(d&&!d.hidden)||p){dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return 1}return 0})()";
 
     private WebView web;
+    private DbHelper pro;                 // hotel.db: Pro қосымшасының базасы
+    private SQLiteDatabase siteDb;        // site.db: сайт базасының көшірмесі
+    private final Object dbLock = new Object();
 
     /** Сайттан шақырылатын әдістер: window.AndroidApp */
     public class Bridge {
@@ -105,6 +114,41 @@ public class SiteActivity extends AppCompatActivity {
                 }
             });
         }
+
+        /** core.js save(): sql.js базасы (base64) → databases/site.db */
+        @JavascriptInterface
+        public void saveDb(String b64) {
+            writeSiteDb(b64);
+        }
+    }
+
+    /** Файлды алдымен уақытша жазып, содан кейін ауыстырады; ашық байланыс жабылып, қайта ашылады */
+    private void writeSiteDb(String b64) {
+        byte[] bytes;
+        try {
+            bytes = Base64.decode(b64, Base64.DEFAULT);
+        } catch (IllegalArgumentException e) {
+            Log.w(TAG, "site.db: base64 қате", e);
+            return;
+        }
+        File f = getDatabasePath("site.db");
+        File dir = f.getParentFile();
+        if (dir != null && !dir.exists() && !dir.mkdirs()) Log.w(TAG, "databases бумасы жасалмады");
+        File tmp = new File(dir, "site.db.tmp");
+        synchronized (dbLock) {
+            try (FileOutputStream out = new FileOutputStream(tmp)) {
+                out.write(bytes);
+                out.getFD().sync();
+            } catch (IOException e) {
+                Log.w(TAG, "site.db жазылмады", e);
+                return;
+            }
+            if (siteDb != null) { siteDb.close(); siteDb = null; }
+            if (!tmp.renameTo(f)) { Log.w(TAG, "site.db ауыстырылмады"); return; }
+            if (isDestroyed()) return;
+            siteDb = SQLiteDatabase.openDatabase(f.getPath(), null, SQLiteDatabase.OPEN_READONLY);
+        }
+        Log.d(TAG, "site.db жаңартылды: " + bytes.length + " байт");
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -119,6 +163,10 @@ public class SiteActivity extends AppCompatActivity {
         web.setBackgroundColor(0xFF12100D);
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
+
+        // Pro базасын да ашық ұстау: Database Inspector екі базаны да көрсетеді
+        pro = new DbHelper(this);
+        pro.getReadableDatabase();
 
         // Экран жиегіне дейін: жүйелік жолақтар мен пернетақтаға орын қалдыру
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
@@ -164,6 +212,10 @@ public class SiteActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         web.destroy();
+        synchronized (dbLock) {
+            if (siteDb != null) { siteDb.close(); siteDb = null; }
+        }
+        pro.close();
         super.onDestroy();
     }
 

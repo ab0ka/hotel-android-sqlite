@@ -89,7 +89,12 @@ function addEvent(kind, bookingId, text, amount = 0) { run('INSERT INTO events (
 function touchLogin(id) { run('UPDATE users SET last_login = ? WHERE _id = ?', [nowStamp(), id]); }
 const toB64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
 const fromB64 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
-function save() { try { localStorage.setItem(KEY, toB64(db.export())); } catch (e) { /* жад толса, сессия ішінде жұмыс істей береді */ } }
+function save() {
+  const b64 = toB64(db.export());
+  try { localStorage.setItem(KEY, b64); } catch (e) { /* жад толса, сессия ішінде жұмыс істей береді */ }
+  /* Android қосымшасында: база databases/site.db файлына да жазылады (Database Inspector көреді) */
+  if (window.AndroidApp && AndroidApp.saveDb) { try { AndroidApp.saveDb(b64); } catch (e) { console.warn('site.db жазылмады', e); } }
+}
 function q(sql, params = []) { const st = db.prepare(sql); st.bind(params); const out = []; while (st.step()) out.push(st.getAsObject()); st.free(); return out; }
 const one = (sql, p) => { const r = q(sql, p)[0]; return r ? Object.values(r)[0] : 0; };
 function run(sql, p = []) { db.run(sql, p); save(); }
