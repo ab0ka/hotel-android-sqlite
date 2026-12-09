@@ -393,7 +393,7 @@ textarea.inp { min-height: 120px; resize: vertical; }
 .steps li.on { color: var(--ink); border-color: var(--gold); }
 .steps li.done { color: var(--gold); border-color: var(--gold); }
 .bk-grid { display: grid; gap: 28px; }
-@media (min-width: 960px) { .bk-grid { grid-template-columns: 1fr 340px; align-items: start; } .sum { position: sticky; top: 88px; } }
+@media (min-width: 960px) { .bk-grid { grid-template-columns: 1fr 340px; align-items: start; } .bk-grid > .sum { position: sticky; top: 88px; } }
 .opt { display: grid; grid-template-columns: 1fr; background: var(--surface); box-shadow: var(--shadow); margin-bottom: 16px; }
 @media (min-width: 640px) { .opt { grid-template-columns: 230px 1fr; } }
 .opt .ph { aspect-ratio: 16/10; background: var(--surface-2); }
