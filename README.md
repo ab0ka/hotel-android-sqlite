@@ -4,7 +4,7 @@
 
 **Офлайн-PMS для мини-отелей и гостевых домов: шахматка, брони, касса, персонал, PDF-счета, Google-карта**
 
-**[Сайт отеля](https://ab0ka.github.io/hotel-android-sqlite/web/site.html)** · [Админка](https://ab0ka.github.io/hotel-android-sqlite/web/index.html) · [APK](Қонақүй.apk) · [Пример PDF-счёта](скрины/pro_invoice_sample.pdf) · [Презентация](https://hotel-deck.vercel.app) · [Word-отчёт](Топтық_жұмыс_Қонақүй_ЖИТ-31_жаңартылған.docx) · [Отчёт по сайту](Топтық_жұмыс_Қонақүй_ЖИТ-31_сайт.docx) · [Видео](Қонақүй_видео.mp4)
+**[Сайт отеля](https://ab0ka.github.io/hotel-android-sqlite/web/site.html)** · [Админка](https://ab0ka.github.io/hotel-android-sqlite/web/index.html) · [APK](Қонақүй.apk) · [Пример PDF-счёта](скрины/pro_invoice_sample.pdf) · [Презентация](https://hotel-deck.vercel.app) · [Word-отчёт](Топтық_жұмыс_Қонақүй_ЖИТ-31_жаңартылған.docx) · [Отчёт по сайту](Топтық_жұмыс_Қонақүй_ЖИТ-31_сайт.docx) · [Код сайта (отчёт)](Топтық_жұмыс_Қонақүй_ЖИТ-31_сайт_код.docx) · [Видео](Қонақүй_видео.mp4)
 
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
 [![Language](https://img.shields.io/badge/language-Java-007396?style=flat-square&logo=openjdk&logoColor=white)](https://docs.oracle.com/javase/)
