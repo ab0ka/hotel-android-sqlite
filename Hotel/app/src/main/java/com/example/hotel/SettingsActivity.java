@@ -241,7 +241,7 @@ public class SettingsActivity extends AppCompatActivity {
             }
             if ((e.getKey().equals(Prefs.HOTEL_LAT) || e.getKey().equals(Prefs.HOTEL_LNG))
                     && !v.matches("-?\\d{1,3}\\.\\d{3,8}")) {
-                e.getValue().setError("Мысалы: 51.128207");
+                e.getValue().setError("Мысалы: 51.129995");
                 return;
             }
             if ((e.getKey().equals(Prefs.CHECKIN_TIME) || e.getKey().equals(Prefs.CHECKOUT_TIME))

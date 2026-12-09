@@ -1,7 +1,9 @@
 /* ====== Қонақүй: ортақ дерекқор қабаты (SQLite, sql.js) ======
    index.html (қызметкерлер) мен site.html (қонақтарға арналған сайт) бір базаны пайдаланады:
    екеуі де localStorage-тағы бір кілтті оқиды және жазады. Бір беттегі өзгеріс
-   екінші ашық бетке 'storage' оқиғасы арқылы бірден жетеді. */
+   екінші ашық бетке 'storage' оқиғасы арқылы бірден жетеді.
+   CLOUD бапталса, база бұлтта да сақталады (Supabase): GitHub Pages-тегі сайт, әкімші беті және
+   Android қосымшасы бір ортақ базамен жұмыс істейді. */
 'use strict';
 const KEY = 'hotel.db.v3';
 const CATEGORIES = ['Стандарт', 'Жартылай люкс', 'Люкс', 'Отбасылық', 'Бизнес'];
@@ -89,11 +91,94 @@ function addEvent(kind, bookingId, text, amount = 0) { run('INSERT INTO events (
 function touchLogin(id) { run('UPDATE users SET last_login = ? WHERE _id = ?', [nowStamp(), id]); }
 const toB64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
 const fromB64 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
-function save() {
+function saveLocal() {
   const b64 = toB64(db.export());
-  try { localStorage.setItem(KEY, b64); } catch (e) { /* жад толса, сессия ішінде жұмыс істей береді */ }
+  try { localStorage.setItem(KEY, b64); localStorage.setItem(SYNC_KEY, JSON.stringify({ ver: SYNC.ver, pending: SYNC.pending, dirty: SYNC.dirty })); }
+  catch (e) { /* жад толса, сессия ішінде жұмыс істей береді */ }
   /* Android қосымшасында: база databases/site.db файлына да жазылады (Database Inspector көреді) */
   if (window.AndroidApp && AndroidApp.saveDb) { try { AndroidApp.saveDb(b64); } catch (e) { console.warn('site.db жазылмады', e); } }
+}
+function save() { saveLocal(); if (CLOUD && (SYNC.pending.length || SYNC.dirty)) schedulePush(); }
+
+/* ====== Бұлттағы ортақ база (Supabase, PostgREST) ======
+   Кесте hotel_db: бір жол (id = 1), онда бүкіл SQLite базасы (base64) және нұсқа нөмірі.
+   Әр жазу (INSERT, UPDATE, DELETE...) SYNC.pending тізіміне түседі. Жіберу «нұсқа өзгермесе ғана жаз»
+   шартымен жасалады. Басқа біреу ертерек жазса, жаңа нұсқа жүктеліп, өз әрекеттеріміз үстінен
+   қайта орындалады: ешкімнің брондауы жоғалмайды. */
+const SYNC_KEY = KEY + '.sync';
+/* Supabase: Project URL және publishable кілті. Кілт ашық (сайтқа арналған): ол тек hotel_db кестесін оқып,
+   жаңарта алады; өшіру мен нұсқалар тарихы жабық (web/supabase.sql). */
+const CLOUD_CFG = { url: 'https://ddlyaqdcmvblwiawmrtn.supabase.co', key: 'sb_publishable_EX6YWXItSLB21mnFqhuspw_ZGxCDF84' };
+const CLOUD = (() => {
+  let c = CLOUD_CFG;
+  try { const o = JSON.parse(localStorage.getItem('hotel.cloud') || 'null'); if (o && o.url) c = o; } catch (e) { /* баптау жоқ */ }
+  return c.url && c.key ? { url: c.url.replace(/\/+$/, ''), key: c.key } : null;
+})();
+const SYNC = { ver: 0, pending: [], dirty: false, rec: false, chain: Promise.resolve(), timer: 0, state: CLOUD ? 'wait' : 'off', at: '' };
+const WRITE_SQL = /^\s*(INSERT|UPDATE|DELETE|REPLACE|CREATE|ALTER|DROP)\b/i;
+const WHO = (window.AndroidApp ? 'android:' : 'web:') + (location.pathname.split('/').pop() || 'index.html');
+/* Базадағы әр жазу әрекетін есте сақтау (тек пайдаланушы әрекеттері: ашу мен көшіру кезінде өшірулі) */
+function track(d) {
+  const orig = d.run.bind(d);
+  d.run = (sql, p) => { const r = orig(sql, p); if (SYNC.rec && WRITE_SQL.test(sql)) SYNC.pending.push([sql, p === undefined ? [] : p]); return r; };
+  return d;
+}
+function api(path, opt = {}) {
+  const h = { apikey: CLOUD.key, 'Content-Type': 'application/json', ...(opt.headers || {}) };
+  if (CLOUD.key.startsWith('eyJ')) h.Authorization = 'Bearer ' + CLOUD.key;   /* ескі anon JWT кілті */
+  return fetch(CLOUD.url + '/rest/v1/' + path, { ...opt, headers: h, cache: 'no-store' }).then(async r => {
+    if (!r.ok && r.status !== 409) throw new Error('Бұлт: ' + r.status + ' ' + (await r.text()).slice(0, 200));
+    return r;
+  });
+}
+const remoteVer = () => api('hotel_db?id=eq.1&select=version').then(r => r.json()).then(a => a.length ? +a[0].version : 0);
+const remoteRow = () => api('hotel_db?id=eq.1&select=version,data').then(r => r.json()).then(a => a[0] || null);
+/* Бұлттағы нұсқаны алу: өз әлі жіберілмеген әрекеттеріміз үстінен қайта орындалады */
+function adopt(row) {
+  const next = track(new SQL.Database(fromB64(row.data)));
+  const old = db; db = next; if (old) old.close();
+  SYNC.rec = false;
+  if (SYNC.ver === 0) SYNC.dirty = false;   /* әлі бұлтпен байланыспаған жергілікті база: ортақ база басым */
+  const schema = () => one("SELECT IFNULL(group_concat(sql, ';'), '') FROM sqlite_master");
+  const before = schema(); migrate();
+  if (schema() !== before || one('SELECT total_changes()')) SYNC.dirty = true;
+  const keep = [];
+  for (const [sql, p] of SYNC.pending) { try { db.run(sql, p); keep.push([sql, p]); } catch (e) { console.warn('[CLOUD] Әрекет қайталанбады:', sql, e.message); } }
+  SYNC.pending = keep; SYNC.ver = +row.version; SYNC.rec = true;
+  db.run('PRAGMA foreign_keys = ON');
+  saveLocal();
+  if (typeof window.onDbSync === 'function') window.onDbSync();
+}
+function queue(task) { SYNC.chain = SYNC.chain.then(task).catch(e => { SYNC.state = 'error'; console.warn('[CLOUD]', e.message || e); }); return SYNC.chain; }
+function schedulePush() { clearTimeout(SYNC.timer); SYNC.timer = setTimeout(() => queue(push), 250); }
+async function pull() {
+  const v = await remoteVer();
+  if (v > SYNC.ver) { const row = await remoteRow(); if (row) { adopt(row); console.log('[CLOUD] Жаңа нұсқа алынды: v' + row.version); } }
+  if (SYNC.pending.length || SYNC.dirty) await push();
+  SYNC.state = 'ok'; SYNC.at = nowStamp();
+}
+async function push() {
+  for (let attempt = 0; attempt < 6 && (SYNC.pending.length || SYNC.dirty); attempt++) {
+    const n = SYNC.pending.length, data = toB64(db.export()), body = { version: SYNC.ver + 1, data, updated_by: WHO, updated_at: new Date().toISOString() };
+    const r = SYNC.ver === 0
+      ? await api('hotel_db', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ id: 1, ...body }) })
+      : await api('hotel_db?id=eq.' + 1 + '&version=eq.' + SYNC.ver, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(body) });
+    const rows = r.status === 409 ? [] : await r.json();
+    if (rows.length) {
+      SYNC.ver = body.version; SYNC.pending.splice(0, n); SYNC.dirty = false; SYNC.state = 'ok'; SYNC.at = nowStamp();
+      saveLocal(); console.log('[CLOUD] Жіберілді: v' + SYNC.ver + ', ' + n + ' әрекет'); return;
+    }
+    /* Біреу бізден бұрын жазды: жаңа нұсқаны алып, әрекеттерді қайталап, қайта жібереміз */
+    const row = await remoteRow();
+    if (row) adopt(row); else SYNC.ver = 0;
+  }
+}
+function startCloud() {
+  if (!CLOUD) return;
+  SYNC.rec = true;
+  const tick = () => queue(pull);
+  tick(); setInterval(() => { if (!document.hidden) tick(); }, 4000);
+  addEventListener('online', tick); document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 }
 function q(sql, params = []) { const st = db.prepare(sql); st.bind(params); const out = []; while (st.step()) out.push(st.getAsObject()); st.free(); return out; }
 const one = (sql, p) => { const r = q(sql, p)[0]; return r ? Object.values(r)[0] : 0; };
@@ -185,17 +270,31 @@ function migrate() {
 /* ---- Базаны ашу: бар болса localStorage-тан, болмаса жаңасын жасап демо-мәлімет толтырады ---- */
 async function openDb() {
   SQL = await initSqlJs({ locateFile: f => 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/' + f });
-  let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) { /* жеке режим */ }
-  if (saved) { try { db = new SQL.Database(fromB64(saved)); one('SELECT COUNT(*) FROM payments'); } catch (e) { db = null; } }
-  if (!db) { db = new SQL.Database(); createSchema(); await seed(); }
-  migrate(); save();
+  let saved = null; try { saved = localStorage.getItem(KEY); Object.assign(SYNC, JSON.parse(localStorage.getItem(SYNC_KEY) || '{}')); } catch (e) { /* жеке режим */ }
+  SYNC.rec = false;
+  if (saved) { try { db = track(new SQL.Database(fromB64(saved))); one('SELECT COUNT(*) FROM payments'); } catch (e) { db = null; } }
+  /* Бірінші рет ашылса: алдымен бұлттағы ортақ базаны алуға тырысамыз */
+  if (!db && CLOUD) {
+    try {
+      const row = await Promise.race([remoteRow(), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 6000))]);
+      if (row) { db = track(new SQL.Database(fromB64(row.data))); SYNC.ver = +row.version; SYNC.pending = []; }
+    } catch (e) { console.warn('[CLOUD] Бұлт қолжетімсіз, база жергілікті жасалады', e.message); }
+  }
+  if (!db) { db = track(new SQL.Database()); createSchema(); await seed(); SYNC.ver = 0; SYNC.pending = []; SYNC.dirty = true; }
+  if (CLOUD && SYNC.ver === 0) SYNC.dirty = true;   /* бұлт бос болса, осы база бірінші нұсқа болады */
+  const schema = () => one("SELECT IFNULL(group_concat(sql, ';'), '') FROM sqlite_master"), before = schema(), ch = one('SELECT total_changes()');
+  migrate();
+  if (schema() !== before || one('SELECT total_changes()') !== ch) SYNC.dirty = true;
+  saveLocal();
   db.run('PRAGMA foreign_keys = ON');
+  startCloud(); if (!CLOUD) SYNC.rec = true;
   /* Басқа қойындыдағы өзгеріс (мысалы, сайттан жаңа брондау) осы бетке бірден келеді */
   addEventListener('storage', e => {
-    if (e.key !== KEY || !e.newValue) return;
+    if (e.key !== KEY || !e.newValue || SYNC.pending.length) return;   /* өз жіберілмеген әрекеттеріміз болса, бұлт арқылы біріктіріледі */
     try {
-      const next = new SQL.Database(fromB64(e.newValue)); next.run('PRAGMA foreign_keys = ON');
+      const next = track(new SQL.Database(fromB64(e.newValue))); next.run('PRAGMA foreign_keys = ON');
       const old = db; db = next; old.close();
+      try { const m = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}'); if (m.ver > SYNC.ver) SYNC.ver = m.ver; } catch (err) { /* */ }
       if (typeof window.onDbSync === 'function') window.onDbSync();
     } catch (err) { console.warn('Синхрондау сәтсіз', err); }
   });

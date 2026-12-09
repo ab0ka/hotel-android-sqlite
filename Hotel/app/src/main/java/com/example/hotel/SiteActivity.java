@@ -76,7 +76,7 @@ public class SiteActivity extends AppCompatActivity {
 
     private WebView web;
     private DbHelper pro;                 // hotel.db: Pro қосымшасының базасы
-    private SQLiteDatabase siteDb;        // site.db: сайт базасының көшірмесі
+    private SQLiteDatabase siteDb;        // site.db: сайт базасының көшірмесі (қосымша арқылы жазылады)
     private final Object dbLock = new Object();
 
     /** Сайттан шақырылатын әдістер: window.AndroidApp */
@@ -122,7 +122,11 @@ public class SiteActivity extends AppCompatActivity {
         }
     }
 
-    /** Файлды алдымен уақытша жазып, содан кейін ауыстырады; ашық байланыс жабылып, қайта ашылады */
+    /**
+     * Сайттан келген базаны (sql.js экспорты) уақытша файлға жазып, ATTACH арқылы site.db ішіне
+     * бір транзакциямен көшіреді. Жазу қосымшаның ашық байланысы арқылы өтеді, сондықтан
+     * Database Inspector-дағы Live updates жаңа брондауларды өзі көрсетеді.
+     */
     private void writeSiteDb(String b64) {
         byte[] bytes;
         try {
@@ -134,21 +138,79 @@ public class SiteActivity extends AppCompatActivity {
         File f = getDatabasePath("site.db");
         File dir = f.getParentFile();
         if (dir != null && !dir.exists() && !dir.mkdirs()) Log.w(TAG, "databases бумасы жасалмады");
-        File tmp = new File(dir, "site.db.tmp");
+        File in = new File(getCacheDir(), "site_in.db");
         synchronized (dbLock) {
-            try (FileOutputStream out = new FileOutputStream(tmp)) {
+            if (isDestroyed()) return;
+            try (FileOutputStream out = new FileOutputStream(in)) {
                 out.write(bytes);
-                out.getFD().sync();
             } catch (IOException e) {
                 Log.w(TAG, "site.db жазылмады", e);
                 return;
             }
-            if (siteDb != null) { siteDb.close(); siteDb = null; }
-            if (!tmp.renameTo(f)) { Log.w(TAG, "site.db ауыстырылмады"); return; }
-            if (isDestroyed()) return;
-            siteDb = SQLiteDatabase.openDatabase(f.getPath(), null, SQLiteDatabase.OPEN_READONLY);
+            try {
+                if (siteDb == null) {
+                    siteDb = SQLiteDatabase.openOrCreateDatabase(f, null);
+                    siteDb.disableWriteAheadLogging();
+                }
+                syncFrom(in);
+                Log.d(TAG, "site.db жаңартылды: " + bytes.length + " байт");
+            } catch (RuntimeException e) {
+                Log.w(TAG, "site.db жаңартылмады", e);
+            } finally {
+                if (!in.delete()) Log.w(TAG, "site_in.db өшірілмеді");
+            }
         }
-        Log.d(TAG, "site.db жаңартылды: " + bytes.length + " байт");
+    }
+
+    /** src базасындағы кестелерді site.db ішіне көшіру; құрылымы өзгерген кесте қайта жасалады */
+    private void syncFrom(File src) {
+        SQLiteDatabase d = siteDb;
+        d.execSQL("ATTACH DATABASE ? AS src", new Object[]{src.getPath()});
+        try {
+            Map<String, String> want = schema(d, "src", "table"), have = schema(d, "main", "table");
+            d.beginTransaction();
+            try {
+                for (String t : have.keySet())
+                    if (!want.containsKey(t)) d.execSQL("DROP TABLE main.\"" + t + "\"");
+                for (Map.Entry<String, String> e : want.entrySet()) {
+                    String t = e.getKey(), q = "\"" + t + "\"";
+                    if (!e.getValue().equals(have.get(t))) {
+                        if (have.containsKey(t)) d.execSQL("DROP TABLE main." + q);
+                        d.execSQL(e.getValue());
+                    }
+                    d.execSQL("DELETE FROM main." + q);
+                    d.execSQL("INSERT INTO main." + q + " SELECT * FROM src." + q);
+                }
+                if (exists(d, "src", "sqlite_sequence") && exists(d, "main", "sqlite_sequence")) {
+                    d.execSQL("DELETE FROM main.sqlite_sequence");
+                    d.execSQL("INSERT INTO main.sqlite_sequence SELECT * FROM src.sqlite_sequence");
+                }
+                Map<String, String> haveIdx = schema(d, "main", "index");
+                for (Map.Entry<String, String> e : schema(d, "src", "index").entrySet())
+                    if (!haveIdx.containsKey(e.getKey())) d.execSQL(e.getValue());
+                d.setTransactionSuccessful();
+            } finally {
+                d.endTransaction();
+            }
+        } finally {
+            d.execSQL("DETACH DATABASE src");
+        }
+    }
+
+    /** Кесте не индекс аты → CREATE мәтіні (sqlite_ жүйелік нысандарынсыз) */
+    private static Map<String, String> schema(SQLiteDatabase d, String db, String type) {
+        Map<String, String> m = new java.util.LinkedHashMap<>();
+        try (android.database.Cursor c = d.rawQuery("SELECT name, sql FROM " + db + ".sqlite_master WHERE type = ? "
+                + "AND sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY rowid", new String[]{type})) {
+            while (c.moveToNext()) m.put(c.getString(0), c.getString(1));
+        }
+        return m;
+    }
+
+    private static boolean exists(SQLiteDatabase d, String db, String name) {
+        try (android.database.Cursor c = d.rawQuery("SELECT 1 FROM " + db + ".sqlite_master WHERE name = ?", new String[]{name})) {
+            return c.moveToFirst();
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")

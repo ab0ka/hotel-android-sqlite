@@ -46,11 +46,11 @@ public final class Prefs {
 
     /** Қонақүйдің координаттары (Google карта үшін), әдепкі — Астана орталығы. */
     public static String hotelLat(Context c) {
-        return sp(c).getString(HOTEL_LAT, "51.128207");
+        return sp(c).getString(HOTEL_LAT, "51.129995");
     }
 
     public static String hotelLng(Context c) {
-        return sp(c).getString(HOTEL_LNG, "71.430411");
+        return sp(c).getString(HOTEL_LNG, "71.425992");
     }
 
     /** Таңғы ас: бір адамға бір тәулікке, тг. */
